@@ -7,7 +7,7 @@ const I18N = {
     hero_title_2: "Static Recompilations",
     hero_sub:
       "Open-source static recompilation ports and one-click Desktop Builders (Linux AppImage & Windows) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
-    cta_explore: "Explore All 7 Ports",
+    cta_explore: "Explore All Ports",
     cta_youtube: "▶ Watch PS5 Footage on YouTube",
     cta_github: "Follow @Cloudiny on GitHub",
     stat_ports: "Native PS5 Ports",
@@ -17,7 +17,7 @@ const I18N = {
     cat_eyebrow: "COMPATIBILITY & RELEASES",
     cat_title: "PS5 Port Catalog",
     search_ph: "Search title or PPSA...",
-    f_all: "All (7)",
+    f_all: "All",
     f_60fps: "60 FPS Native",
     f_fg: "FrameGen / 120Hz",
     f_mods: "GameBanana Mods",
@@ -53,7 +53,7 @@ const I18N = {
     hero_title_2: "Nativas para PlayStation 5",
     hero_sub:
       "Ports open-source de recompilación estática y Desktop Builders en un clic (Linux AppImage y Windows) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
-    cta_explore: "Ver los 7 Ports",
+    cta_explore: "Ver Todos los Ports",
     cta_youtube: "▶ Ver Gameplay PS5 en YouTube",
     cta_github: "Seguir a @Cloudiny en GitHub",
     stat_ports: "Ports Nativos PS5",
@@ -63,7 +63,7 @@ const I18N = {
     cat_eyebrow: "COMPATIBILIDAD Y DESCARGAS",
     cat_title: "Catálogo de Ports PS5",
     search_ph: "Buscar juego o PPSA...",
-    f_all: "Todos (7)",
+    f_all: "Todos",
     f_60fps: "60 FPS Nativo",
     f_fg: "FrameGen / 120Hz",
     f_mods: "Mods GameBanana",
@@ -108,7 +108,12 @@ function t(key) {
 function applyI18n() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
+    const key = el.dataset.i18n;
+    if (key === "f_all" && state.ports.length > 0) {
+      el.textContent = `${t(key)} (${state.ports.length})`;
+    } else {
+      el.textContent = t(key);
+    }
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.placeholder = t(el.dataset.i18nPlaceholder);
