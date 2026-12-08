@@ -220,11 +220,14 @@ function openVideoModal(ytId, title) {
   const iframe = document.getElementById("video-modal-iframe");
   const titleEl = document.getElementById("video-modal-title");
   const ytLink = document.getElementById("video-modal-yt");
+  if (!modal || !iframe || !titleEl || !ytLink) {
+    window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`, "_blank", "noopener,noreferrer");
+    return;
+  }
   titleEl.textContent = title || "PS5 Hardware Gameplay";
   ytLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`;
-  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+  iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
   modal.hidden = false;
-  document.body.style.overflow = "hidden";
 }
 
 function closeVideoModal() {
@@ -233,7 +236,6 @@ function closeVideoModal() {
   if (!modal || modal.hidden) return;
   iframe.src = "";
   modal.hidden = true;
-  document.body.style.overflow = "";
 }
 
 async function init() {
