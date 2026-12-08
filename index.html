@@ -24,6 +24,7 @@
       <nav class="nav-actions">
         <a class="nav-link" href="#ports" data-i18n="nav_ports">Ports</a>
         <a class="nav-link" href="#pipeline" data-i18n="nav_how">How It Works</a>
+        <a class="nav-link" href="https://www.youtube.com/@Cloudiny-recomps" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
         <a class="nav-link" href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -46,6 +47,7 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#ports" data-i18n="cta_explore">Explore All 7 Ports</a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@Cloudiny-recomps" target="_blank" rel="noopener noreferrer" data-i18n="cta_youtube">▶ Watch PS5 Footage on YouTube</a>
           <a class="btn btn-ghost" href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer" data-i18n="cta_github">Follow @Cloudiny on GitHub</a>
         </div>
 
@@ -128,10 +130,28 @@
     <div class="container footer-inner">
       <span>© <span id="year"></span> <strong>Cloudiny</strong> · <span data-i18n="footer_tag">PS5 Static Recompilation Projects</span></span>
       <div class="footer-links">
+        <a href="https://www.youtube.com/@Cloudiny-recomps" target="_blank" rel="noopener noreferrer">YouTube (@Cloudiny-recomps)</a>
+        <span>·</span>
         <a href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer">github.com/Cloudiny</a>
       </div>
     </div>
   </footer>
+
+  <div class="video-modal" id="video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="video-modal-backdrop" data-close-modal></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-head">
+        <h3 id="video-modal-title">PS5 Hardware Gameplay</h3>
+        <div class="video-modal-controls">
+          <a id="video-modal-yt" class="video-modal-yt" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_open_yt">Open on YouTube ↗</a>
+          <button type="button" class="video-modal-close" data-close-modal aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="video-modal-frame">
+        <iframe id="video-modal-iframe" src="" title="PS5 Hardware Gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/app.js"></script>
 </body>

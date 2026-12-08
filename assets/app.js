@@ -8,6 +8,7 @@ const I18N = {
     hero_sub:
       "Open-source static recompilation ports and one-click Desktop Builders (Linux AppImage & Windows) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
     cta_explore: "Explore All 7 Ports",
+    cta_youtube: "▶ Watch PS5 Footage on YouTube",
     cta_github: "Follow @Cloudiny on GitHub",
     stat_ports: "Native PS5 Ports",
     stat_stars: "GitHub Stars",
@@ -39,6 +40,9 @@ const I18N = {
     status_playable: "Playable on PS5",
     btn_repo: "Repository",
     btn_releases: "Builder / Releases",
+    btn_video: "▶ PS5 Gameplay",
+    video_badge: "PS5 Hardware Capture",
+    modal_open_yt: "Open on YouTube ↗",
     empty_msg: "No ports match your filter."
   },
   es: {
@@ -50,6 +54,7 @@ const I18N = {
     hero_sub:
       "Ports open-source de recompilación estática y Desktop Builders en un clic (Linux AppImage y Windows) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
     cta_explore: "Ver los 7 Ports",
+    cta_youtube: "▶ Ver Gameplay PS5 en YouTube",
     cta_github: "Seguir a @Cloudiny en GitHub",
     stat_ports: "Ports Nativos PS5",
     stat_stars: "Estrellas en GitHub",
@@ -81,6 +86,9 @@ const I18N = {
     status_playable: "Jugable en PS5",
     btn_repo: "Repositorio",
     btn_releases: "Builder / Releases",
+    btn_video: "▶ Gameplay PS5",
+    video_badge: "Captura Real en PS5",
+    modal_open_yt: "Abrir en YouTube ↗",
     empty_msg: "Ningún port coincide con el filtro."
   }
 };
@@ -134,6 +142,18 @@ function renderPorts() {
       const relUrl = `${repoUrl}/releases`;
       const stars = state.starsByRepo[p.repo.toLowerCase()];
       const starHtml = typeof stars === "number" ? `<span class="star-pill">★ ${stars}</span>` : "";
+      const videoThumb = p.youtube_id
+        ? `
+          <button type="button" class="card-video-wrap" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})" aria-label="${t("btn_video")} — ${p.name}">
+            <img class="card-video-img" src="https://i.ytimg.com/vi/${p.youtube_id}/hqdefault.jpg" alt="${p.name} PS5 Gameplay" loading="lazy" />
+            <span class="card-video-play" aria-hidden="true">▶</span>
+            <span class="card-video-badge">${t("video_badge")}</span>
+          </button>
+        `
+        : "";
+      const videoAction = p.youtube_id
+        ? `<button type="button" class="card-btn card-btn-yt" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})">${t("btn_video")}</button>`
+        : "";
 
       return `
         <article class="port-card" style="--card-accent: ${p.accent}; --card-accent2: ${p.accent2};">
@@ -148,6 +168,7 @@ function renderPorts() {
             <h3 class="card-title">${p.name}</h3>
             <div class="card-series">${p.series}</div>
           </div>
+          ${videoThumb}
           <div class="card-body">
             <div class="spec-row">
               <span class="spec-chip">${p.resolution}</span>
@@ -160,6 +181,7 @@ function renderPorts() {
               ${highlights.map((h) => `<li>${h}</li>`).join("")}
             </ul>
             <div class="card-actions">
+              ${videoAction}
               <a class="card-btn card-btn-repo" href="${repoUrl}" target="_blank" rel="noopener noreferrer">${t("btn_repo")} ↗</a>
               <a class="card-btn card-btn-rel" href="${relUrl}" target="_blank" rel="noopener noreferrer">${t("btn_releases")} ↗</a>
             </div>
@@ -193,8 +215,43 @@ async function fetchLiveStars() {
   }
 }
 
+function openVideoModal(ytId, title) {
+  const modal = document.getElementById("video-modal");
+  const iframe = document.getElementById("video-modal-iframe");
+  const titleEl = document.getElementById("video-modal-title");
+  const ytLink = document.getElementById("video-modal-yt");
+  titleEl.textContent = title || "PS5 Hardware Gameplay";
+  ytLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}`;
+  iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeVideoModal() {
+  const modal = document.getElementById("video-modal");
+  const iframe = document.getElementById("video-modal-iframe");
+  if (!modal || modal.hidden) return;
+  iframe.src = "";
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
 async function init() {
   document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  document.getElementById("ports-grid").addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-yt-id]");
+    if (trigger) {
+      openVideoModal(trigger.dataset.ytId, trigger.dataset.ytTitle);
+    }
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", closeVideoModal);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeVideoModal();
+  });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
