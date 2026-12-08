@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudiny — Native PS5 Static Recompilation Hub</title>
+  <meta name="description" content="Official hub for Cloudiny's 7 native PlayStation 5 (x86_64-sie-ps5) static recompilation ports, Desktop Builders, and compatibility status." />
+  <meta property="og:title" content="Cloudiny — PS5 Static Recompilation Hub" />
+  <meta property="og:description" content="7 native PlayStation 5 static recompilation ports with Desktop Builders (Linux AppImage & Windows), offline SPIR-V shaders, and ShadowMountPlus .ffpkg packaging." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span class="brand-text">CLOUDINY</span>
+        <span class="brand-tag">PS5 RECOMP HUB</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#ports" data-i18n="nav_ports">Ports</a>
+        <a class="nav-link" href="#pipeline" data-i18n="nav_how">How It Works</a>
+        <a class="nav-link" href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow" data-i18n="hero_eyebrow">NATIVE X86_64-SIE-PS5 · MESA RADV VULKAN 1.4 · ZERO EMULATION</p>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_1">Native PlayStation 5</span>
+          <span class="gradient-text" data-i18n="hero_title_2">Static Recompilations</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Open-source static recompilation ports and one-click Desktop Builders (Linux AppImage &amp; Windows) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#ports" data-i18n="cta_explore">Explore All 7 Ports</a>
+          <a class="btn btn-ghost" href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer" data-i18n="cta_github">Follow @Cloudiny on GitHub</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-ports">7</span>
+            <span class="stat-label" data-i18n="stat_ports">Native PS5 Ports</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-stars">144+</span>
+            <span class="stat-label" data-i18n="stat_stars">GitHub Stars</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">1440p–4K</span>
+            <span class="stat-label" data-i18n="stat_res">HDMI Vulkan Output</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">.ffpkg</span>
+            <span class="stat-label" data-i18n="stat_pkg">All-in-One UFS2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ports">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="cat_eyebrow">COMPATIBILITY &amp; RELEASES</p>
+            <h2 class="section-title" data-i18n="cat_title">PS5 Port Catalog</h2>
+          </div>
+          <div class="controls">
+            <input id="search-input" class="search-input" type="search" placeholder="Search title or PPSA..." data-i18n-placeholder="search_ph" />
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter ports">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="f_all">All (7)</button>
+          <button type="button" class="filter-btn" data-filter="60fps" data-i18n="f_60fps">60 FPS Native</button>
+          <button type="button" class="filter-btn" data-filter="framegen" data-i18n="f_fg">FrameGen / 120Hz</button>
+          <button type="button" class="filter-btn" data-filter="mods" data-i18n="f_mods">GameBanana Mods</button>
+          <button type="button" class="filter-btn" data-filter="ffpkg" data-i18n="f_ffpkg">All-in-One .ffpkg</button>
+        </div>
+
+        <div class="ports-grid" id="ports-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pipeline">
+      <div class="container">
+        <p class="eyebrow" data-i18n="how_eyebrow">ZERO COPYRIGHTED ASSETS · USER-OWNED DUMPS ONLY</p>
+        <h2 class="section-title" data-i18n="how_title">How the Desktop Builders Work</h2>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3 data-i18n="step1_t">Download the Builder</h3>
+            <p data-i18n="step1_d">Grab the Linux AppImage or Windows x64 ZIP from any port's GitHub Releases page. Zero manual toolchain or compiler setup required.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3 data-i18n="step2_t">Point to Your Legal Dump</h3>
+            <p data-i18n="step2_d">Select your decrypted game folder. The Builder lifts the binary to native x86_64-sie-ps5, pre-compiles offline SPIR-V shaders, and optionally stages DualSense prompts &amp; GameBanana mods.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3 data-i18n="step3_t">Deploy to PS5 in One Click</h3>
+            <p data-i18n="step3_d">Pack a verified ShadowMountPlus .ffpkg (UFS2) or deploy loose folders straight to your PS5 over passive FTP and play immediately.</p>
+          </article>
+        </div>
+
+        <div class="legal-box">
+          <strong data-i18n="legal_h">Legal &amp; Preservation Notice:</strong>
+          <span data-i18n="legal_b">No game binaries, ROMs, RomFS assets, decryption keys, or proprietary firmware are hosted or distributed in any Cloudiny repository or Builder release. You must legally own and dump your own copy of each game.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <strong>Cloudiny</strong> · <span data-i18n="footer_tag">PS5 Static Recompilation Projects</span></span>
+      <div class="footer-links">
+        <a href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer">github.com/Cloudiny</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

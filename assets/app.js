@@ -1,0 +1,227 @@
+const I18N = {
+  en: {
+    nav_ports: "Ports",
+    nav_how: "How It Works",
+    hero_eyebrow: "NATIVE X86_64-SIE-PS5 · MESA RADV VULKAN 1.4 · ZERO EMULATION",
+    hero_title_1: "Native PlayStation 5",
+    hero_title_2: "Static Recompilations",
+    hero_sub:
+      "Open-source static recompilation ports and one-click Desktop Builders (Linux AppImage & Windows) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
+    cta_explore: "Explore All 7 Ports",
+    cta_github: "Follow @Cloudiny on GitHub",
+    stat_ports: "Native PS5 Ports",
+    stat_stars: "GitHub Stars",
+    stat_res: "HDMI Vulkan Output",
+    stat_pkg: "All-in-One UFS2",
+    cat_eyebrow: "COMPATIBILITY & RELEASES",
+    cat_title: "PS5 Port Catalog",
+    search_ph: "Search title or PPSA...",
+    f_all: "All (7)",
+    f_60fps: "60 FPS Native",
+    f_fg: "FrameGen / 120Hz",
+    f_mods: "GameBanana Mods",
+    f_ffpkg: "All-in-One .ffpkg",
+    how_eyebrow: "ZERO COPYRIGHTED ASSETS · USER-OWNED DUMPS ONLY",
+    how_title: "How the Desktop Builders Work",
+    step1_t: "Download the Builder",
+    step1_d:
+      "Grab the Linux AppImage or Windows x64 ZIP from any port's GitHub Releases page. Zero manual toolchain or compiler setup required.",
+    step2_t: "Point to Your Legal Dump",
+    step2_d:
+      "Select your decrypted game folder. The Builder lifts the binary to native x86_64-sie-ps5, pre-compiles offline SPIR-V shaders, and optionally stages DualSense prompts & GameBanana mods.",
+    step3_t: "Deploy to PS5 in One Click",
+    step3_d:
+      "Pack a verified ShadowMountPlus .ffpkg (UFS2) or deploy loose folders straight to your PS5 over passive FTP and play immediately.",
+    legal_h: "Legal & Preservation Notice:",
+    legal_b:
+      "No game binaries, ROMs, RomFS assets, decryption keys, or proprietary firmware are hosted or distributed in any Cloudiny repository or Builder release. You must legally own and dump your own copy of each game.",
+    footer_tag: "PS5 Static Recompilation Projects",
+    status_playable: "Playable on PS5",
+    btn_repo: "Repository",
+    btn_releases: "Builder / Releases",
+    empty_msg: "No ports match your filter."
+  },
+  es: {
+    nav_ports: "Ports",
+    nav_how: "Cómo Funciona",
+    hero_eyebrow: "X86_64-SIE-PS5 NATIVO · MESA RADV VULKAN 1.4 · CERO EMULACIÓN",
+    hero_title_1: "Recompilaciones Estáticas",
+    hero_title_2: "Nativas para PlayStation 5",
+    hero_sub:
+      "Ports open-source de recompilación estática y Desktop Builders en un clic (Linux AppImage y Windows) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
+    cta_explore: "Ver los 7 Ports",
+    cta_github: "Seguir a @Cloudiny en GitHub",
+    stat_ports: "Ports Nativos PS5",
+    stat_stars: "Estrellas en GitHub",
+    stat_res: "Salida HDMI Vulkan",
+    stat_pkg: "Todo-en-Uno UFS2",
+    cat_eyebrow: "COMPATIBILIDAD Y DESCARGAS",
+    cat_title: "Catálogo de Ports PS5",
+    search_ph: "Buscar juego o PPSA...",
+    f_all: "Todos (7)",
+    f_60fps: "60 FPS Nativo",
+    f_fg: "FrameGen / 120Hz",
+    f_mods: "Mods GameBanana",
+    f_ffpkg: "Todo-en-Uno .ffpkg",
+    how_eyebrow: "CERO ARCHIVOS CON COPYRIGHT · SOLO DUMPS PROPIOS",
+    how_title: "Cómo Funcionan los Desktop Builders",
+    step1_t: "Descarga el Builder",
+    step1_d:
+      "Baja el AppImage de Linux o el ZIP de Windows x64 desde la sección Releases de cada port. No necesitas configurar compiladores manualmente.",
+    step2_t: "Selecciona tu Dump Legal",
+    step2_d:
+      "Apunta a tu carpeta descifrada del juego. El Builder compila el binario nativo x86_64-sie-ps5, precompila los shaders SPIR-V offline y prepara botones DualSense y mods de GameBanana.",
+    step3_t: "Despliega a tu PS5 en un Clic",
+    step3_d:
+      "Empaqueta un archivo único ShadowMountPlus .ffpkg (UFS2) verificado o sube las carpetas por FTP pasivo a tu PS5 y juega de inmediato.",
+    legal_h: "Aviso Legal y de Preservación:",
+    legal_b:
+      "Ningún repositorio o Builder de Cloudiny incluye binarios de juegos, ROMs, RomFS, llaves de descifrado ni firmware propietario. Debes poseer y extraer tu propia copia legal de cada juego.",
+    footer_tag: "Proyectos de Recompilación Estática PS5",
+    status_playable: "Jugable en PS5",
+    btn_repo: "Repositorio",
+    btn_releases: "Builder / Releases",
+    empty_msg: "Ningún port coincide con el filtro."
+  }
+};
+
+let state = {
+  lang: localStorage.getItem("cloudiny_lang") || ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en"),
+  filter: "all",
+  query: "",
+  ports: [],
+  starsByRepo: {}
+};
+
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+}
+
+function applyI18n() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === state.lang);
+  });
+  renderPorts();
+}
+
+function renderPorts() {
+  const grid = document.getElementById("ports-grid");
+  const q = state.query.trim().toLowerCase();
+  const filtered = state.ports.filter((p) => {
+    if (state.filter !== "all" && !(p.badges || []).includes(state.filter)) return false;
+    if (!q) return true;
+    const hay = `${p.name} ${p.title_id} ${p.series} ${p.resolution} ${p.fps} ${p.summary_en} ${p.summary_es}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1; text-align: center; padding: 32px 0;">${t("empty_msg")}</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((p) => {
+      const summary = state.lang === "es" ? p.summary_es : p.summary_en;
+      const highlights = state.lang === "es" ? p.highlights_es : p.highlights_en;
+      const repoUrl = `https://github.com/${p.repo}`;
+      const relUrl = `${repoUrl}/releases`;
+      const stars = state.starsByRepo[p.repo.toLowerCase()];
+      const starHtml = typeof stars === "number" ? `<span class="star-pill">★ ${stars}</span>` : "";
+
+      return `
+        <article class="port-card" style="--card-accent: ${p.accent}; --card-accent2: ${p.accent2};">
+          <div class="card-banner">
+            <div class="card-top-row">
+              <span class="tid-pill">${p.title_id}</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${starHtml}
+                <span class="status-pill">${t("status_playable")}</span>
+              </div>
+            </div>
+            <h3 class="card-title">${p.name}</h3>
+            <div class="card-series">${p.series}</div>
+          </div>
+          <div class="card-body">
+            <div class="spec-row">
+              <span class="spec-chip">${p.resolution}</span>
+              <span class="spec-chip">${p.fps}</span>
+              ${(p.badges || []).includes("mods") ? `<span class="spec-chip">GameBanana Mods</span>` : ""}
+              ${(p.badges || []).includes("ffpkg") ? `<span class="spec-chip">.ffpkg UFS2</span>` : ""}
+            </div>
+            <p class="card-summary">${summary}</p>
+            <ul class="card-list">
+              ${highlights.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+            <div class="card-actions">
+              <a class="card-btn card-btn-repo" href="${repoUrl}" target="_blank" rel="noopener noreferrer">${t("btn_repo")} ↗</a>
+              <a class="card-btn card-btn-rel" href="${relUrl}" target="_blank" rel="noopener noreferrer">${t("btn_releases")} ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+async function fetchLiveStars() {
+  try {
+    const res = await fetch("https://api.github.com/users/Cloudiny/repos?per_page=100");
+    if (!res.ok) return;
+    const repos = await res.json();
+    let total = 0;
+    const portRepos = new Set(state.ports.map((p) => p.repo.toLowerCase()));
+    for (const r of repos) {
+      const full = (r.full_name || "").toLowerCase();
+      if (portRepos.has(full)) {
+        state.starsByRepo[full] = r.stargazers_count || 0;
+        total += r.stargazers_count || 0;
+      }
+    }
+    if (total > 0) {
+      document.getElementById("stat-stars").textContent = String(total);
+    }
+    renderPorts();
+  } catch (_) {
+    // Graceful offline / rate-limit fallback
+  }
+}
+
+async function init() {
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      localStorage.setItem("cloudiny_lang", state.lang);
+      applyI18n();
+    });
+  });
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderPorts();
+    });
+  });
+
+  document.getElementById("search-input").addEventListener("input", (e) => {
+    state.query = e.target.value || "";
+    renderPorts();
+  });
+
+  const res = await fetch("data/ports.json");
+  state.ports = await res.json();
+  document.getElementById("stat-ports").textContent = String(state.ports.length);
+  applyI18n();
+  fetchLiveStars();
+}
+
+init();
