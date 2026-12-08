@@ -5,9 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cloudiny — Native PS5 Static Recompilation Hub</title>
   <meta name="description" content="Official hub for Cloudiny's 7 native PlayStation 5 (x86_64-sie-ps5) static recompilation ports, Desktop Builders, and compatibility status." />
-  <meta property="og:title" content="Cloudiny — PS5 Static Recompilation Hub" />
-  <meta property="og:description" content="7 native PlayStation 5 static recompilation ports with Desktop Builders (Linux AppImage & Windows), offline SPIR-V shaders, and ShadowMountPlus .ffpkg packaging." />
+  <link rel="canonical" href="https://cloudiny.github.io/" />
+  <meta property="og:site_name" content="Cloudiny PS5 Recomp Hub" />
+  <meta property="og:url" content="https://cloudiny.github.io/" />
+  <meta property="og:title" content="Cloudiny — Native PS5 Static Recompilation Hub (7 Ports)" />
+  <meta property="og:description" content="7 native PlayStation 5 static recompilation ports with one-click Linux AppImage & Windows Desktop Builders, offline SPIR-V shaders, and ShadowMountPlus .ffpkg packaging." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://cloudiny.github.io/assets/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cloudiny PS5 Static Recompilation Hub — 7 Native PlayStation 5 Ports (PPSA99199 to PPSA99205)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloudiny — Native PS5 Static Recompilation Hub (7 Ports)" />
+  <meta name="twitter:description" content="7 native PlayStation 5 static recompilation ports with Desktop Builders (Linux AppImage & Windows), offline SPIR-V shaders, and .ffpkg packaging." />
+  <meta name="twitter:image" content="https://cloudiny.github.io/assets/og-banner.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Cloudiny Native PS5 Static Recompilation Ports",
+    "url": "https://cloudiny.github.io/",
+    "numberOfItems": 7,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Bayonetta 2 (PPSA99205)", "url": "https://github.com/Cloudiny/bayo2-ps5-recomp" },
+      { "@type": "ListItem", "position": 2, "name": "Bayonetta 3 (PPSA99204)", "url": "https://github.com/Cloudiny/bayo3-ps5-recomp" },
+      { "@type": "ListItem", "position": 3, "name": "The Legend of Zelda: Echoes of Wisdom (PPSA99203)", "url": "https://github.com/Cloudiny/eow-ps5-recomp" },
+      { "@type": "ListItem", "position": 4, "name": "Hyrule Warriors: Age of Imprisonment (PPSA99202)", "url": "https://github.com/Cloudiny/hwai-ps5-recomp" },
+      { "@type": "ListItem", "position": 5, "name": "Orbitals (PPSA99201)", "url": "https://github.com/Cloudiny/orb-ps5-recomp" },
+      { "@type": "ListItem", "position": 6, "name": "Donkey Kong Bananza (PPSA99200)", "url": "https://github.com/Cloudiny/dkb-ps5-recomp" },
+      { "@type": "ListItem", "position": 7, "name": "The Legend of Zelda: Tears of the Kingdom (PPSA99199)", "url": "https://github.com/Cloudiny/totk-ps5-recomp" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="assets/style.css?v=2" />
 </head>
 <body>
@@ -92,7 +121,19 @@
           <button type="button" class="filter-btn" data-filter="ffpkg" data-i18n="f_ffpkg">All-in-One .ffpkg</button>
         </div>
 
-        <div class="ports-grid" id="ports-grid" aria-live="polite"></div>
+        <div class="ports-grid" id="ports-grid" aria-live="polite">
+          <noscript>
+            <ul class="card-list">
+              <li><a href="https://github.com/Cloudiny/bayo2-ps5-recomp">Bayonetta 2 (PPSA99205)</a> — 1440p/4K 60 FPS · <a href="https://github.com/Cloudiny/bayo2-ps5-recomp/releases">Releases</a></li>
+              <li><a href="https://github.com/Cloudiny/bayo3-ps5-recomp">Bayonetta 3 (PPSA99204)</a> — 1440p/4K 60 FPS · <a href="https://github.com/Cloudiny/bayo3-ps5-recomp/releases">Releases</a></li>
+              <li><a href="https://github.com/Cloudiny/eow-ps5-recomp">The Legend of Zelda: Echoes of Wisdom (PPSA99203)</a> — 1080p/1440p/4K 60 FPS · <a href="https://github.com/Cloudiny/eow-ps5-recomp/releases">Releases</a></li>
+              <li><a href="https://github.com/Cloudiny/hwai-ps5-recomp">Hyrule Warriors: Age of Imprisonment (PPSA99202)</a> — 1080p/1440p 60 FPS · <a href="https://github.com/Cloudiny/hwai-ps5-recomp/releases">Releases</a></li>
+              <li><a href="https://github.com/Cloudiny/orb-ps5-recomp">Orbitals (PPSA99201)</a> — 1080p/1440p 30 FPS / 60 FG2X · <a href="https://github.com/Cloudiny/orb-ps5-recomp/releases">Releases</a></li>
+              <li><a href="https://github.com/Cloudiny/dkb-ps5-recomp">Donkey Kong Bananza (PPSA99200)</a> — 1080p/1440p 55–60 FPS + FG2X · <a href="https://github.com/Cloudiny/dkb-ps5-recomp/releases">Releases</a></li>
+              <li><a href="https://github.com/Cloudiny/totk-ps5-recomp">The Legend of Zelda: Tears of the Kingdom (PPSA99199)</a> — 1440p 120Hz (FSR 3.1.5) · <a href="https://github.com/Cloudiny/totk-ps5-recomp/releases">Releases</a></li>
+            </ul>
+          </noscript>
+        </div>
       </div>
     </section>
 
