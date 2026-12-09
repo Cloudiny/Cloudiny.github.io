@@ -38,8 +38,10 @@ const I18N = {
       "No game binaries, ROMs, RomFS assets, decryption keys, or proprietary firmware are hosted or distributed in any Cloudiny repository or Builder release. You must legally own and dump your own copy of each game.",
     footer_tag: "PS5 Static Recompilation Projects",
     status_playable: "Playable on PS5",
+    status_wip: "WIP · Playable on PS5",
     btn_repo: "Repository",
     btn_releases: "Builder / Releases",
+    btn_release_soon: "Release Soon",
     btn_video: "▶ PS5 Gameplay",
     video_badge: "PS5 Hardware Capture",
     modal_open_yt: "Open on YouTube ↗",
@@ -84,8 +86,10 @@ const I18N = {
       "Ningún repositorio o Builder de Cloudiny incluye binarios de juegos, ROMs, RomFS, llaves de descifrado ni firmware propietario. Debes poseer y extraer tu propia copia legal de cada juego.",
     footer_tag: "Proyectos de Recompilación Estática PS5",
     status_playable: "Jugable en PS5",
+    status_wip: "WIP · Jugable en PS5",
     btn_repo: "Repositorio",
     btn_releases: "Builder / Releases",
+    btn_release_soon: "Release Soon · Próximamente",
     btn_video: "▶ Gameplay PS5",
     video_badge: "Captura Real en PS5",
     modal_open_yt: "Abrir en YouTube ↗",
@@ -143,10 +147,15 @@ function renderPorts() {
     .map((p) => {
       const summary = state.lang === "es" ? p.summary_es : p.summary_en;
       const highlights = state.lang === "es" ? p.highlights_es : p.highlights_en;
-      const repoUrl = `https://github.com/${p.repo}`;
-      const relUrl = `${repoUrl}/releases`;
-      const stars = state.starsByRepo[p.repo.toLowerCase()];
+      const hasRepo = Boolean(p.repo) && !p.release_soon;
+      const repoUrl = hasRepo ? `https://github.com/${p.repo}` : "";
+      const relUrl = hasRepo ? `${repoUrl}/releases` : "";
+      const stars = hasRepo ? state.starsByRepo[p.repo.toLowerCase()] : undefined;
       const starHtml = typeof stars === "number" ? `<span class="star-pill">★ ${stars}</span>` : "";
+      const statusHtml =
+        p.status === "wip"
+          ? `<span class="status-pill status-pill-wip">${t("status_wip")}</span>`
+          : `<span class="status-pill">${t("status_playable")}</span>`;
       const videoThumb = p.youtube_id
         ? `
           <button type="button" class="card-video-wrap" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})" aria-label="${t("btn_video")} — ${p.name}">
@@ -159,6 +168,14 @@ function renderPorts() {
       const videoAction = p.youtube_id
         ? `<button type="button" class="card-btn card-btn-yt" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})">${t("btn_video")}</button>`
         : "";
+      const repoActions = hasRepo
+        ? `
+              <a class="card-btn card-btn-repo" href="${repoUrl}" target="_blank" rel="noopener noreferrer">${t("btn_repo")} ↗</a>
+              <a class="card-btn card-btn-rel" href="${relUrl}" target="_blank" rel="noopener noreferrer">${t("btn_releases")} ↗</a>
+          `
+        : `
+              <span class="card-btn card-btn-soon" aria-disabled="true">${t("btn_release_soon")}</span>
+          `;
 
       return `
         <article class="port-card" style="--card-accent: ${p.accent}; --card-accent2: ${p.accent2};">
@@ -167,7 +184,7 @@ function renderPorts() {
               <span class="tid-pill">${p.title_id}</span>
               <div style="display:flex; gap:6px; align-items:center;">
                 ${starHtml}
-                <span class="status-pill">${t("status_playable")}</span>
+                ${statusHtml}
               </div>
             </div>
             <h3 class="card-title">${p.name}</h3>
@@ -187,8 +204,7 @@ function renderPorts() {
             </ul>
             <div class="card-actions">
               ${videoAction}
-              <a class="card-btn card-btn-repo" href="${repoUrl}" target="_blank" rel="noopener noreferrer">${t("btn_repo")} ↗</a>
-              <a class="card-btn card-btn-rel" href="${relUrl}" target="_blank" rel="noopener noreferrer">${t("btn_releases")} ↗</a>
+              ${repoActions}
             </div>
           </div>
         </article>
@@ -203,7 +219,7 @@ async function fetchLiveStars() {
     if (!res.ok) return;
     const repos = await res.json();
     let total = 0;
-    const portRepos = new Set(state.ports.map((p) => p.repo.toLowerCase()));
+    const portRepos = new Set(state.ports.filter((p) => p.repo && !p.release_soon).map((p) => p.repo.toLowerCase()));
     for (const r of repos) {
       const full = (r.full_name || "").toLowerCase();
       if (portRepos.has(full)) {

@@ -287,6 +287,11 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+.status-pill-wip {
+  background: rgba(245, 197, 66, 0.18);
+  border-color: rgba(245, 197, 66, 0.55);
+  color: #fde68a;
+}
 .star-pill {
   font-size: 12px;
   font-weight: 700;
@@ -350,6 +355,15 @@ body {
   background: rgba(239, 68, 68, 0.28);
   color: #fff;
   border-color: #f87171;
+}
+.card-btn-soon {
+  flex: 1 1 100%;
+  background: rgba(245, 197, 66, 0.12);
+  color: #fde68a;
+  border: 1px dashed rgba(245, 197, 66, 0.45);
+  cursor: default;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* YouTube Video Preview Banner */

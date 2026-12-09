@@ -1,5 +1,36 @@
 [
   {
+    "id": "fefw",
+    "title_id": "PPSA99206",
+    "name": "Fire Emblem: Fortune's Weave",
+    "series": "Tactical RPG",
+    "repo": null,
+    "release_soon": true,
+    "youtube_id": "cJYg5x87V6c",
+    "status": "wip",
+    "resolution": "1080p / 1440p / 4K",
+    "fps": "40–60 FPS · FSR 1 / NIS",
+    "accent": "#1e6e7a",
+    "accent2": "#d4af37",
+    "badges": ["ffpkg"],
+    "highlights_en": [
+      "15+ min real PS5 hardware gameplay verified (zero crashes, zero hangs)",
+      "1440p → 4K FSR 1 (EASU + RCAS) & NIS upscaling + Native 4K option",
+      "11,977 offline prewarmed SPIR-V shaders + RADV NAVI21 Vulkan 1.4",
+      "Native DualSense controller, PlayStation button prompts & custom OSK",
+      "Fire Emblem-themed PS5 Control Deck + 5-pos FPS & Upscaler HUD"
+    ],
+    "highlights_es": [
+      "15+ min de gameplay real en PS5 verificados (cero crashes ni congelamientos)",
+      "Reescalado 1440p → 4K FSR 1 (EASU + RCAS) y NIS + opción 4K nativo",
+      "11,977 shaders SPIR-V precompilados offline + RADV NAVI21 Vulkan 1.4",
+      "Soporte nativo DualSense, íconos PlayStation y teclado en pantalla",
+      "Control Deck temático Fire Emblem + HUD de FPS y reescalado en 5 pos."
+    ],
+    "summary_en": "Work-in-progress native PlayStation 5 static recompilation of Fire Emblem: Fortune's Weave running on real PS5 hardware with FSR 1/NIS, stereo audio, and native DualSense support. Public release coming soon after final polish.",
+    "summary_es": "Recompilación estática nativa en desarrollo para PlayStation 5 de Fire Emblem: Fortune's Weave corriendo en PS5 real con FSR 1/NIS, audio estéreo y soporte DualSense nativo. Lanzamiento público próximamente tras pulido final."
+  },
+  {
     "id": "bayo2",
     "title_id": "PPSA99205",
     "name": "Bayonetta 2",
