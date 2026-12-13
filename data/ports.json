@@ -4,30 +4,32 @@
     "title_id": "PPSA89208",
     "name": "Xenoblade Chronicles 3: Switch 2 Edition",
     "series": "JRPG / Action RPG",
-    "repo": null,
-    "release_soon": true,
-    "status": "wip",
+    "repo": "Cloudiny/xc3n2-ps5-recomp",
+    "youtube_id": "mUnLvQ3nNR0",
+    "status": "playable",
     "resolution": "1440p → 4K / Native 4K",
-    "fps": "55–60 FPS",
+    "fps": "~50 FPS avg (35–60)",
     "accent": "#c82333",
     "accent2": "#f5c451",
-    "badges": ["60fps", "ffpkg"],
+    "badges": ["60fps", "ffpkg", "builders"],
     "highlights_en": [
-      "1440p → 4K HDMI @ 55–60 FPS (menus 60 FPS, 3D combat 55.8–56.4 FPS) + Native 4K option",
-      "32,118 offline pre-translated SPIR-V shaders + Switch 2 NDSR Vulkan compute fallback",
-      "Automatic PS5 console language detection, 4K VP9 movies & 48 kHz stereo audio",
-      "Per-user PS5 Save Game Manager (Import/Export) + built-in PS5 Log Extractor for GitHub Issues",
-      "Linux AppImage & Windows x64 Desktop Builder + ShadowMountPlus .ffpkg (UFS2)"
+      "1h continuous real PS5 gameplay verified (~50 FPS avg, 60 FPS menus, 35–45 FPS dense camps, zero stutters)",
+      "1440p → 4K HDMI (Recommended) + 4K Native (Experimental) with automatic DMEM trim & 0 OOM",
+      "32,138 offline pre-translated SPIR-V shaders (0 skipped) + Switch 2 NDSR Vulkan compute fallback",
+      "Automatic PS5 console language detection, 4K VP9 movies & 48 kHz stereo audio (0 underruns)",
+      "Per-user PS5 Save Game Manager (Import/Export) + 1-click PS5 Log Extractor for GitHub Issues",
+      "Linux AppImage & Windows x64 Desktop Builder + ShadowMountPlus .ffpkg (UFS2) & Loose Files"
     ],
     "highlights_es": [
-      "1440p → 4K HDMI a 55–60 FPS (menús 60 FPS, combate 3D 55.8–56.4 FPS) + opción 4K nativo",
-      "32,118 shaders SPIR-V precompilados offline + fallback Vulkan compute para NDSR de Switch 2",
-      "Detección automática de idioma PS5, cinemáticas 4K VP9 y audio estéreo 48 kHz",
-      "Gestor de Save Games por usuario (Importar/Exportar) + Extractor de Logs a GitHub Issues",
-      "Builder Linux AppImage y Windows x64 + ShadowMountPlus .ffpkg (UFS2)"
+      "1h continua de gameplay real en PS5 verificada (~50 FPS prom., 60 FPS menús, 35–45 FPS campamentos, cero tirones)",
+      "1440p → 4K HDMI (Recomendado) + 4K Nativo (Experimental) con recorte automático de DMEM y 0 OOM",
+      "32,138 shaders SPIR-V precompilados offline (0 omitidos) + fallback Vulkan compute para NDSR de Switch 2",
+      "Detección automática de idioma PS5, cinemáticas 4K VP9 y audio estéreo 48 kHz (0 cortes)",
+      "Gestor de Save Games por usuario (Importar/Exportar) + Extractor de Logs a GitHub Issues en 1 clic",
+      "Builder Linux AppImage y Windows x64 + ShadowMountPlus .ffpkg (UFS2) y Archivos Sueltos"
     ],
-    "summary_en": "Native PS5 static recompilation of Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) running smoothly at 1440p → 4K (55–60 FPS) with Native 4K support. Deeper late-game areas have not been tested yet due to game length; everything tested runs cleanly and community reports/improvements are welcome.",
-    "summary_es": "Recompilación estática nativa para PS5 de Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) corriendo a 1440p → 4K (55–60 FPS) con opción 4K nativo. Áreas muy avanzadas aún no se han probado por la duración del juego; todo lo testeado funciona perfecto y los reportes o mejoras son bienvenidos."
+    "summary_en": "Native PS5 static recompilation of Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) built on oakosb/xc3-ns2-recomp (nxrecomp/nxrt). Verified across 1 hour of continuous gameplay at 1440p → 4K (~50 FPS avg, zero stutters, 0 crashes) with Native 4K support. Deeper late-game zones still need testing — PRs and bug reports are welcome!",
+    "summary_es": "Recompilación estática nativa para PS5 de Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) sobre la base oakosb/xc3-ns2-recomp (nxrecomp/nxrt). Verificado en 1 hora continua a 1440p → 4K (~50 FPS prom., cero tirones, 0 crashes) con opción 4K nativo. ¡PRs y reportes de zonas avanzadas son bienvenidos!"
   },
   {
     "id": "fefw",
