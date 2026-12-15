@@ -1,7 +1,18 @@
 const I18N = {
   en: {
+    nav_hub: "Desktop Hub",
     nav_ports: "Ports",
     nav_how: "How It Works",
+    hub_eyebrow: "UNIVERSAL DESKTOP LAUNCHER · WINDOWS 10/11 & LINUX",
+    hub_desc:
+      "One universal 3D Carousel & Grid launcher for every Cloudiny PS5 Static Recompilation. On Windows 10/11, install one shared offline WSL2 + ps5-kit runtime once (no more duplicate 750 MB ZIPs per game); on Linux, run natively (~1.1 MB AppImage) with 1-click ps5-kit setup. Automatically syncs with this catalog and downloads each game's latest verified Linux .AppImage (~15–26 MB).",
+    hub_pill_win: "Windows 10/11 · Shared WSL2 + ps5-kit",
+    hub_pill_lin: "Linux Native · 1.1 MB AppImage",
+    hub_pill_sync: "Live Catalog + Auto Updates (9+ Ports)",
+    hub_dl_win: "⬇ Windows 10/11 Hub (.zip)",
+    hub_dl_lin: "⬇ Linux Hub (.AppImage)",
+    hub_repo: "GitHub / Releases ↗",
+    hub_shot_badge: "3D Collector Carousel · Windows 10/11 & Linux",
     hero_eyebrow: "NATIVE X86_64-SIE-PS5 · MESA RADV VULKAN 1.4 · ZERO EMULATION",
     hero_title_1: "Native PlayStation 5",
     hero_title_2: "Static Recompilations",
@@ -48,8 +59,19 @@ const I18N = {
     empty_msg: "No ports match your filter."
   },
   es: {
+    nav_hub: "Desktop Hub",
     nav_ports: "Ports",
     nav_how: "Cómo Funciona",
+    hub_eyebrow: "HUB UNIVERSAL DE ESCRITORIO · WINDOWS 10/11 Y LINUX",
+    hub_desc:
+      "Un solo lanzador universal con Carrusel 3D y vista de cuadrícula para todas las recompilaciones estáticas de PS5 de Cloudiny. En Windows 10/11 instala un único entorno offline compartido de WSL2 + ps5-kit una sola vez (sin duplicar 750 MB por juego); en Linux corre 100% nativo (~1.1 MB AppImage) con instalación de ps5-kit en 1 clic. Se sincroniza en vivo con este catálogo y descarga el último .AppImage (~15–26 MB) verificado de cada juego.",
+    hub_pill_win: "Windows 10/11 · WSL2 + ps5-kit Compartido",
+    hub_pill_lin: "Linux Nativo · 1.1 MB AppImage",
+    hub_pill_sync: "Catálogo en Vivo + Auto-Updates (9+ Ports)",
+    hub_dl_win: "⬇ Hub Windows 10/11 (.zip)",
+    hub_dl_lin: "⬇ Hub Linux (.AppImage)",
+    hub_repo: "GitHub / Releases ↗",
+    hub_shot_badge: "Carrusel 3D · Windows 10/11 y Linux",
     hero_eyebrow: "X86_64-SIE-PS5 NATIVO · MESA RADV VULKAN 1.4 · CERO EMULACIÓN",
     hero_title_1: "Recompilaciones Estáticas",
     hero_title_2: "Nativas para PlayStation 5",
