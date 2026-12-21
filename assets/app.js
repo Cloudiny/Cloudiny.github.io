@@ -235,6 +235,8 @@ function renderPorts() {
     .join("");
 }
 
+const HUB_REPO = "cloudiny/ps5-recomp-windows";
+
 async function fetchLiveStars() {
   try {
     const res = await fetch("https://api.github.com/users/Cloudiny/repos?per_page=100");
@@ -242,12 +244,18 @@ async function fetchLiveStars() {
     const repos = await res.json();
     let total = 0;
     const portRepos = new Set(state.ports.filter((p) => p.repo && !p.release_soon).map((p) => p.repo.toLowerCase()));
+    const countedRepos = new Set([...portRepos, HUB_REPO]);
     for (const r of repos) {
       const full = (r.full_name || "").toLowerCase();
-      if (portRepos.has(full)) {
+      if (countedRepos.has(full)) {
         state.starsByRepo[full] = r.stargazers_count || 0;
         total += r.stargazers_count || 0;
       }
+    }
+    const hubStars = state.starsByRepo[HUB_REPO];
+    const hubStarsEl = document.getElementById("hub-stars");
+    if (hubStarsEl && typeof hubStars === "number") {
+      hubStarsEl.textContent = `★ ${hubStars}`;
     }
     if (total > 0) {
       document.getElementById("stat-stars").textContent = String(total);
