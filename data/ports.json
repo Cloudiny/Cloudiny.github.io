@@ -3,7 +3,7 @@
     "id": "smpj",
     "title_id": "PPSA89209",
     "name": "Super Mario Party Jamboree",
-    "series": "Party / Minigames (Bezel Engine 2)",
+    "series": "Party / Minigames",
     "repo": null,
     "release_soon": true,
     "data_slug": "smpj-ps5",
@@ -25,21 +25,21 @@
     "accent2": "#facc15",
     "badges": ["builders"],
     "highlights_en": [
-      "Work in Progress — first signed PS5 FSELF (eboot.bin) built & verified from scratch on our own nxrt/nxrecomp stack",
-      "Bezel Engine 2 (Nintendo Cube): 4 ExeFS NSOs + all 139 dynamic RomFS .nro minigame modules statically lifted",
-      "Universal ldr:ro / ro:1 dynamic NRO loader integrated into our PS5 runtime",
-      "25,615 Maxwell NVN1 shaders extracted from 949 .nx.bea archives for offline SPIR-V precompilation",
-      "Headless PS5RecompHub engine AppImage prepared — real PS5 hardware boot & gameplay testing underway"
+      "Work in Progress — first signed native PS5 FSELF (eboot.bin) built & verified",
+      "Full static lifting of all 4 ExeFS modules + 139 dynamic RomFS .nro minigame modules",
+      "Native dynamic NRO module loader integrated into the PS5 runtime",
+      "25,615 offline Maxwell-to-SPIR-V shaders precompiled for RADV NAVI21 Vulkan 1.4",
+      "Headless PS5RecompHub engine ready — real PS5 hardware boot & gameplay testing underway"
     ],
     "highlights_es": [
-      "En Desarrollo (WIP) — primer FSELF firmado de PS5 (eboot.bin) compilado y verificado desde cero sobre nuestro stack propio nxrt/nxrecomp",
-      "Bezel Engine 2 (Nintendo Cube): 4 NSOs de ExeFS + los 139 módulos dinámicos .nro de minijuegos levantados estáticamente",
-      "Cargador dinámico universal ldr:ro / ro:1 para NROs integrado en el runtime de PS5",
-      "25,615 shaders Maxwell NVN1 extraídos de 949 archivos .nx.bea para precompilación offline a SPIR-V",
-      "Engine headless AppImage listo para PS5RecompHub — pruebas de arranque en consola PS5 real en curso"
+      "En Desarrollo (WIP) — primer FSELF nativo de PS5 firmado (eboot.bin) compilado y verificado",
+      "Levantamiento estático completo de los 4 módulos ExeFS + los 139 módulos dinámicos .nro de minijuegos",
+      "Cargador nativo de módulos dinámicos .nro integrado en el runtime de PS5",
+      "25,615 shaders Maxwell a SPIR-V precompilados offline para RADV NAVI21 Vulkan 1.4",
+      "Engine headless listo para PS5RecompHub — pruebas de arranque y gameplay en PS5 real en curso"
     ],
-    "summary_en": "Work-in-progress native PlayStation 5 static recompilation of Super Mario Party Jamboree (Nintendo Cube / Bezel Engine 2), built from scratch on our own nxrt/nxrecomp stack with full 139-module dynamic NRO lifting and offline Maxwell-to-SPIR-V shaders. Hardware boot testing coming soon.",
-    "summary_es": "Recompilación estática nativa para PlayStation 5 en desarrollo (WIP) de Super Mario Party Jamboree (Nintendo Cube / Bezel Engine 2), construida desde cero sobre nuestro stack propio nxrt/nxrecomp con levantamiento de los 139 módulos dinámicos .nro y shaders Maxwell a SPIR-V offline. Pruebas en PS5 real próximamente."
+    "summary_en": "Work-in-progress native PlayStation 5 static recompilation of Super Mario Party Jamboree with full 139-module dynamic NRO lifting and offline Maxwell-to-SPIR-V shaders. Hardware boot testing coming soon.",
+    "summary_es": "Recompilación estática nativa para PlayStation 5 en desarrollo (WIP) de Super Mario Party Jamboree con levantamiento completo de los 139 módulos dinámicos .nro y shaders Maxwell a SPIR-V offline. Pruebas en PS5 real próximamente."
   },
   {
     "id": "xc3n2",
