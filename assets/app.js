@@ -50,6 +50,7 @@ const I18N = {
     footer_tag: "PS5 Static Recompilation Projects",
     status_playable: "Playable on PS5",
     status_wip: "WIP · Playable on PS5",
+    status_in_progress: "Work in Progress",
     btn_repo: "Repository",
     btn_releases: "Builder / Releases",
     btn_release_soon: "Release Soon",
@@ -109,6 +110,7 @@ const I18N = {
     footer_tag: "Proyectos de Recompilación Estática PS5",
     status_playable: "Jugable en PS5",
     status_wip: "WIP · Jugable en PS5",
+    status_in_progress: "En Desarrollo (WIP)",
     btn_repo: "Repositorio",
     btn_releases: "Builder / Releases",
     btn_release_soon: "Release Soon · Próximamente",
@@ -175,9 +177,11 @@ function renderPorts() {
       const stars = hasRepo ? state.starsByRepo[p.repo.toLowerCase()] : undefined;
       const starHtml = typeof stars === "number" ? `<span class="star-pill">★ ${stars}</span>` : "";
       const statusHtml =
-        p.status === "wip"
-          ? `<span class="status-pill status-pill-wip">${t("status_wip")}</span>`
-          : `<span class="status-pill">${t("status_playable")}</span>`;
+        p.status === "wip" && p.release_soon
+          ? `<span class="status-pill status-pill-wip">${t("status_in_progress")}</span>`
+          : p.status === "wip"
+            ? `<span class="status-pill status-pill-wip">${t("status_wip")}</span>`
+            : `<span class="status-pill">${t("status_playable")}</span>`;
       const videoThumb = p.youtube_id
         ? `
           <button type="button" class="card-video-wrap" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})" aria-label="${t("btn_video")} — ${p.name}">

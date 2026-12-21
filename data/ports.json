@@ -1,5 +1,47 @@
 [
   {
+    "id": "smpj",
+    "title_id": "PPSA89209",
+    "name": "Super Mario Party Jamboree",
+    "series": "Party / Minigames (Bezel Engine 2)",
+    "repo": null,
+    "release_soon": true,
+    "data_slug": "smpj-ps5",
+    "has_gui": false,
+    "default_res": "1920x1080",
+    "default_fps_cap": 60,
+    "default_framegen": "off",
+    "default_fps_hud": true,
+    "default_hud_pos": "bottom_left",
+    "supports_framegen": false,
+    "supports_fps_hud": true,
+    "supports_hud_position": false,
+    "supports_mods": false,
+    "gamebanana_game_id": 0,
+    "status": "wip",
+    "resolution": "1080p",
+    "fps": "60 FPS (Target)",
+    "accent": "#e11d48",
+    "accent2": "#facc15",
+    "badges": ["builders"],
+    "highlights_en": [
+      "Work in Progress — first signed PS5 FSELF (eboot.bin) built & verified from scratch on our own nxrt/nxrecomp stack",
+      "Bezel Engine 2 (Nintendo Cube): 4 ExeFS NSOs + all 139 dynamic RomFS .nro minigame modules statically lifted",
+      "Universal ldr:ro / ro:1 dynamic NRO loader integrated into our PS5 runtime",
+      "25,615 Maxwell NVN1 shaders extracted from 949 .nx.bea archives for offline SPIR-V precompilation",
+      "Headless PS5RecompHub engine AppImage prepared — real PS5 hardware boot & gameplay testing underway"
+    ],
+    "highlights_es": [
+      "En Desarrollo (WIP) — primer FSELF firmado de PS5 (eboot.bin) compilado y verificado desde cero sobre nuestro stack propio nxrt/nxrecomp",
+      "Bezel Engine 2 (Nintendo Cube): 4 NSOs de ExeFS + los 139 módulos dinámicos .nro de minijuegos levantados estáticamente",
+      "Cargador dinámico universal ldr:ro / ro:1 para NROs integrado en el runtime de PS5",
+      "25,615 shaders Maxwell NVN1 extraídos de 949 archivos .nx.bea para precompilación offline a SPIR-V",
+      "Engine headless AppImage listo para PS5RecompHub — pruebas de arranque en consola PS5 real en curso"
+    ],
+    "summary_en": "Work-in-progress native PlayStation 5 static recompilation of Super Mario Party Jamboree (Nintendo Cube / Bezel Engine 2), built from scratch on our own nxrt/nxrecomp stack with full 139-module dynamic NRO lifting and offline Maxwell-to-SPIR-V shaders. Hardware boot testing coming soon.",
+    "summary_es": "Recompilación estática nativa para PlayStation 5 en desarrollo (WIP) de Super Mario Party Jamboree (Nintendo Cube / Bezel Engine 2), construida desde cero sobre nuestro stack propio nxrt/nxrecomp con levantamiento de los 139 módulos dinámicos .nro y shaders Maxwell a SPIR-V offline. Pruebas en PS5 real próximamente."
+  },
+  {
     "id": "xc3n2",
     "title_id": "PPSA89208",
     "name": "Xenoblade Chronicles 3: Switch 2 Edition",
