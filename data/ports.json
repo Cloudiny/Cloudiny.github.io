@@ -407,33 +407,33 @@
     "has_gui": false,
     "default_res": "2560x1440",
     "default_fps_cap": 60,
-    "default_framegen": "fsr3",
+    "default_framegen": "off",
     "default_fps_hud": true,
     "default_hud_pos": "top_right",
-    "supports_framegen": true,
+    "supports_framegen": false,
     "supports_fps_hud": true,
     "supports_hud_position": true,
     "status": "playable",
-    "resolution": "1440p",
-    "fps": "120Hz (FSR 3.1.5)",
+    "resolution": "1440p / 4K Native",
+    "fps": "60 FPS Native",
     "accent": "#10b981",
     "accent2": "#fbbf24",
-    "badges": ["framegen", "mods", "ffpkg", "builders"],
+    "badges": ["60fps", "mods", "ffpkg", "builders"],
     "highlights_en": [
-      "Native PS5 static recompilation targeting 1440p @ 120Hz HDMI",
-      "AMD FSR 3.1.5 Frame Generation + custom PS5 Control Deck",
-      "38 custom PS5 Trophies & full DualSense integration",
-      "Built-in GameBanana Mod Browser directly inside the Builder",
-      "All-in-one Linux AppImage & Windows Desktop Builder"
+      "True 4K Native (3840x2160) & 1440p @ locked 60 FPS on PS5 (no FrameGen required)",
+      "Minimalist PS5 menu + Zonai 5-direction FPS HUD (L3+R3 4-state cycle) & auto PS5 language",
+      "38 custom PS5 Trophies & full DualSense gyro/rumble integration",
+      "Built-in GameBanana Mod Browser & native unencrypted .nup/.nx container support",
+      "Headless Linux AppImage + universal PS5RecompHub with Fast Update (--eboot-only)"
     ],
     "highlights_es": [
-      "Recompilación estática nativa para PS5 a 1440p y 120Hz HDMI",
-      "AMD FSR 3.1.5 Frame Generation + Control Deck nativo para PS5",
-      "38 trofeos personalizados de PS5 e integración completa con DualSense",
-      "Explorador de Mods de GameBanana integrado en el Builder",
-      "Builder todo-en-uno en Linux AppImage y Windows"
+      "4K Nativo real (3840x2160) y 1440p a 60 FPS clavados en PS5 (sin FrameGen)",
+      "Menú PS5 minimalista + HUD Zonai en 5 direcciones (ciclo L3+R3) e idioma automático PS5",
+      "38 trofeos personalizados de PS5 e integración completa DualSense (giroscopio y vibración)",
+      "Explorador de Mods GameBanana y soporte nativo para contenedores .nup / .nx desencriptados",
+      "AppImage Linux headless + PS5RecompHub universal con Fast Update (--eboot-only)"
     ],
-    "summary_en": "Ambitious native PS5 port of Tears of the Kingdom featuring 1440p @ 120Hz output, AMD FSR 3.1.5 Frame Gen, 38 PS5 trophies, and integrated GameBanana mods.",
-    "summary_es": "Ambicioso port nativo para PS5 de Tears of the Kingdom con salida 1440p a 120Hz, AMD FSR 3.1.5 Frame Gen, 38 trofeos de PS5 y mods de GameBanana integrados."
+    "summary_en": "Flagship native PS5 static recompilation of Tears of the Kingdom running at true 4K Native / 1440p @ 60 FPS with Zonai 5-direction HUD, 38 PS5 trophies, and GameBanana mods.",
+    "summary_es": "Port insignia nativo para PS5 de Tears of the Kingdom a 4K Nativo / 1440p y 60 FPS clavados, con HUD Zonai en 5 direcciones, 38 trofeos de PS5 y mods de GameBanana."
   }
 ]

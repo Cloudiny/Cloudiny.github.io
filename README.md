@@ -16,7 +16,7 @@
 | `PPSA99202` | **Hyrule Warriors: Age of Imprisonment** | `1080p / 1440p` · `60 FPS` | RADV NAVI21, offline SPIR-V, DualSense & Control Deck, `.ffpkg` | [hwai-ps5-recomp](https://github.com/Cloudiny/hwai-ps5-recomp) |
 | `PPSA99201` | **Orbitals** | `1080p / 1440p` · `30 FPS / 60 FG2X` | UE5 native on PS5, 2× Optical-Flow FrameGen, 2P split-screen, `.ffpkg` | [orb-ps5-recomp](https://github.com/Cloudiny/orb-ps5-recomp) |
 | `PPSA99200` | **Donkey Kong Bananza** | `1080p / 1440p` · `55–60 FPS + FG2X` | AMD FSR 3.1, PS5 Fat/Slim verified, per-user saves, `.ffpkg` | [dkb-ps5-recomp](https://github.com/Cloudiny/dkb-ps5-recomp) |
-| `PPSA99199` | **The Legend of Zelda: Tears of the Kingdom** | `1440p` · `120Hz (FSR 3.1.5)` | AMD FSR 3.1.5 FrameGen, 38 PS5 Trophies, GameBanana Mod Browser | [totk-ps5-recomp](https://github.com/Cloudiny/totk-ps5-recomp) |
+| `PPSA99199` | **The Legend of Zelda: Tears of the Kingdom** | `1440p / 4K Native` · `60 FPS` | True 4K60 Native, Zonai 5-Dir HUD (`L3+R3`), 38 PS5 Trophies, `.nup`/`.nx` & GameBanana Mods | [totk-ps5-recomp](https://github.com/Cloudiny/totk-ps5-recomp) |
 
 ---
 
