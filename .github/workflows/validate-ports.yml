@@ -1,0 +1,50 @@
+name: Validate Community Ports PR
+
+on:
+  pull_request:
+    paths:
+      - "data/community_ports.json"
+      - "data/ports.json"
+      - "scripts/validate_community_ports.py"
+      - ".github/workflows/validate-ports.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/community_ports.json"
+      - "scripts/validate_community_ports.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce strict PR file scope for external contributors
+        if: github.event_name == 'pull_request' && github.actor != 'Cloudiny'
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          echo "Changed files:"
+          echo "$CHANGED"
+          for f in $CHANGED; do
+            if [ "$f" != "data/community_ports.json" ]; then
+              echo "::error::External Community Port PRs may ONLY modify data/community_ports.json (disallowed file: $f)"
+              exit 1
+            fi
+          done
+
+      - name: Run validator unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Validate community_ports.json (static + live GitHub anti-DMCA & release audit)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/validate_community_ports.py --official data/ports.json --community data/community_ports.json --live

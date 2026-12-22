@@ -1,0 +1,500 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Strict schema, contract, security, and anti-DMCA validator for data/community_ports.json."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any, Callable
+
+ALLOWED_KEYS = frozenset(
+    {
+        "id",
+        "title_id",
+        "name",
+        "series",
+        "author",
+        "author_url",
+        "repo",
+        "fallback_repo",
+        "data_slug",
+        "has_gui",
+        "default_res",
+        "default_fps_cap",
+        "default_framegen",
+        "default_fps_hud",
+        "default_hud_pos",
+        "supports_framegen",
+        "supports_fps_hud",
+        "supports_hud_position",
+        "supports_mods",
+        "gamebanana_game_id",
+        "youtube_id",
+        "status",
+        "resolution",
+        "fps",
+        "accent",
+        "accent2",
+        "badges",
+        "highlights_en",
+        "highlights_es",
+        "summary_en",
+        "summary_es",
+    }
+)
+
+REQUIRED_KEYS = (
+    "id",
+    "title_id",
+    "name",
+    "series",
+    "author",
+    "repo",
+    "has_gui",
+    "default_res",
+    "default_fps_cap",
+    "default_framegen",
+    "default_fps_hud",
+    "default_hud_pos",
+    "supports_framegen",
+    "supports_fps_hud",
+    "supports_hud_position",
+    "supports_mods",
+    "gamebanana_game_id",
+    "status",
+    "resolution",
+    "fps",
+    "accent",
+    "accent2",
+    "summary_en",
+    "highlights_en",
+)
+
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{1,23}$")
+TITLE_ID_RE = re.compile(r"^PPSA\d{5}$")
+REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,38}/[A-Za-z0-9_.-]{1,100}$")
+AUTHOR_RE = re.compile(r"^@?[A-Za-z0-9][A-Za-z0-9_.-]{0,38}$")
+HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+YT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+VALID_RES = frozenset({"1280x720", "1920x1080", "2560x1440", "3840x2160"})
+VALID_FPS_CAP = frozenset({30, 60, 120})
+VALID_FRAMEGEN = frozenset({"off", "fsr3"})
+VALID_HUD_POS = frozenset({"top_right", "top_center", "top_left", "bottom_left", "bottom_right"})
+VALID_STATUS = frozenset({"playable", "wip"})
+VALID_BADGES = frozenset({"60fps", "framegen", "mods", "ffpkg", "builders"})
+
+# OSI-approved open-source SPDX identifiers accepted for community ports.
+ALLOWED_LICENSES = frozenset(
+    {
+        "GPL-3.0",
+        "GPL-3.0-only",
+        "GPL-3.0-or-later",
+        "GPL-2.0",
+        "GPL-2.0-only",
+        "GPL-2.0-or-later",
+        "LGPL-3.0",
+        "LGPL-2.1",
+        "MIT",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "Apache-2.0",
+        "MPL-2.0",
+        "ISC",
+        "Zlib",
+    }
+)
+
+# Forbidden filenames/extensions in repository trees or release assets (anti-DMCA / anti-piracy / malware safety).
+FORBIDDEN_FILE_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?:^|/)(?:prod|title|console|dev)\.keys$", re.I), "decryption key file"),
+    (re.compile(r"\.(?:nsp|xci|nsz|xcz|nca|nup|romfs|ffpkg|spv)$", re.I), "copyrighted game/shader binary extension"),
+    (re.compile(r"(?:^|/)(?:romfs\.bin|eboot\.bin|ent_table\.bin|shader-cache\.pack)$", re.I), "pre-built game/shader binary"),
+    (re.compile(r"(?:^|/)(?:exefs|romfs)/", re.I), "extracted game dump directory (exefs/ or romfs/)"),
+)
+
+FORBIDDEN_RELEASE_ASSET_EXTS = (".exe", ".msi", ".bat", ".cmd", ".ps1", ".dmg", ".pkg", ".nsp", ".xci", ".nsz", ".xcz", ".nup", ".ffpkg", ".keys", ".bin")
+
+# Forbidden terms in JSON metadata, README, or release notes (anti-DMCA / zero piracy / zero key requests).
+BANNED_TEXT_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bprod\.keys\b", re.I), "references prod.keys (decrypted dumps only)"),
+    (re.compile(r"\btitle\.keys\b", re.I), "references title.keys (decrypted dumps only)"),
+    (re.compile(r"\b(?:download|get)\s+(?:the\s+)?(?:rom|nsp|xci|nsz|game\s+dump)\b", re.I), "ROM/game download reference"),
+    (re.compile(r"\b(?:nsw2u|nxbrew|ziperto|eggns|1fichier|mediafire|mega\.nz|anonfiles|gofile\.io)\b", re.I), "file-sharing / piracy host"),
+    (re.compile(r"drive\.google\.com/file/", re.I), "direct Google Drive file link"),
+    (re.compile(r"magnet:\?xt=urn:btih:", re.I), "torrent magnet link"),
+    (re.compile(r"\.torrent\b", re.I), "torrent file reference"),
+)
+
+HttpJsonFn = Callable[[str], Any]
+HttpTextFn = Callable[[str], str]
+
+
+def _default_headers() -> dict[str, str]:
+    headers = {
+        "User-Agent": "Cloudiny-CommunityPorts-Validator/1.0",
+        "Accept": "application/vnd.github+json",
+    }
+    tok = os.environ.get("GITHUB_TOKEN", "").strip()
+    if tok:
+        headers["Authorization"] = f"Bearer {tok}"
+    return headers
+
+
+def _http_get_json(url: str) -> Any:
+    req = urllib.request.Request(url, headers=_default_headers())
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _http_get_text(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "Cloudiny-CommunityPorts-Validator/1.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return resp.read(256 * 1024).decode("utf-8", errors="ignore")
+
+
+def _scan_text_for_banned(text: str, label: str, errors: list[str]) -> None:
+    if not text:
+        return
+    for pat, reason in BANNED_TEXT_PATTERNS:
+        if pat.search(text):
+            errors.append(f"{label}: banned anti-DMCA content detected ({reason})")
+
+
+def _scan_paths_for_forbidden(paths: list[str], label: str, errors: list[str]) -> None:
+    for p in paths:
+        norm = str(p).replace("\\", "/").strip()
+        for pat, reason in FORBIDDEN_FILE_PATTERNS:
+            if pat.search(norm):
+                errors.append(f"{label}: forbidden file path {norm!r} ({reason})")
+
+
+def validate_entry_static(
+    entry: Any,
+    index: int,
+    *,
+    official_ids: set[str],
+    official_tids: set[str],
+    official_repos: set[str],
+    official_slugs: set[str],
+    seen_ids: set[str],
+    seen_tids: set[str],
+    seen_repos: set[str],
+    seen_slugs: set[str],
+) -> list[str]:
+    errors: list[str] = []
+    prefix = f"entry[{index}]"
+    if not isinstance(entry, dict):
+        return [f"{prefix}: must be a JSON object"]
+
+    unknown = sorted(set(entry.keys()) - ALLOWED_KEYS)
+    if unknown:
+        errors.append(f"{prefix}: unknown/disallowed fields: {', '.join(unknown)}")
+
+    missing = [k for k in REQUIRED_KEYS if k not in entry]
+    if missing:
+        errors.append(f"{prefix}: missing required fields: {', '.join(missing)}")
+    if errors:
+        return errors
+
+    pid = str(entry["id"]).strip()
+    tid = str(entry["title_id"]).strip()
+    name = str(entry["name"]).strip()
+    series = str(entry["series"]).strip()
+    author = str(entry["author"]).strip()
+    repo = str(entry["repo"]).strip()
+    data_slug = str(entry.get("data_slug") or f"{pid}-ps5").strip()
+
+    if not ID_RE.fullmatch(pid):
+        errors.append(f"{prefix}: invalid id {pid!r} (expected lowercase [a-z0-9_-], 2-24 chars)")
+    if not TITLE_ID_RE.fullmatch(tid):
+        errors.append(f"{prefix}: invalid title_id {tid!r} (expected PPSAxxxxx)")
+    if not name or len(name) > 90:
+        errors.append(f"{prefix}: name must be 1-90 characters")
+    if not series or len(series) > 60:
+        errors.append(f"{prefix}: series must be 1-60 characters")
+    if not AUTHOR_RE.fullmatch(author):
+        errors.append(f"{prefix}: invalid author handle {author!r}")
+    if author.lstrip("@").lower() == "cloudiny":
+        errors.append(f"{prefix}: community ports cannot spoof author 'Cloudiny'")
+    if not REPO_RE.fullmatch(repo):
+        errors.append(f"{prefix}: invalid repo {repo!r} (expected 'owner/repo')")
+    elif repo.split("/", 1)[0].lower() == "cloudiny":
+        errors.append(f"{prefix}: community port repo cannot be under 'Cloudiny/'")
+
+    # Collision checks against official & other community ports
+    if pid.lower() in official_ids:
+        errors.append(f"{prefix}: id {pid!r} collides with an official Cloudiny port")
+    if pid.lower() in seen_ids:
+        errors.append(f"{prefix}: duplicate community id {pid!r}")
+    seen_ids.add(pid.lower())
+
+    if tid.upper() in official_tids:
+        errors.append(f"{prefix}: title_id {tid!r} collides with an official Cloudiny port")
+    if tid.upper() in seen_tids:
+        errors.append(f"{prefix}: duplicate community title_id {tid!r}")
+    seen_tids.add(tid.upper())
+
+    if repo.lower() in official_repos:
+        errors.append(f"{prefix}: repo {repo!r} collides with an official Cloudiny port")
+    if repo.lower() in seen_repos:
+        errors.append(f"{prefix}: duplicate community repo {repo!r}")
+    seen_repos.add(repo.lower())
+
+    if data_slug.lower() in official_slugs or data_slug.lower() in seen_slugs:
+        errors.append(f"{prefix}: data_slug {data_slug!r} collides with an existing port")
+    seen_slugs.add(data_slug.lower())
+
+    # Optional fields
+    author_url = str(entry.get("author_url") or "").strip()
+    if author_url and not (
+        author_url.startswith("https://github.com/")
+        or author_url.startswith("https://codeberg.org/")
+    ):
+        errors.append(f"{prefix}: author_url must be an https://github.com/ or https://codeberg.org/ profile URL")
+
+    fallback_repo = str(entry.get("fallback_repo") or "").strip()
+    if fallback_repo and not REPO_RE.fullmatch(fallback_repo):
+        errors.append(f"{prefix}: fallback_repo must be 'owner/repo' (Codeberg)")
+
+    yt = str(entry.get("youtube_id") or "").strip()
+    if yt and not YT_ID_RE.fullmatch(yt):
+        errors.append(f"{prefix}: invalid youtube_id {yt!r}")
+
+    # Mandatory headless contract defaults
+    if entry["has_gui"] is not False:
+        errors.append(f"{prefix}: has_gui MUST be false (headless PS5RecompHub engine required)")
+    if entry["default_res"] not in VALID_RES:
+        errors.append(f"{prefix}: default_res must be one of {sorted(VALID_RES)}")
+    if isinstance(entry["default_fps_cap"], bool) or entry["default_fps_cap"] not in VALID_FPS_CAP:
+        errors.append(f"{prefix}: default_fps_cap must be one of {sorted(VALID_FPS_CAP)}")
+    if entry["default_framegen"] not in VALID_FRAMEGEN:
+        errors.append(f"{prefix}: default_framegen must be 'off' or 'fsr3'")
+    if not isinstance(entry["default_fps_hud"], bool):
+        errors.append(f"{prefix}: default_fps_hud must be boolean")
+    if entry["default_hud_pos"] not in VALID_HUD_POS:
+        errors.append(f"{prefix}: default_hud_pos must be one of {sorted(VALID_HUD_POS)}")
+    for bkey in ("supports_framegen", "supports_fps_hud", "supports_hud_position", "supports_mods"):
+        if not isinstance(entry[bkey], bool):
+            errors.append(f"{prefix}: {bkey} must be boolean")
+    if entry["supports_framegen"] is False and entry["default_framegen"] != "off":
+        errors.append(f"{prefix}: default_framegen must be 'off' when supports_framegen is false")
+    if isinstance(entry["gamebanana_game_id"], bool) or not isinstance(entry["gamebanana_game_id"], int) or entry["gamebanana_game_id"] < 0:
+        errors.append(f"{prefix}: gamebanana_game_id must be a non-negative integer")
+
+    if entry["status"] not in VALID_STATUS:
+        errors.append(f"{prefix}: status must be 'playable' or 'wip'")
+    if not HEX_COLOR_RE.fullmatch(str(entry["accent"])):
+        errors.append(f"{prefix}: accent must be #RRGGBB")
+    if not HEX_COLOR_RE.fullmatch(str(entry["accent2"])):
+        errors.append(f"{prefix}: accent2 must be #RRGGBB")
+
+    badges = entry.get("badges", [])
+    if not isinstance(badges, list) or any(str(b) not in VALID_BADGES for b in badges):
+        errors.append(f"{prefix}: badges must be a subset of {sorted(VALID_BADGES)}")
+
+    summary_en = str(entry["summary_en"]).strip()
+    summary_es = str(entry.get("summary_es") or "").strip()
+    if len(summary_en) < 20 or len(summary_en) > 450:
+        errors.append(f"{prefix}: summary_en must be 20-450 characters")
+    if summary_es and len(summary_es) > 450:
+        errors.append(f"{prefix}: summary_es must be <= 450 characters")
+
+    hl_en = entry["highlights_en"]
+    if not isinstance(hl_en, list) or not (1 <= len(hl_en) <= 8) or any(not str(x).strip() for x in hl_en):
+        errors.append(f"{prefix}: highlights_en must be a list of 1-8 non-empty strings")
+    hl_es = entry.get("highlights_es", [])
+    if hl_es and (not isinstance(hl_es, list) or len(hl_es) > 8):
+        errors.append(f"{prefix}: highlights_es must be a list of <= 8 strings")
+
+    # Anti-DMCA text scan across all text fields
+    combined_text = "\n".join(
+        [
+            name,
+            series,
+            summary_en,
+            summary_es,
+            *(str(x) for x in (hl_en if isinstance(hl_en, list) else [])),
+            *(str(x) for x in (hl_es if isinstance(hl_es, list) else [])),
+        ]
+    )
+    _scan_text_for_banned(combined_text, f"{prefix} ({pid})", errors)
+    return errors
+
+
+def validate_entry_live(
+    entry: dict[str, Any],
+    *,
+    get_json: HttpJsonFn = _http_get_json,
+    get_text: HttpTextFn = _http_get_text,
+) -> list[str]:
+    """Audit live GitHub repository metadata, OSI license, file tree, and latest release assets."""
+    errors: list[str] = []
+    repo = str(entry["repo"]).strip()
+    label = f"live({repo})"
+
+    # 1. Repository metadata + OSI open-source license
+    try:
+        repo_meta = get_json(f"https://api.github.com/repos/{repo}")
+    except Exception as exc:
+        return [f"{label}: failed to fetch GitHub repo metadata: {exc}"]
+
+    if not isinstance(repo_meta, dict):
+        return [f"{label}: invalid repo metadata payload"]
+    if repo_meta.get("private") is True:
+        errors.append(f"{label}: repository must be public")
+    if repo_meta.get("archived") is True:
+        errors.append(f"{label}: repository is archived")
+    if repo_meta.get("disabled") is True:
+        errors.append(f"{label}: repository is disabled")
+
+    lic = repo_meta.get("license") if isinstance(repo_meta.get("license"), dict) else {}
+    spdx = str(lic.get("spdx_id") or "").strip()
+    if spdx not in ALLOWED_LICENSES:
+        errors.append(
+            f"{label}: repository MUST have an OSI-approved open-source LICENSE (found {spdx!r}; allowed: {', '.join(sorted(ALLOWED_LICENSES))})"
+        )
+
+    default_branch = str(repo_meta.get("default_branch") or "main").strip()
+
+    # 2. Repository file tree scan for forbidden DMCA/piracy/key/binary artifacts
+    try:
+        tree_data = get_json(f"https://api.github.com/repos/{repo}/git/trees/{default_branch}?recursive=1")
+        if isinstance(tree_data, dict) and isinstance(tree_data.get("tree"), list):
+            paths = [str(item.get("path", "")) for item in tree_data["tree"] if isinstance(item, dict)]
+            _scan_paths_for_forbidden(paths, f"{label} repo tree", errors)
+    except Exception as exc:
+        errors.append(f"{label}: could not audit repository file tree: {exc}")
+
+    # 3. Latest release audit: must contain *-linux-x64.AppImage + valid .sha256, zero forbidden assets
+    try:
+        rel = get_json(f"https://api.github.com/repos/{repo}/releases/latest")
+    except Exception as exc:
+        errors.append(f"{label}: no published /releases/latest found: {exc}")
+        return errors
+
+    if not isinstance(rel, dict) or not str(rel.get("tag_name") or "").strip():
+        errors.append(f"{label}: invalid latest release payload")
+        return errors
+    if rel.get("draft") is True:
+        errors.append(f"{label}: latest release cannot be a draft")
+
+    _scan_text_for_banned(str(rel.get("body") or ""), f"{label} release notes", errors)
+
+    assets = rel.get("assets") if isinstance(rel.get("assets"), list) else []
+    by_name: dict[str, dict[str, Any]] = {}
+    for a in assets:
+        if not isinstance(a, dict):
+            continue
+        aname = str(a.get("name") or "").strip()
+        if not aname:
+            continue
+        by_name[aname] = a
+        low = aname.lower()
+        if any(low.endswith(ext) for ext in FORBIDDEN_RELEASE_ASSET_EXTS):
+            errors.append(f"{label}: forbidden release asset {aname!r} (only Linux .AppImage + .sha256 allowed)")
+        _scan_paths_for_forbidden([aname], f"{label} release asset", errors)
+
+    appimages = [n for n in by_name if n.endswith("-linux-x64.AppImage")]
+    if not appimages:
+        errors.append(f"{label}: latest release missing required '*-linux-x64.AppImage' asset")
+    else:
+        app_name = appimages[0]
+        sha_name = f"{app_name}.sha256"
+        sha_asset = by_name.get(sha_name)
+        if not sha_asset or not sha_asset.get("browser_download_url"):
+            errors.append(f"{label}: latest release missing matching '{sha_name}' checksum sidecar")
+        else:
+            try:
+                sha_text = get_text(str(sha_asset["browser_download_url"])).strip()
+                tok = sha_text.split()[0].lower() if sha_text else ""
+                if not SHA256_RE.fullmatch(tok):
+                    errors.append(f"{label}: '{sha_name}' does not contain a valid 64-char SHA-256 hex digest")
+            except Exception as exc:
+                errors.append(f"{label}: failed to download '{sha_name}': {exc}")
+
+    return errors
+
+
+def validate_catalog_files(
+    official_path: Path,
+    community_path: Path,
+    *,
+    live: bool = False,
+    get_json: HttpJsonFn = _http_get_json,
+    get_text: HttpTextFn = _http_get_text,
+) -> list[str]:
+    errors: list[str] = []
+    official_raw = json.loads(official_path.read_text(encoding="utf-8"))
+    if not isinstance(official_raw, list):
+        return [f"{official_path}: must be a JSON array"]
+
+    official_ids = {str(p.get("id", "")).strip().lower() for p in official_raw if isinstance(p, dict)}
+    official_tids = {str(p.get("title_id", "")).strip().upper() for p in official_raw if isinstance(p, dict)}
+    official_repos = {str(p.get("repo") or "").strip().lower() for p in official_raw if isinstance(p, dict) and p.get("repo")}
+    official_slugs = {
+        str(p.get("data_slug") or f"{p.get('id', '')}-ps5").strip().lower()
+        for p in official_raw
+        if isinstance(p, dict)
+    }
+
+    try:
+        community_raw = json.loads(community_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"{community_path}: invalid JSON: {exc}"]
+
+    if not isinstance(community_raw, list):
+        return [f"{community_path}: must be a JSON array"]
+
+    seen_ids: set[str] = set()
+    seen_tids: set[str] = set()
+    seen_repos: set[str] = set()
+    seen_slugs: set[str] = set()
+
+    for idx, item in enumerate(community_raw):
+        static_errs = validate_entry_static(
+            item,
+            idx,
+            official_ids=official_ids,
+            official_tids=official_tids,
+            official_repos=official_repos,
+            official_slugs=official_slugs,
+            seen_ids=seen_ids,
+            seen_tids=seen_tids,
+            seen_repos=seen_repos,
+            seen_slugs=seen_slugs,
+        )
+        errors.extend(static_errs)
+        if live and not static_errs and isinstance(item, dict):
+            errors.extend(validate_entry_live(item, get_json=get_json, get_text=get_text))
+
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate Cloudiny community_ports.json")
+    parser.add_argument("--official", type=Path, default=Path("data/ports.json"))
+    parser.add_argument("--community", type=Path, default=Path("data/community_ports.json"))
+    parser.add_argument("--live", action="store_true", help="Also audit GitHub repo license, file tree, and latest release")
+    args = parser.parse_args(argv)
+
+    errors = validate_catalog_files(args.official, args.community, live=args.live)
+    if errors:
+        print("COMMUNITY PORT VALIDATION FAILED:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+    print(f"OK: {args.community} passed all {'static + live anti-DMCA' if args.live else 'static'} checks.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

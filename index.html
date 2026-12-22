@@ -37,7 +37,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
 </head>
 <body>
   <div class="bg-orb orb-1" aria-hidden="true"></div>
@@ -145,12 +145,15 @@
             <h2 class="section-title" data-i18n="cat_title">PS5 Port Catalog</h2>
           </div>
           <div class="controls">
-            <input id="search-input" class="search-input" type="search" placeholder="Search title or PPSA..." data-i18n-placeholder="search_ph" />
+            <input id="search-input" class="search-input" type="search" placeholder="Search title, PPSA, or author..." data-i18n-placeholder="search_ph" />
+            <a class="btn btn-submit-port" id="submit-port-btn" href="https://github.com/Cloudiny/Cloudiny.github.io/blob/main/CONTRIBUTING_PORTS.md" target="_blank" rel="noopener noreferrer" data-i18n="submit_port">+ Submit Community Port</a>
           </div>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter ports">
           <button type="button" class="filter-btn active" data-filter="all" data-i18n="f_all">All</button>
+          <button type="button" class="filter-btn" data-filter="official" data-i18n="f_official">Official (Cloudiny)</button>
+          <button type="button" class="filter-btn" data-filter="community" data-i18n="f_community">Community</button>
           <button type="button" class="filter-btn" data-filter="60fps" data-i18n="f_60fps">60 FPS Native</button>
           <button type="button" class="filter-btn" data-filter="framegen" data-i18n="f_fg">FrameGen / 120Hz</button>
           <button type="button" class="filter-btn" data-filter="mods" data-i18n="f_mods">GameBanana Mods</button>
@@ -232,6 +235,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

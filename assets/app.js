@@ -27,8 +27,11 @@ const I18N = {
     stat_pkg: "All-in-One UFS2",
     cat_eyebrow: "COMPATIBILITY & RELEASES",
     cat_title: "PS5 Port Catalog",
-    search_ph: "Search title or PPSA...",
+    search_ph: "Search title, PPSA, or author...",
+    submit_port: "+ Submit Community Port",
     f_all: "All",
+    f_official: "Official (Cloudiny)",
+    f_community: "Community",
     f_60fps: "60 FPS Native",
     f_fg: "FrameGen / 120Hz",
     f_mods: "GameBanana Mods",
@@ -57,7 +60,11 @@ const I18N = {
     btn_video: "▶ PS5 Gameplay",
     video_badge: "PS5 Hardware Capture",
     modal_open_yt: "Open on YouTube ↗",
-    empty_msg: "No ports match your filter."
+    empty_msg: "No ports match your filter.",
+    empty_community_msg: "No community ports published yet — submit yours via Pull Request!",
+    origin_official: "Official · by Cloudiny",
+    origin_community: "Community · by @{author}",
+    origin_community_note: "Third-party maintained"
   },
   es: {
     nav_hub: "Desktop Hub",
@@ -87,8 +94,11 @@ const I18N = {
     stat_pkg: "Todo-en-Uno UFS2",
     cat_eyebrow: "COMPATIBILIDAD Y DESCARGAS",
     cat_title: "Catálogo de Ports PS5",
-    search_ph: "Buscar juego o PPSA...",
+    search_ph: "Buscar juego, PPSA o autor...",
+    submit_port: "+ Enviar Port Comunitario",
     f_all: "Todos",
+    f_official: "Oficiales (Cloudiny)",
+    f_community: "Comunidad",
     f_60fps: "60 FPS Nativo",
     f_fg: "FrameGen / 120Hz",
     f_mods: "Mods GameBanana",
@@ -117,7 +127,11 @@ const I18N = {
     btn_video: "▶ Gameplay PS5",
     video_badge: "Captura Real en PS5",
     modal_open_yt: "Abrir en YouTube ↗",
-    empty_msg: "Ningún port coincide con el filtro."
+    empty_msg: "Ningún port coincide con el filtro.",
+    empty_community_msg: "Aún no hay ports comunitarios publicados — ¡envía el tuyo por Pull Request!",
+    origin_official: "Oficial · por Cloudiny",
+    origin_community: "Comunidad · por @{author}",
+    origin_community_note: "Mantenido por terceros"
   }
 };
 
@@ -134,8 +148,28 @@ let state = {
   useCodeberg: IS_CODEBERG_HOST
 };
 
-function repoHostBase() {
+function escapeHtml(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function repoHostBase(port) {
+  if (port && port.tier === "community") {
+    if (state.useCodeberg && port.fallback_repo) return "https://codeberg.org";
+    return "https://github.com";
+  }
   return state.useCodeberg ? "https://codeberg.org" : "https://github.com";
+}
+
+function portRepoSlug(port) {
+  if (port && port.tier === "community" && state.useCodeberg && port.fallback_repo) {
+    return port.fallback_repo;
+  }
+  return port ? port.repo || "" : "";
 }
 
 function rewriteStaticLinksForMirror() {
@@ -167,8 +201,14 @@ function applyI18n() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
+    const officialCount = state.ports.filter((p) => p.tier !== "community").length;
+    const communityCount = state.ports.filter((p) => p.tier === "community").length;
     if (key === "f_all" && state.ports.length > 0) {
       el.textContent = `${t(key)} (${state.ports.length})`;
+    } else if (key === "f_official" && officialCount > 0) {
+      el.textContent = `${t(key)} (${officialCount})`;
+    } else if (key === "f_community") {
+      el.textContent = `${t(key)} (${communityCount})`;
     } else {
       el.textContent = t(key);
     }
@@ -187,25 +227,37 @@ function renderPorts() {
   const grid = document.getElementById("ports-grid");
   const q = state.query.trim().toLowerCase();
   const filtered = state.ports.filter((p) => {
-    if (state.filter !== "all" && !(p.badges || []).includes(state.filter)) return false;
+    if (state.filter === "official" && p.tier === "community") return false;
+    if (state.filter === "community" && p.tier !== "community") return false;
+    if (
+      state.filter !== "all" &&
+      state.filter !== "official" &&
+      state.filter !== "community" &&
+      !(p.badges || []).includes(state.filter)
+    ) {
+      return false;
+    }
     if (!q) return true;
-    const hay = `${p.name} ${p.title_id} ${p.series} ${p.resolution} ${p.fps} ${p.summary_en} ${p.summary_es}`.toLowerCase();
+    const hay = `${p.name} ${p.title_id} ${p.series} ${p.author || "Cloudiny"} ${p.resolution} ${p.fps} ${p.summary_en || ""} ${p.summary_es || ""}`.toLowerCase();
     return hay.includes(q);
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1; text-align: center; padding: 32px 0;">${t("empty_msg")}</p>`;
+    const msg = state.filter === "community" && !q ? t("empty_community_msg") : t("empty_msg");
+    grid.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1; text-align: center; padding: 32px 0;">${escapeHtml(msg)}</p>`;
     return;
   }
 
   grid.innerHTML = filtered
     .map((p) => {
-      const summary = state.lang === "es" ? p.summary_es : p.summary_en;
-      const highlights = state.lang === "es" ? p.highlights_es : p.highlights_en;
+      const isCommunity = p.tier === "community";
+      const summary = (state.lang === "es" && p.summary_es ? p.summary_es : p.summary_en) || "";
+      const highlights = (state.lang === "es" && Array.isArray(p.highlights_es) && p.highlights_es.length ? p.highlights_es : p.highlights_en) || [];
       const hasRepo = Boolean(p.repo) && !p.release_soon;
-      const repoUrl = hasRepo ? `${repoHostBase()}/${p.repo}` : "";
+      const slug = portRepoSlug(p);
+      const repoUrl = hasRepo ? `${repoHostBase(p)}/${slug}` : "";
       const relUrl = hasRepo ? `${repoUrl}/releases` : "";
-      const stars = hasRepo ? state.starsByRepo[p.repo.toLowerCase()] : undefined;
+      const stars = hasRepo ? state.starsByRepo[(p.repo || "").toLowerCase()] : undefined;
       const starHtml = typeof stars === "number" ? `<span class="star-pill">★ ${stars}</span>` : "";
       const statusHtml =
         p.status === "wip" && p.release_soon
@@ -215,54 +267,80 @@ function renderPorts() {
             : `<span class="status-pill">${t("status_playable")}</span>`;
       const videoThumb = p.youtube_id
         ? `
-          <button type="button" class="card-video-wrap" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})" aria-label="${t("btn_video")} — ${p.name}">
-            <img class="card-video-img" src="https://i.ytimg.com/vi/${p.youtube_id}/hqdefault.jpg" alt="${p.name} PS5 Gameplay" loading="lazy" />
+          <button type="button" class="card-video-wrap" data-yt-id="${escapeHtml(p.youtube_id)}" data-yt-title="${escapeHtml(p.name)} (${escapeHtml(p.title_id)})" aria-label="${t("btn_video")} — ${escapeHtml(p.name)}">
+            <img class="card-video-img" src="https://i.ytimg.com/vi/${encodeURIComponent(p.youtube_id)}/hqdefault.jpg" alt="${escapeHtml(p.name)} PS5 Gameplay" loading="lazy" />
             <span class="card-video-play" aria-hidden="true">▶</span>
             <span class="card-video-badge">${t("video_badge")}</span>
           </button>
         `
         : "";
       const videoAction = p.youtube_id
-        ? `<button type="button" class="card-btn card-btn-yt" data-yt-id="${p.youtube_id}" data-yt-title="${p.name} (${p.title_id})">${t("btn_video")}</button>`
+        ? `<button type="button" class="card-btn card-btn-yt" data-yt-id="${escapeHtml(p.youtube_id)}" data-yt-title="${escapeHtml(p.name)} (${escapeHtml(p.title_id)})">${t("btn_video")}</button>`
         : "";
       const repoActions = hasRepo
         ? `
-              <a class="card-btn card-btn-repo" href="${repoUrl}" target="_blank" rel="noopener noreferrer">${t("btn_repo")} ↗</a>
-              <a class="card-btn card-btn-rel" href="${relUrl}" target="_blank" rel="noopener noreferrer">${t("btn_releases")} ↗</a>
+              <a class="card-btn card-btn-repo" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer">${t("btn_repo")} ↗</a>
+              <a class="card-btn card-btn-rel" href="${escapeHtml(relUrl)}" target="_blank" rel="noopener noreferrer">${t("btn_releases")} ↗</a>
           `
         : `
               <span class="card-btn card-btn-soon" aria-disabled="true">${t("btn_release_soon")}</span>
           `;
 
+      const cleanAuthor = String(p.author || "Cloudiny").replace(/^@+/, "");
+      const authorUrl =
+        isCommunity && p.author_url && /^https:\/\/(github\.com|codeberg\.org)\//.test(p.author_url)
+          ? p.author_url
+          : isCommunity
+            ? `https://github.com/${encodeURIComponent((p.repo || cleanAuthor).split("/")[0])}`
+            : state.useCodeberg
+              ? "https://codeberg.org/Cloudiny"
+              : "https://github.com/Cloudiny";
+      const originLabel = isCommunity
+        ? t("origin_community").replace("{author}", cleanAuthor)
+        : t("origin_official");
+      const originHtml = isCommunity
+        ? `
+            <div class="card-origin-bar">
+              <a class="origin-pill origin-pill-community" href="${escapeHtml(authorUrl)}" target="_blank" rel="noopener noreferrer">◆ ${escapeHtml(originLabel)} ↗</a>
+              <span class="origin-note">${escapeHtml(t("origin_community_note"))}</span>
+            </div>
+          `
+        : `
+            <div class="card-origin-bar">
+              <a class="origin-pill origin-pill-official" href="${escapeHtml(authorUrl)}" target="_blank" rel="noopener noreferrer">★ ${escapeHtml(originLabel)}</a>
+            </div>
+          `;
+
       return `
-        <article class="port-card" style="--card-accent: ${p.accent}; --card-accent2: ${p.accent2};">
+        <article class="port-card" style="--card-accent: ${escapeHtml(p.accent || "#1a75ff")}; --card-accent2: ${escapeHtml(p.accent2 || "#f5c542")};">
           <div class="card-banner">
             <div class="card-top-row">
-              <span class="tid-pill">${p.title_id}</span>
+              <span class="tid-pill">${escapeHtml(p.title_id)}</span>
               <div style="display:flex; gap:6px; align-items:center;">
                 ${starHtml}
                 ${statusHtml}
               </div>
             </div>
-            <h3 class="card-title">${p.name}</h3>
-            <div class="card-series">${p.series}</div>
+            <h3 class="card-title">${escapeHtml(p.name)}</h3>
+            <div class="card-series">${escapeHtml(p.series)}</div>
           </div>
           ${videoThumb}
           <div class="card-body">
             <div class="spec-row">
-              <span class="spec-chip">${p.resolution}</span>
-              <span class="spec-chip">${p.fps}</span>
+              <span class="spec-chip">${escapeHtml(p.resolution)}</span>
+              <span class="spec-chip">${escapeHtml(p.fps)}</span>
               ${(p.badges || []).includes("mods") ? `<span class="spec-chip">GameBanana Mods</span>` : ""}
               ${(p.badges || []).includes("ffpkg") ? `<span class="spec-chip">.ffpkg UFS2</span>` : ""}
             </div>
-            <p class="card-summary">${summary}</p>
+            <p class="card-summary">${escapeHtml(summary)}</p>
             <ul class="card-list">
-              ${highlights.map((h) => `<li>${h}</li>`).join("")}
+              ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
             </ul>
             <div class="card-actions">
               ${videoAction}
               ${repoActions}
             </div>
+            ${originHtml}
           </div>
         </article>
       `;
@@ -386,7 +464,41 @@ async function init() {
   });
 
   const res = await fetch("data/ports.json");
-  state.ports = await res.json();
+  const officialRaw = await res.json();
+  const official = (Array.isArray(officialRaw) ? officialRaw : []).map((p) => ({
+    ...p,
+    tier: "official",
+    author: "Cloudiny"
+  }));
+  const officialIds = new Set(official.map((p) => String(p.id || "").toLowerCase()));
+  const officialTids = new Set(official.map((p) => String(p.title_id || "").toUpperCase()));
+
+  let community = [];
+  try {
+    const cRes = await fetch("data/community_ports.json");
+    if (cRes.ok) {
+      const cRaw = await cRes.json();
+      if (Array.isArray(cRaw)) {
+        community = cRaw
+          .filter(
+            (p) =>
+              p &&
+              typeof p === "object" &&
+              !officialIds.has(String(p.id || "").toLowerCase()) &&
+              !officialTids.has(String(p.title_id || "").toUpperCase())
+          )
+          .map((p) => ({
+            ...p,
+            tier: "community",
+            author: String(p.author || "Community").replace(/^@+/, "")
+          }));
+      }
+    }
+  } catch (_) {
+    // Optional community catalog fallback
+  }
+
+  state.ports = [...official, ...community];
   document.getElementById("stat-ports").textContent = String(state.ports.length);
   applyI18n();
   fetchLiveStars();

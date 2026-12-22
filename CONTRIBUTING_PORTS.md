@@ -1,0 +1,71 @@
+# Submitting a Community Port to PS5RecompHub
+
+`PS5RecompHub` supports third-party **Community Ports** alongside official Cloudiny ports. Community ports appear with a distinct **`Community · by @author`** badge on both the web catalog and inside `PS5RecompHub` (with a one-time third-party notice before opening).
+
+---
+
+## Strict Requirements (Anti-DMCA & Safety Gate)
+
+Every Pull Request is automatically checked by CI (`validate-ports.yml`) and manually reviewed before merging. Submissions failing **any** requirement below will be rejected:
+
+1. **PR Scope:** Modify **`data/community_ports.json` ONLY**. Never edit `data/ports.json`, website HTML/JS, or workflows.
+2. **Zero Copyrighted Assets or Keys (Zero Tolerance):**
+   - Your repository tree, release notes, and release assets must contain **ZERO** game dumps (`exefs/`, `romfs/`, `.nsp`, `.xci`, `.nsz`, `.xcz`, `.nup`, `.nca`, `romfs.bin`), encryption keys (`prod.keys`, `title.keys`), pre-built PS5 game binaries (`eboot.bin`, `ent_table.bin`, `.ffpkg`), or precompiled shaders (`.spv`, `shader-cache.pack`).
+   - Never link to ROM sites, piracy hosts, or key downloads. Engines must strictly accept user-owned, already-decrypted dumps.
+3. **Open-Source License:** Your GitHub repository must be public and include an OSI-approved open-source `LICENSE` (e.g. `GPL-3.0-or-later`, `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`).
+4. **Headless `PS5RecompHub` Contract:**
+   - Implement the [PS5RecompHub Port Engine Specification](https://github.com/Cloudiny/ps5-recomp-windows/blob/main/docs/PORT_CONTRACT.md) with `"has_gui": false` and all 5 mandatory graphics/HUD defaults (`default_res`, `default_fps_cap`, `default_framegen`, `default_fps_hud`, `default_hud_pos`).
+   - Publish a GitHub Release (`/releases/latest`) containing a `*-linux-x64.AppImage` **and** a matching `.AppImage.sha256` sidecar. (No `.exe`, `.msi`, `.bat`, or `.sh` installers in releases.)
+5. **Unique Identifiers:** Your `id`, `title_id` (`PPSAxxxxx`), `repo`, and `data_slug` must not collide with any official or existing community port.
+6. **Optional Codeberg Mirror:** If you also mirror your releases on Codeberg, set `"fallback_repo": "owner/repo"` so `PS5RecompHub` can fall back automatically if GitHub is unreachable.
+
+---
+
+## Example Entry (`data/community_ports.json`)
+
+```json
+{
+  "id": "mygame",
+  "title_id": "PPSA99500",
+  "name": "My Example Game",
+  "series": "Action / Adventure",
+  "author": "YourGitHubHandle",
+  "author_url": "https://github.com/YourGitHubHandle",
+  "repo": "YourGitHubHandle/mygame-ps5-recomp",
+  "data_slug": "mygame-ps5",
+  "has_gui": false,
+  "default_res": "2560x1440",
+  "default_fps_cap": 60,
+  "default_framegen": "off",
+  "default_fps_hud": true,
+  "default_hud_pos": "top_right",
+  "supports_framegen": false,
+  "supports_fps_hud": true,
+  "supports_hud_position": true,
+  "supports_mods": false,
+  "gamebanana_game_id": 0,
+  "status": "playable",
+  "resolution": "1440p",
+  "fps": "60 FPS",
+  "accent": "#0ea5e9",
+  "accent2": "#f5c542",
+  "badges": ["60fps", "ffpkg", "builders"],
+  "highlights_en": [
+    "Native PS5 static recompilation verified on real hardware at 1440p 60 FPS",
+    "Offline pre-compiled SPIR-V shader cache and DualSense support",
+    "Headless PS5RecompHub engine with loose files & .ffpkg support"
+  ],
+  "summary_en": "Community-maintained native PS5 static recompilation of My Example Game running at 1440p 60 FPS on real PS5 hardware."
+}
+```
+
+---
+
+## Local Validation Before Opening a PR
+
+1. Test your headless `.AppImage` inside `PS5RecompHub` via `local_ports.json`.
+2. Run the automated validator locally:
+   ```bash
+   python3 scripts/validate_community_ports.py --official data/ports.json --community data/community_ports.json --live
+   ```
+3. Open a Pull Request modifying only `data/community_ports.json`.
