@@ -17,7 +17,9 @@ Every Pull Request is automatically checked by CI (`validate-ports.yml`) and man
    - Implement the [PS5RecompHub Port Engine Specification](https://github.com/Cloudiny/ps5-recomp-windows/blob/main/docs/PORT_CONTRACT.md) with `"has_gui": false` and all 5 mandatory graphics/HUD defaults (`default_res`, `default_fps_cap`, `default_framegen`, `default_fps_hud`, `default_hud_pos`).
    - Publish a GitHub Release (`/releases/latest`) containing a `*-linux-x64.AppImage` **and** a matching `.AppImage.sha256` sidecar. (No `.exe`, `.msi`, `.bat`, or `.sh` installers in releases.)
 5. **Unique Identifiers:** Your `id`, `title_id` (`PPSAxxxxx`), `repo`, and `data_slug` must not collide with any official or existing community port.
-6. **Optional Codeberg Mirror:** If you also mirror your releases on Codeberg, set `"fallback_repo": "owner/repo"` so `PS5RecompHub` can fall back automatically if GitHub is unreachable.
+6. **Optional Gameplay Video (`youtube_id`) & Codeberg Mirror (`fallback_repo`):**
+   - Set `"youtube_id": "<11-char YouTube video ID>"` to display a real PS5 hardware gameplay preview thumbnail and embedded player on both the web catalog and `PS5RecompHub`.
+   - If you also mirror your releases on Codeberg, set `"fallback_repo": "owner/repo"` (which is also audited by the same anti-DMCA & SHA-256 validator) so `PS5RecompHub` can fall back automatically if GitHub is unreachable.
 
 ---
 
@@ -32,6 +34,8 @@ Every Pull Request is automatically checked by CI (`validate-ports.yml`) and man
   "author": "YourGitHubHandle",
   "author_url": "https://github.com/YourGitHubHandle",
   "repo": "YourGitHubHandle/mygame-ps5-recomp",
+  "fallback_repo": "YourGitHubHandle/mygame-ps5-recomp",
+  "youtube_id": "dQw4w9WgXcQ",
   "data_slug": "mygame-ps5",
   "has_gui": false,
   "default_res": "2560x1440",

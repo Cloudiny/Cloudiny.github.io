@@ -11,4 +11,6 @@
 ### Port Details
 - **Game / Title ID:** `PPSAxxxxx`
 - **Repository:** `https://github.com/<owner>/<repo>`
+- **Optional Codeberg Mirror (`fallback_repo`):** `owner/repo` *(optional)*
+- **Optional PS5 Gameplay Video (`youtube_id`):** `<YouTube video ID>` *(optional — real PS5 capture)*
 - **Real PS5 Hardware Verification Notes:** (e.g., PS5 Fat/Slim/Pro, resolution, FPS, audio, saves)

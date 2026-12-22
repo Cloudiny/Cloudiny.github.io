@@ -421,6 +421,46 @@ def validate_entry_live(
             except Exception as exc:
                 errors.append(f"{label}: failed to download '{sha_name}': {exc}")
 
+    # 4. If an optional Codeberg fallback_repo is declared, run the exact same anti-DMCA & release audit on Codeberg!
+    fb_repo = str(entry.get("fallback_repo") or "").strip()
+    if fb_repo:
+        fb_label = f"live-codeberg({fb_repo})"
+        try:
+            cb_meta = get_json(f"https://codeberg.org/api/v1/repos/{fb_repo}")
+            if isinstance(cb_meta, dict):
+                if cb_meta.get("private") is True:
+                    errors.append(f"{fb_label}: Codeberg mirror repository must be public")
+                cb_branch = str(cb_meta.get("default_branch") or "main").strip()
+                try:
+                    cb_tree = get_json(
+                        f"https://codeberg.org/api/v1/repos/{fb_repo}/git/trees/{cb_branch}?recursive=1"
+                    )
+                    if isinstance(cb_tree, dict) and isinstance(cb_tree.get("tree"), list):
+                        cb_paths = [str(it.get("path", "")) for it in cb_tree["tree"] if isinstance(it, dict)]
+                        _scan_paths_for_forbidden(cb_paths, f"{fb_label} repo tree", errors)
+                except Exception as exc:
+                    errors.append(f"{fb_label}: could not audit Codeberg file tree: {exc}")
+            cb_rel = get_json(f"https://codeberg.org/api/v1/repos/{fb_repo}/releases/latest")
+            if isinstance(cb_rel, dict):
+                _scan_text_for_banned(str(cb_rel.get("body") or ""), f"{fb_label} release notes", errors)
+                cb_assets = cb_rel.get("assets") if isinstance(cb_rel.get("assets"), list) else []
+                cb_by_name: dict[str, dict[str, Any]] = {}
+                for a in cb_assets:
+                    if not isinstance(a, dict):
+                        continue
+                    aname = str(a.get("name") or "").strip()
+                    if not aname:
+                        continue
+                    cb_by_name[aname] = a
+                    if any(aname.lower().endswith(ext) for ext in FORBIDDEN_RELEASE_ASSET_EXTS):
+                        errors.append(f"{fb_label}: forbidden Codeberg release asset {aname!r}")
+                    _scan_paths_for_forbidden([aname], f"{fb_label} release asset", errors)
+                cb_apps = [n for n in cb_by_name if n.endswith("-linux-x64.AppImage")]
+                if not cb_apps or f"{cb_apps[0]}.sha256" not in cb_by_name:
+                    errors.append(f"{fb_label}: Codeberg latest release missing *-linux-x64.AppImage or matching .sha256")
+        except Exception as exc:
+            errors.append(f"{fb_label}: failed to audit Codeberg fallback_repo: {exc}")
+
     return errors
 
 
