@@ -121,13 +121,43 @@ const I18N = {
   }
 };
 
+const IS_CODEBERG_HOST =
+  typeof window !== "undefined" &&
+  (window.location.hostname.endsWith(".codeberg.page") || window.location.hostname === "codeberg.org");
+
 let state = {
   lang: localStorage.getItem("cloudiny_lang") || ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en"),
   filter: "all",
   query: "",
   ports: [],
-  starsByRepo: {}
+  starsByRepo: {},
+  useCodeberg: IS_CODEBERG_HOST
 };
+
+function repoHostBase() {
+  return state.useCodeberg ? "https://codeberg.org" : "https://github.com";
+}
+
+function rewriteStaticLinksForMirror() {
+  if (!state.useCodeberg) return;
+  document.querySelectorAll('a[href^="https://github.com/Cloudiny"]').forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    if (href.endsWith("/stargazers")) {
+      a.setAttribute("href", href.replace("https://github.com/", "https://codeberg.org/").replace(/\/stargazers$/, "/stars"));
+    } else {
+      a.setAttribute("href", href.replace("https://github.com/", "https://codeberg.org/"));
+    }
+    if (a.textContent.trim() === "GitHub ↗") {
+      a.textContent = "Codeberg ↗";
+    } else if (a.textContent.trim() === "github.com/Cloudiny") {
+      a.textContent = "codeberg.org/Cloudiny";
+    } else if (a.dataset.i18n === "hub_repo") {
+      a.textContent = "Codeberg / Releases ↗";
+    } else if (a.dataset.i18n === "cta_github") {
+      a.textContent = state.lang === "es" ? "Seguir a @Cloudiny en Codeberg" : "Follow @Cloudiny on Codeberg";
+    }
+  });
+}
 
 function t(key) {
   return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
@@ -149,6 +179,7 @@ function applyI18n() {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === state.lang);
   });
+  rewriteStaticLinksForMirror();
   renderPorts();
 }
 
@@ -172,7 +203,7 @@ function renderPorts() {
       const summary = state.lang === "es" ? p.summary_es : p.summary_en;
       const highlights = state.lang === "es" ? p.highlights_es : p.highlights_en;
       const hasRepo = Boolean(p.repo) && !p.release_soon;
-      const repoUrl = hasRepo ? `https://github.com/${p.repo}` : "";
+      const repoUrl = hasRepo ? `${repoHostBase()}/${p.repo}` : "";
       const relUrl = hasRepo ? `${repoUrl}/releases` : "";
       const stars = hasRepo ? state.starsByRepo[p.repo.toLowerCase()] : undefined;
       const starHtml = typeof stars === "number" ? `<span class="star-pill">★ ${stars}</span>` : "";
@@ -242,31 +273,54 @@ function renderPorts() {
 const HUB_REPO = "cloudiny/ps5-recomp-windows";
 
 async function fetchLiveStars() {
-  try {
-    const res = await fetch("https://api.github.com/users/Cloudiny/repos?per_page=100");
-    if (!res.ok) return;
-    const repos = await res.json();
+  const portRepos = new Set(state.ports.filter((p) => p.repo && !p.release_soon).map((p) => p.repo.toLowerCase()));
+  const countedRepos = new Set([...portRepos, HUB_REPO]);
+
+  const applyRepos = (repos, starField) => {
     let total = 0;
-    const portRepos = new Set(state.ports.filter((p) => p.repo && !p.release_soon).map((p) => p.repo.toLowerCase()));
-    const countedRepos = new Set([...portRepos, HUB_REPO]);
     for (const r of repos) {
       const full = (r.full_name || "").toLowerCase();
       if (countedRepos.has(full)) {
-        state.starsByRepo[full] = r.stargazers_count || 0;
-        total += r.stargazers_count || 0;
+        const count = Number(r[starField] || 0);
+        state.starsByRepo[full] = count;
+        total += count;
       }
     }
     const hubStars = state.starsByRepo[HUB_REPO];
     const hubStarsEl = document.getElementById("hub-stars");
-    if (hubStarsEl && typeof hubStars === "number") {
+    if (hubStarsEl && typeof hubStars === "number" && hubStars > 0) {
       hubStarsEl.textContent = `★ ${hubStars}`;
     }
     if (total > 0) {
       document.getElementById("stat-stars").textContent = String(total);
     }
     renderPorts();
+  };
+
+  try {
+    const res = await fetch("https://api.github.com/users/Cloudiny/repos?per_page=100");
+    if (res.ok) {
+      const repos = await res.json();
+      if (Array.isArray(repos)) {
+        applyRepos(repos, "stargazers_count");
+        return;
+      }
+    }
+    throw new Error("GitHub API unavailable");
   } catch (_) {
-    // Graceful offline / rate-limit fallback
+    try {
+      const cbRes = await fetch("https://codeberg.org/api/v1/users/Cloudiny/repos?limit=50");
+      if (cbRes.ok) {
+        state.useCodeberg = true;
+        rewriteStaticLinksForMirror();
+        const cbRepos = await cbRes.json();
+        if (Array.isArray(cbRepos)) {
+          applyRepos(cbRepos, "stars_count");
+        }
+      }
+    } catch (_2) {
+      // Graceful offline fallback
+    }
   }
 }
 
