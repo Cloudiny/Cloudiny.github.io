@@ -1,5 +1,47 @@
 [
   {
+    "id": "m4b",
+    "title_id": "PPSA89210",
+    "name": "Metroid Prime 4: Beyond",
+    "series": "First-Person Action-Adventure",
+    "repo": null,
+    "release_soon": true,
+    "data_slug": "m4b-ps5",
+    "has_gui": false,
+    "default_res": "2560x1440",
+    "default_fps_cap": 60,
+    "default_framegen": "off",
+    "default_fps_hud": true,
+    "default_hud_pos": "bottom_left",
+    "supports_framegen": false,
+    "supports_fps_hud": true,
+    "supports_hud_position": false,
+    "supports_mods": false,
+    "gamebanana_game_id": 0,
+    "status": "wip",
+    "resolution": "1440p / 4K (Target)",
+    "fps": "60 FPS (Target)",
+    "accent": "#06b6d4",
+    "accent2": "#a855f7",
+    "badges": ["builders"],
+    "highlights_en": [
+      "Work in Progress — static AArch64 lifting of all 4 ExeFS modules (29.22 MiB .text) underway",
+      "Compact centralized shader corpus extracted offline (1,345 unique Maxwell / 1,348 Ampere shaders)",
+      "Targeting native 1440p–4K @ 60 FPS on PS5 RADV NAVI21 Vulkan 1.4",
+      "Native DualSense controller, 48 kHz audio & VP9/H264 movie playback integration",
+      "Headless PS5RecompHub engine in active development — hardware boot testing coming soon"
+    ],
+    "highlights_es": [
+      "En Desarrollo (WIP) — levantamiento estático AArch64 de los 4 módulos ExeFS (29.22 MiB .text) en curso",
+      "Corpus compacto y centralizado de shaders extraído offline (1,345 shaders únicos Maxwell / 1,348 Ampere)",
+      "Objetivo 1440p–4K nativo a 60 FPS en PS5 RADV NAVI21 Vulkan 1.4",
+      "Integración nativa de DualSense, audio 48 kHz y reproducción de cinemáticas VP9/H264",
+      "Engine headless para PS5RecompHub en desarrollo activo — pruebas de arranque en PS5 próximamente"
+    ],
+    "summary_en": "Work-in-progress native PlayStation 5 static recompilation of Metroid Prime 4: Beyond targeting 1440p–4K @ 60 FPS with offline shader precompilation and headless PS5RecompHub support.",
+    "summary_es": "Recompilación estática nativa para PlayStation 5 en desarrollo (WIP) de Metroid Prime 4: Beyond con objetivo 1440p–4K a 60 FPS, precompilación offline de shaders y soporte headless en PS5RecompHub."
+  },
+  {
     "id": "smpj",
     "title_id": "PPSA89209",
     "name": "Super Mario Party Jamboree",
