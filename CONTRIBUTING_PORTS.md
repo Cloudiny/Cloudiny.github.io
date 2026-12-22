@@ -20,6 +20,9 @@ Every Pull Request is automatically checked by CI (`validate-ports.yml`) and man
 6. **Optional Gameplay Video (`youtube_id`) & Codeberg Mirror (`fallback_repo`):**
    - Set `"youtube_id": "<11-char YouTube video ID>"` to display a real PS5 hardware gameplay preview thumbnail and embedded player on both the web catalog and `PS5RecompHub`.
    - If you also mirror your releases on Codeberg, set `"fallback_repo": "owner/repo"` (which is also audited by the same anti-DMCA & SHA-256 validator) so `PS5RecompHub` can fall back automatically if GitHub is unreachable.
+7. **Bundled Hub Software & New Dependencies:**
+   - `PS5RecompHub` bundles `clang-20`/`lld-20`, `gcc-13`/`g++-13`, `make`, `ninja`, `ps5-kit-v1`, `glslang-tools`, `libvulkan-dev`, `libopus-dev`, `glslang-dev`, `libshaderc-dev`, `libvulkan-memory-allocator-dev`, `.NET 10.0` (`dotnet`), `zstd`, `p7zip-full`, and Python 3.12 (`capstone`, `lz4`, `numpy`, `Pillow`).
+   - **If your port requires ANY new dependency or tool not included in the Hub**, you **MUST** open an issue on [`Cloudiny/ps5-recomp-windows`](https://github.com/Cloudiny/ps5-recomp-windows/issues) first so it can be reviewed and added to the shared runtime before your PR is merged.
 
 ---
 
