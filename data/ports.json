@@ -331,7 +331,7 @@
     "series": "Musou / Action",
     "repo": "Cloudiny/hwai-ps5-recomp",
     "has_gui": false,
-    "default_res": "2560x1440",
+    "default_res": "3840x2160",
     "default_fps_cap": 60,
     "default_framegen": "off",
     "default_fps_hud": true,
