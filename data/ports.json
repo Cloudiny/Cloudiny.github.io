@@ -368,35 +368,35 @@
     "repo": "Cloudiny/dkb-ps5-recomp",
     "has_gui": false,
     "default_res": "2560x1440",
-    "default_fps_cap": 30,
-    "default_framegen": "fsr3",
+    "default_fps_cap": 60,
+    "default_framegen": "off",
     "default_fps_hud": true,
     "default_hud_pos": "top_center",
     "supports_framegen": true,
     "supports_fps_hud": true,
     "supports_hud_position": true,
     "status": "playable",
-    "resolution": "1080p / 1440p",
-    "fps": "55–60 FPS + FG2X",
+    "resolution": "1440p / 4K FSR3",
+    "fps": "60 FPS Native",
     "accent": "#eab308",
     "accent2": "#22c55e",
     "badges": ["60fps", "framegen", "ffpkg", "builders"],
     "highlights_en": [
-      "Verified on PS5 Fat & Slim at 1080p (54–58 FPS) & 1440p (50–56 FPS)",
-      "AMD FSR 3.1 upscaling + optional 2x Frame Generation",
-      "Zero offline shader misses & per-user PS5 save isolation",
-      "DualSense prompts & single-file ShadowMountPlus .ffpkg (UFS2)",
-      "Full Linux & Windows Desktop Builder"
+      "PS5 Fat/Slim verified: 1440p FSR 3.1 Quality @ locked 60 FPS (59.9 avg, Frame Gen OFF)",
+      "4K (3840x2160) FSR 3.1 Quality @ 45–60 FPS (~55 avg) native + optional 2x FrameGen",
+      "Zen 2 CCX-pinned 4-thread RADV replay, AVX2 memcmp, RDTSC clock & piecewise-DM heap guard",
+      "Zero-stall shader cache, DualSense prompts, per-user PS5 saves & ShadowMountPlus .ffpkg",
+      "Headless Linux AppImage + universal PS5RecompHub with Fast Update (--eboot-only)"
     ],
     "highlights_es": [
-      "Verificado en PS5 Fat y Slim a 1080p (54–58 FPS) y 1440p (50–56 FPS)",
-      "Reescalado AMD FSR 3.1 + Frame Generation 2x opcional",
-      "Cero misses de shaders offline y guardado aislado por usuario en PS5",
-      "Botones DualSense e imagen única ShadowMountPlus .ffpkg (UFS2)",
-      "Desktop Builder completo para Linux y Windows"
+      "Verificado en PS5 Fat/Slim: 1440p FSR 3.1 Quality a 60 FPS clavados (59.9 avg, sin FrameGen)",
+      "4K (3840x2160) FSR 3.1 Quality a 45–60 FPS (~55 avg) nativos + FrameGen 2x opcional",
+      "Replay RADV 4 hilos con afinidad Zen 2 CCX, memcmp AVX2, reloj RDTSC y heap guard DM",
+      "Shaders sin tirones, botones DualSense, saves aislados por usuario PS5 y .ffpkg",
+      "AppImage Linux headless + PS5RecompHub universal con Fast Update (--eboot-only)"
     ],
-    "summary_en": "Flagship PS5 Fat/Slim static recompilation port of Donkey Kong Bananza powered by Mesa RADV, AMD FSR 3.1, and zero-stall offline shader packs.",
-    "summary_es": "Port insignia de recompilación estática de Donkey Kong Bananza para PS5 Fat/Slim con Mesa RADV, AMD FSR 3.1 y shaders precompilados sin tirones."
+    "summary_en": "Flagship PS5 Fat/Slim static recompilation of Donkey Kong Bananza running at locked 60 FPS in 1440p FSR 3.1 Quality (Frame Gen OFF) and ~55 FPS native in 4K FSR 3.1 Quality.",
+    "summary_es": "Port insignia de recompilación estática de Donkey Kong Bananza en PS5 Fat/Slim a 60 FPS clavados en 1440p FSR 3.1 Quality (sin FrameGen) y ~55 FPS nativos en 4K FSR 3.1 Quality."
   },
   {
     "id": "totk",
