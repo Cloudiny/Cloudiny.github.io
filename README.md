@@ -1,6 +1,6 @@
 # Cloudiny — Native PS5 Static Recompilation Hub
 
-> Official showcase and compatibility index for **Cloudiny's** native PlayStation 5 (`x86_64-sie-ps5`) static recompilation ports and one-click Desktop Builders (Linux AppImage & Windows x64).
+> Official showcase and compatibility index for **Cloudiny's** native PlayStation 5 (`x86_64-sie-ps5`) static recompilation ports, powered by the universal **PS5RecompHub** (Windows 10/11 & Linux).
 >
 > **Live Site:** `https://cloudiny.github.io` · **Bilingual UI (EN / ES)**
 

@@ -17,7 +17,7 @@ const I18N = {
     hero_title_1: "Native PlayStation 5",
     hero_title_2: "Static Recompilations",
     hero_sub:
-      "Open-source static recompilation ports and one-click Desktop Builders (Linux AppImage & Windows) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
+      "Open-source static recompilation ports powered by the universal PS5RecompHub (Windows 10/11 & Linux) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
     cta_explore: "Explore All Ports",
     cta_youtube: "▶ Watch PS5 Footage on YouTube",
     cta_github: "Follow @Cloudiny on GitHub",
@@ -37,25 +37,25 @@ const I18N = {
     f_mods: "GameBanana Mods",
     f_ffpkg: "All-in-One .ffpkg",
     how_eyebrow: "ZERO COPYRIGHTED ASSETS · USER-OWNED DUMPS ONLY",
-    how_title: "How the Desktop Builders Work",
-    step1_t: "Download the Builder",
+    how_title: "How PS5RecompHub Works",
+    step1_t: "Download PS5RecompHub",
     step1_d:
-      "Grab the Linux AppImage or Windows x64 ZIP from any port's GitHub Releases page. Zero manual toolchain or compiler setup required.",
+      "Grab the universal PS5RecompHub for Windows 10/11 (.zip with shared WSL2 + ps5-kit) or Linux (.AppImage). It downloads and runs each port's headless engine automatically with zero manual toolchain setup.",
     step2_t: "Point to Your Legal Dump",
     step2_d:
-      "Select your decrypted game folder. The Builder lifts the binary to native x86_64-sie-ps5, pre-compiles offline SPIR-V shaders, and optionally stages DualSense prompts & GameBanana mods.",
+      "Select your decrypted game folder or .nup/.nx container. PS5RecompHub lifts the binary to native x86_64-sie-ps5, pre-compiles offline SPIR-V shaders, and optionally stages DualSense prompts & GameBanana mods.",
     step3_t: "Deploy to PS5 in One Click",
     step3_d:
       "Pack a verified ShadowMountPlus .ffpkg (UFS2) or deploy loose folders straight to your PS5 over passive FTP and play immediately.",
     legal_h: "Legal & Preservation Notice:",
     legal_b:
-      "No game binaries, ROMs, RomFS assets, decryption keys, or proprietary firmware are hosted or distributed in any Cloudiny repository or Builder release. You must legally own and dump your own copy of each game.",
+      "No game binaries, ROMs, RomFS assets, decryption keys, or proprietary firmware are hosted or distributed in any Cloudiny repository or PS5RecompHub release. You must legally own and dump your own copy of each game.",
     footer_tag: "PS5 Static Recompilation Projects",
     status_playable: "Playable on PS5",
     status_wip: "WIP · Playable on PS5",
     status_in_progress: "Work in Progress",
     btn_repo: "Repository",
-    btn_releases: "Builder / Releases",
+    btn_releases: "Releases",
     btn_release_soon: "Release Soon",
     btn_video: "▶ PS5 Gameplay",
     video_badge: "PS5 Hardware Capture",
@@ -84,7 +84,7 @@ const I18N = {
     hero_title_1: "Recompilaciones Estáticas",
     hero_title_2: "Nativas para PlayStation 5",
     hero_sub:
-      "Ports open-source de recompilación estática y Desktop Builders en un clic (Linux AppImage y Windows) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
+      "Ports open-source de recompilación estática impulsados por el PS5RecompHub universal (Windows 10/11 y Linux) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
     cta_explore: "Ver Todos los Ports",
     cta_youtube: "▶ Ver Gameplay PS5 en YouTube",
     cta_github: "Seguir a @Cloudiny en GitHub",
@@ -104,25 +104,25 @@ const I18N = {
     f_mods: "Mods GameBanana",
     f_ffpkg: "Todo-en-Uno .ffpkg",
     how_eyebrow: "CERO ARCHIVOS CON COPYRIGHT · SOLO DUMPS PROPIOS",
-    how_title: "Cómo Funcionan los Desktop Builders",
-    step1_t: "Descarga el Builder",
+    how_title: "Cómo Funciona PS5RecompHub",
+    step1_t: "Descarga PS5RecompHub",
     step1_d:
-      "Baja el AppImage de Linux o el ZIP de Windows x64 desde la sección Releases de cada port. No necesitas configurar compiladores manualmente.",
+      "Baja el PS5RecompHub universal para Windows 10/11 (.zip con WSL2 + ps5-kit compartido) o Linux (.AppImage). Descarga y ejecuta automáticamente el motor headless de cada port sin configurar compiladores.",
     step2_t: "Selecciona tu Dump Legal",
     step2_d:
-      "Apunta a tu carpeta descifrada del juego. El Builder compila el binario nativo x86_64-sie-ps5, precompila los shaders SPIR-V offline y prepara botones DualSense y mods de GameBanana.",
+      "Apunta a tu carpeta descifrada o contenedor .nup/.nx del juego. PS5RecompHub compila el binario nativo x86_64-sie-ps5, precompila los shaders SPIR-V offline y prepara botones DualSense y mods de GameBanana.",
     step3_t: "Despliega a tu PS5 en un Clic",
     step3_d:
       "Empaqueta un archivo único ShadowMountPlus .ffpkg (UFS2) verificado o sube las carpetas por FTP pasivo a tu PS5 y juega de inmediato.",
     legal_h: "Aviso Legal y de Preservación:",
     legal_b:
-      "Ningún repositorio o Builder de Cloudiny incluye binarios de juegos, ROMs, RomFS, llaves de descifrado ni firmware propietario. Debes poseer y extraer tu propia copia legal de cada juego.",
+      "Ningún repositorio o release de PS5RecompHub de Cloudiny incluye binarios de juegos, ROMs, RomFS, llaves de descifrado ni firmware propietario. Debes poseer y extraer tu propia copia legal de cada juego.",
     footer_tag: "Proyectos de Recompilación Estática PS5",
     status_playable: "Jugable en PS5",
     status_wip: "WIP · Jugable en PS5",
     status_in_progress: "En Desarrollo (WIP)",
     btn_repo: "Repositorio",
-    btn_releases: "Builder / Releases",
+    btn_releases: "Releases",
     btn_release_soon: "Release Soon · Próximamente",
     btn_video: "▶ Gameplay PS5",
     video_badge: "Captura Real en PS5",
@@ -463,7 +463,7 @@ async function init() {
     renderPorts();
   });
 
-  const res = await fetch("data/ports.json");
+  const res = await fetch("data/ports.json?v=9", { cache: "no-cache" });
   const officialRaw = await res.json();
   const official = (Array.isArray(officialRaw) ? officialRaw : []).map((p) => ({
     ...p,
@@ -475,7 +475,7 @@ async function init() {
 
   let community = [];
   try {
-    const cRes = await fetch("data/community_ports.json");
+    const cRes = await fetch("data/community_ports.json?v=9", { cache: "no-cache" });
     if (cRes.ok) {
       const cRaw = await cRes.json();
       if (Array.isArray(cRaw)) {
