@@ -1,5 +1,47 @@
 [
   {
+    "id": "yosh",
+    "title_id": "PPSA89211",
+    "name": "Yoshi and the Mysterious Book",
+    "series": "2.5D Platformer (UE5)",
+    "repo": null,
+    "release_soon": true,
+    "data_slug": "yosh-ps5",
+    "has_gui": false,
+    "default_res": "2560x1440",
+    "default_fps_cap": 60,
+    "default_framegen": "off",
+    "default_fps_hud": true,
+    "default_hud_pos": "bottom_left",
+    "supports_framegen": false,
+    "supports_fps_hud": true,
+    "supports_hud_position": false,
+    "supports_mods": false,
+    "gamebanana_game_id": 0,
+    "status": "wip",
+    "resolution": "1440p / 4K",
+    "fps": "60 FPS (WIP)",
+    "accent": "#22c55e",
+    "accent2": "#facc15",
+    "badges": ["builders"],
+    "highlights_en": [
+      "Work in Progress — Title ID PPSA89211 reserved and Phase 0 signed PS5 FSELF verified (18.19 MiB)",
+      "Good-Feel UE5.4 Sage (NVN2RHI, SM5) on internal C++20 static lifter & Vulkan RADV NAVI21 runtime",
+      "Double Oodle Kraken GlobalShaderCache parser verified: 4,980 unique NVN2 shaders (0 errors)",
+      "IoStore TOC v6 inline ExportBundleData shader extraction & SPIR-V translation pipeline active",
+      "Headless PS5RecompHub architecture — live PS5 hardware bring-up underway"
+    ],
+    "highlights_es": [
+      "En Desarrollo (WIP) — Title ID PPSA89211 asignado y FSELF de PS5 Fase 0 firmado y verificado (18.19 MiB)",
+      "Good-Feel UE5.4 Sage (NVN2RHI, SM5) sobre lifter estático C++20 interno y runtime Vulkan RADV NAVI21",
+      "Parser doble Oodle Kraken de GlobalShaderCache verificado: 4,980 shaders NVN2 únicos (0 errores)",
+      "Extracción inline de shaders ExportBundleData en IoStore TOC v6 y traducción SPIR-V en curso",
+      "Arquitectura headless PS5RecompHub — arranque en hardware PS5 real en progreso"
+    ],
+    "summary_en": "Work-in-progress native PlayStation 5 static recompilation of Yoshi and the Mysterious Book (UE5.4 NVN2RHI, PPSA89211). Phase 0 signed PS5 FSELF and offline Oodle shader extractor verified; full static lifting and hardware bring-up underway.",
+    "summary_es": "Recompilación estática nativa para PlayStation 5 en desarrollo (WIP) de Yoshi and the Mysterious Book (UE5.4 NVN2RHI, PPSA89211). FSELF Fase 0 firmado y extractor offline Oodle verificados; levantamiento estático y pruebas en PS5 real en progreso."
+  },
+  {
     "id": "m4b",
     "title_id": "PPSA89210",
     "name": "Metroid Prime 4: Beyond",
