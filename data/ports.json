@@ -331,9 +331,9 @@
     "series": "Musou / Action",
     "repo": "Cloudiny/hwai-ps5-recomp",
     "has_gui": false,
-    "default_res": "1920x1080",
+    "default_res": "2560x1440",
     "default_fps_cap": 60,
-    "default_framegen": "fsr3",
+    "default_framegen": "off",
     "default_fps_hud": true,
     "default_hud_pos": "top_left",
     "supports_framegen": true,
@@ -341,27 +341,27 @@
     "supports_hud_position": true,
     "youtube_id": "C5QcrYLld-0",
     "status": "playable",
-    "resolution": "1080p / 1440p",
-    "fps": "60 FPS",
+    "resolution": "1440p / 4K FSR",
+    "fps": "60 FPS Native",
     "accent": "#f59e0b",
     "accent2": "#38bdf8",
     "badges": ["60fps", "ffpkg", "builders"],
     "highlights_en": [
-      "Native PS5 static recompilation on Mesa RADV NAVI21 (1080p @ 60 FPS)",
-      "Offline SPIR-V shader cache & DualSense controller integration",
-      "PS5 Control Deck & live performance HUD",
-      "ShadowMountPlus .ffpkg (UFS2) single-file packaging",
-      "Bilingual Desktop Builder for Linux & Windows"
+      "PS5 Fat/Slim verified: 1440p Native & 1440p → 4K FSR 1 (EASU + RCAS) @ 60 FPS (Frame Gen OFF)",
+      "Async FIFO vk_submit_thread + lock-free texture slots (~58–60 FPS combat, 0 FATALs)",
+      "Full KTGL offline SPIR-V shader cache (root.rdb + system.rdb) & DualSense prompts",
+      "Zonai PS5 Control Deck, live telemetry HUD & ShadowMountPlus .ffpkg (UFS2)",
+      "Headless Linux AppImage + universal PS5RecompHub for Windows & Linux"
     ],
     "highlights_es": [
-      "Recompilación estática nativa para PS5 en Mesa RADV NAVI21 (1080p a 60 FPS)",
-      "Caché de shaders SPIR-V offline e integración nativa con DualSense",
-      "Control Deck PS5 y HUD de rendimiento en vivo",
-      "Empaquetado todo-en-uno ShadowMountPlus .ffpkg (UFS2)",
-      "Desktop Builder bilingüe para Linux y Windows"
+      "Verificado en PS5 Fat/Slim: 1440p Nativo y 1440p → 4K FSR 1 (EASU + RCAS) a 60 FPS (sin FrameGen)",
+      "Hilo FIFO asíncrono vk_submit_thread + slots de texturas lock-free (~58–60 FPS en combate, 0 FATALs)",
+      "Caché SPIR-V offline completa KTGL (root.rdb + system.rdb) y botones DualSense",
+      "Control Deck Zonai PS5, HUD de telemetría en vivo y ShadowMountPlus .ffpkg (UFS2)",
+      "AppImage Linux headless + PS5RecompHub universal para Windows y Linux"
     ],
-    "summary_en": "High-density Musou action brought natively to PlayStation 5 with RADV Vulkan rendering, DualSense haptics, and streamlined .ffpkg packaging.",
-    "summary_es": "Acción Musou nativa en PlayStation 5 con renderizado RADV Vulkan, soporte DualSense y empaquetado simplificado en .ffpkg."
+    "summary_en": "High-density Musou action brought natively to PlayStation 5 (Mesa RADV NAVI21) at 1440p native and 4K FSR (1440p → 4K) @ 60 FPS with Frame Gen OFF, DualSense haptics, and .ffpkg packaging.",
+    "summary_es": "Acción Musou nativa en PlayStation 5 (Mesa RADV NAVI21) a 1440p nativo y 4K FSR (1440p → 4K) a 60 FPS sin FrameGen, con soporte DualSense y empaquetado .ffpkg."
   },
   {
     "id": "orbitals",
