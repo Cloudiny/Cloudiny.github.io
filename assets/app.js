@@ -224,10 +224,14 @@ function rewriteStaticLinksForMirror() {
   if (!state.useCodeberg) return;
   document.querySelectorAll('a[href^="https://github.com/Cloudiny"]').forEach((a) => {
     const href = a.getAttribute("href") || "";
-    if (href.endsWith("/stargazers")) {
-      a.setAttribute("href", href.replace("https://github.com/", "https://codeberg.org/").replace(/\/stargazers$/, "/stars"));
+    const rewritten = href
+      .replace("https://github.com/", "https://codeberg.org/")
+      .replace("/blob/main/", "/src/branch/main/")
+      .replace("/tree/main/", "/src/branch/main/");
+    if (rewritten.endsWith("/stargazers")) {
+      a.setAttribute("href", rewritten.replace(/\/stargazers$/, "/stars"));
     } else {
-      a.setAttribute("href", href.replace("https://github.com/", "https://codeberg.org/"));
+      a.setAttribute("href", rewritten);
     }
     if (a.textContent.trim() === "GitHub ↗") {
       a.textContent = "Codeberg ↗";
