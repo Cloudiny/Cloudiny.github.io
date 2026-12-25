@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "generated_by": "PS5RecompHub",
+  "runtimes": [
+    {
+      "id": "ps5recomphub_nxrt",
+      "family": "nxrt",
+      "name": "NXRT C++20 Multi-Title Runtime",
+      "asset_filename": "ps5recomphub-runtime-nxrt.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_nxrt_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 32.6,
+      "abi": "NxrtGameDescriptorV1",
+      "language": "C++20",
+      "graphics_backend": "Mesa RADV Vulkan 1.3 + SPIR-V 1.3 + FSR1 / TAAU",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1",
+        "taau"
+      ],
+      "framegen_supported": false,
+      "video_codecs": [
+        "dav1d AV1",
+        "FFmpeg H.264",
+        "libvpx VP8/VP9"
+      ],
+      "audio_codecs": [
+        "AudioOut 48kHz",
+        "opus"
+      ],
+      "romfs_modes_supported": [
+        "loose",
+        "nup"
+      ],
+      "ini_pattern": "<slug>.ini",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid",
+        "nro_loader_139",
+        "in_map_region_wide"
+      ],
+      "memory_profile": "DMEM thread stacks + 256 MiB tex pool + 16 MiB VMA + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for SW2 or SW titles built on the C++20 NXRT ABI (NxrtGameDescriptorV1), including titles needing .nup/.nx RomFS archives, NRO dynamic loading (nro_loader_139), wide region memory mapping, TAAU or FSR1 upscaling, or AV1/H.264/VP9/Opus media playback.",
+      "use_when_es": "Usar para títulos de SW2 o SW basados en la ABI C++20 NXRT (NxrtGameDescriptorV1), incluidos juegos que requieran archivos RomFS .nup/.nx, carga dinámica NRO (nro_loader_139), mapeo amplio de memoria, reescalado TAAU o FSR1, o reproducción AV1/H.264/VP9/Opus.",
+      "limitations_en": "Does not include FG2X FrameGen (framegen_supported=false) or chat:u / IpcDomain services. Larger binary footprint (~32.6 MiB) than single-title C11 runtimes.",
+      "limitations_es": "No incluye FrameGen FG2X (framegen_supported=false) ni servicios chat:u / IpcDomain. Tiene mayor tamaño binario (~32.6 MiB) que los runtimes C11 dedicados."
+    },
+    {
+      "id": "ps5recomphub_las",
+      "family": "las",
+      "name": "LAS C11 Multi-Title Runtime",
+      "asset_filename": "ps5recomphub-runtime-las.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_las_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 27.5,
+      "abi": "LasGameDescriptorV1",
+      "language": "C11",
+      "graphics_backend": "Mesa RADV Vulkan + FSR1 + SPIR-V",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1"
+      ],
+      "framegen_supported": false,
+      "video_codecs": [
+        "libvpx VP9",
+        "host"
+      ],
+      "audio_codecs": [
+        "AudioOut 48kHz"
+      ],
+      "romfs_modes_supported": [
+        "loose"
+      ],
+      "ini_pattern": "dkb.ini / totk.ini (ps5_cfg_ver=2)",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid",
+        "las_rt_game_version"
+      ],
+      "memory_profile": "Patched RADV + Title Heap + stock emutls + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for C11 LAS-family ports (LasGameDescriptorV1) such as dkb and totk using loose exefs/romfs directories, Native 4K/1440p or FSR1 upscaling, and optional libvpx VP9 video playback.",
+      "use_when_es": "Usar para ports C11 de la familia LAS (LasGameDescriptorV1) como dkb y totk con directorios loose exefs/romfs, resolución nativa 4K/1440p o reescalado FSR1 y reproducción opcional libvpx VP9.",
+      "limitations_en": "Does NOT include chat:u, hwopus, or IpcDomain services — use ps5recomphub_las_hwai for titles requiring those! Loose RomFS only (no .nup), no TAAU, and no FrameGen.",
+      "limitations_es": "NO incluye chat:u, hwopus ni IpcDomain: ¡usa ps5recomphub_las_hwai para títulos que los necesiten! Solo admite RomFS loose (sin .nup), sin TAAU y sin FrameGen."
+    },
+    {
+      "id": "ps5recomphub_las_hwai",
+      "family": "las_hwai",
+      "name": "LAS-HWAI C11 Runtime (chat:u + hwopus)",
+      "asset_filename": "ps5recomphub-runtime-las-hwai.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_las_hwai_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 25.7,
+      "abi": "LasGameDescriptorV1",
+      "language": "C11",
+      "graphics_backend": "Mesa RADV Vulkan + FSR1 + SPIR-V",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1"
+      ],
+      "framegen_supported": false,
+      "video_codecs": [
+        "host"
+      ],
+      "audio_codecs": [
+        "hwopus",
+        "AudioOut 48kHz"
+      ],
+      "romfs_modes_supported": [
+        "loose"
+      ],
+      "ini_pattern": "hwaoi.ini",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid",
+        "chat:u",
+        "hwopus",
+        "IpcDomain"
+      ],
+      "memory_profile": "Patched RADV + Title Heap + stock emutls + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for C11 LAS-ABI ports (such as hwai) that require chat:u, hwopus hardware Opus audio decoding, and IpcDomain IPC domain routing.",
+      "use_when_es": "Usar para ports C11 con ABI LAS (como hwai) que requieran los servicios chat:u, decodificación de audio hwopus y enrutamiento IPC IpcDomain.",
+      "limitations_en": "Loose RomFS only (no .nup), no libvpx VP9 software decode (host video only), no TAAU, and no FrameGen.",
+      "limitations_es": "Solo admite RomFS loose (sin .nup), sin decodificación libvpx VP9 (solo vídeo host), sin TAAU y sin FrameGen."
+    },
+    {
+      "id": "ps5recomphub_eow",
+      "family": "c2",
+      "name": "EOW C11 Runtime (Offline SPIR-V + VP9 WebM)",
+      "asset_filename": "ps5recomphub-runtime-eow.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_eow_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 23.6,
+      "abi": "EowGameDescriptorV1",
+      "language": "C11",
+      "graphics_backend": "Mesa RADV Vulkan + FSR1 + Offline SPIR-V pack",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1"
+      ],
+      "framegen_supported": false,
+      "video_codecs": [
+        "libvpx VP9 WebM"
+      ],
+      "audio_codecs": [
+        "AudioOut 48kHz"
+      ],
+      "romfs_modes_supported": [
+        "loose"
+      ],
+      "ini_pattern": "eowrecomp.ini",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid",
+        "tri_rod_overlay"
+      ],
+      "memory_profile": "Zero-VFS-stall cache + stock emutls + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for C11 EowGameDescriptorV1 ports (such as eow) relying on offline SPIR-V .pack shader caches, zero-VFS-stall asset caching, libvpx VP9 WebM cutscenes, and tri_rod_overlay.",
+      "use_when_es": "Usar para ports C11 con ABI EowGameDescriptorV1 (como eow) que empleen cachés de shaders SPIR-V .pack offline, caché sin bloqueos de VFS, cinemáticas libvpx VP9 WebM y tri_rod_overlay.",
+      "limitations_en": "Loose RomFS only (no .nup), no TAAU, no FrameGen, and no chat:u or hwopus services.",
+      "limitations_es": "Solo admite RomFS loose (sin .nup), sin TAAU, sin FrameGen y sin servicios chat:u ni hwopus."
+    },
+    {
+      "id": "ps5recomphub_orbitals",
+      "family": "c4",
+      "name": "Orbitals C11 UE5 + FG2X FrameGen Runtime",
+      "asset_filename": "ps5recomphub-runtime-orbitals.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_orbitals_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 19.8,
+      "abi": "OrbitalsGameDescriptorV1",
+      "language": "C11",
+      "graphics_backend": "Mesa RADV Vulkan + UE5 + FG2X FrameGen",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1",
+        "taau"
+      ],
+      "framegen_supported": true,
+      "video_codecs": [
+        "host"
+      ],
+      "audio_codecs": [
+        "AudioOut 48kHz"
+      ],
+      "romfs_modes_supported": [
+        "loose"
+      ],
+      "ini_pattern": "Orbitals.ini",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid",
+        "fg2x_framegen"
+      ],
+      "memory_profile": "UE5 shader & FG2X pacing + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for UE5-based C11 ports (OrbitalsGameDescriptorV1) requiring FG2X frame generation (framegen_supported=true) or TAAU/FSR1 upscaling with UE5 shader pacing.",
+      "use_when_es": "Usar para ports C11 basados en UE5 (OrbitalsGameDescriptorV1) que requieran generación de fotogramas FG2X (framegen_supported=true) o reescalado TAAU/FSR1 con pacing de shaders UE5.",
+      "limitations_en": "Loose RomFS only (no .nup), host video decode only, and no hwopus or chat:u services.",
+      "limitations_es": "Solo admite RomFS loose (sin .nup), solo decodificación de vídeo host y sin servicios hwopus ni chat:u."
+    },
+    {
+      "id": "ps5recomphub_bayo2",
+      "family": "c3",
+      "name": "Bayo2 Low-Overhead C11 Runtime",
+      "asset_filename": "ps5recomphub-runtime-bayo2.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_bayo2_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 19.8,
+      "abi": "Bayo2GameDescriptorV1",
+      "language": "C11",
+      "graphics_backend": "Mesa RADV Vulkan + Native 4K / FSR1",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1"
+      ],
+      "framegen_supported": false,
+      "video_codecs": [
+        "host"
+      ],
+      "audio_codecs": [
+        "AudioOut 48kHz",
+        "opus"
+      ],
+      "romfs_modes_supported": [
+        "loose"
+      ],
+      "ini_pattern": "bayo2.ini",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid"
+      ],
+      "memory_profile": "Low-overhead C runtime + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for lightweight C11 ports matching Bayo2GameDescriptorV1 that target Native 1440p/4K or FSR1 at 60 FPS with minimal runtime memory overhead.",
+      "use_when_es": "Usar para ports C11 ligeros compatibles con Bayo2GameDescriptorV1 orientados a Native 1440p/4K o FSR1 a 60 FPS con mínimo consumo de memoria.",
+      "limitations_en": "Loose RomFS only (no .nup), no TAAU, no FrameGen, and no extended DMEM budget.",
+      "limitations_es": "Solo admite RomFS loose (sin .nup), sin TAAU, sin FrameGen y sin presupuesto extendido de DMEM."
+    },
+    {
+      "id": "ps5recomphub_bayo3",
+      "family": "c1",
+      "name": "Bayo3 Extended-DMEM C11 Runtime",
+      "asset_filename": "ps5recomphub-runtime-bayo3.eboot.bin",
+      "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_bayo3_eboot.bin",
+      "version": "1.0.0",
+      "size_mib": 25.8,
+      "abi": "Bayo3GameDescriptorV1",
+      "language": "C11",
+      "graphics_backend": "Mesa RADV Vulkan + FSR1 / Native 4K",
+      "upscalers_supported": [
+        "native",
+        "none",
+        "fsr",
+        "fsr1"
+      ],
+      "framegen_supported": false,
+      "video_codecs": [
+        "host"
+      ],
+      "audio_codecs": [
+        "AudioOut 48kHz",
+        "opus"
+      ],
+      "romfs_modes_supported": [
+        "loose"
+      ],
+      "ini_pattern": "bayo3.ini",
+      "special_services": [
+        "sm",
+        "nvn",
+        "fs",
+        "hid"
+      ],
+      "memory_profile": "Extended DMEM budget + 0 PT_TLS",
+      "clean_room_invariants": [
+        "0_pt_tls",
+        "0_lifted_symbols",
+        "valid_ps5_fself_or_elf"
+      ],
+      "use_when_en": "Use for heavier C11 ports matching Bayo3GameDescriptorV1 that require an extended DMEM memory budget with Native 1440p/4K or FSR1 rendering.",
+      "use_when_es": "Usar para ports C11 más exigentes compatibles con Bayo3GameDescriptorV1 que requieran un presupuesto extendido de memoria DMEM con renderizado Native 1440p/4K o FSR1.",
+      "limitations_en": "Loose RomFS only (no .nup), no TAAU, no FrameGen, and host video decode only.",
+      "limitations_es": "Solo admite RomFS loose (sin .nup), sin TAAU, sin FrameGen y solo decodificación de vídeo host."
+    }
+  ]
+}
