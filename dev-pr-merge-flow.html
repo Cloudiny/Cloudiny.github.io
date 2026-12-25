@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5RecompHub v1.0.0 — DEV Testing, 7-Session Proof &amp; Official Merge PR Flow</title>
+  <style>
+    :root {
+      --background: #0d1117;
+      --foreground: #e6edf3;
+      --card: rgba(22, 27, 34, 0.88);
+      --card-solid: #161b22;
+      --border: #2a3340;
+      --primary: #3fb950;
+      --primary-foreground: #051b0c;
+      --secondary: #212833;
+      --secondary-foreground: #dbe4ef;
+      --muted-foreground: #8b98a9;
+      --chart-1: #58a6ff;
+      --chart-2: #a371f7;
+      --chart-3: #39d0d8;
+      --chart-4: #f0883e;
+      --chart-5: #f778ba;
+      --chart-6: #7ee787;
+      --warning: #e3b341;
+      --success: #3fb950;
+      --error: #f85149;
+      --ambient-a: rgba(63, 185, 80, 0.14);
+      --ambient-b: rgba(57, 208, 216, 0.10);
+      --grid-dot: rgba(230, 237, 243, 0.12);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.36);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --card: rgba(255, 255, 255, 0.92);
+        --card-solid: #ffffff;
+        --border: #cbd5e1;
+        --primary: #16a34a;
+        --primary-foreground: #ffffff;
+        --secondary: #e2e8f0;
+        --secondary-foreground: #1e293b;
+        --muted-foreground: #475569;
+        --chart-1: #0284c7;
+        --chart-2: #7c3aed;
+        --chart-3: #0d9488;
+        --chart-4: #d97706;
+        --chart-5: #db2777;
+        --chart-6: #16a34a;
+        --warning: #ca8a04;
+        --success: #16a34a;
+        --error: #dc2626;
+        --ambient-a: rgba(22, 163, 74, 0.09);
+        --ambient-b: rgba(2, 132, 199, 0.07);
+        --grid-dot: rgba(15, 23, 42, 0.13);
+        --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.07);
+        color-scheme: light;
+      }
+    }
+
+    :root[data-theme="light"] {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --border: #cbd5e1;
+      --primary: #16a34a;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --chart-1: #0284c7;
+      --chart-2: #7c3aed;
+      --chart-3: #0d9488;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #16a34a;
+      --warning: #ca8a04;
+      --success: #16a34a;
+      --error: #dc2626;
+      --ambient-a: rgba(22, 163, 74, 0.09);
+      --ambient-b: rgba(2, 132, 199, 0.07);
+      --grid-dot: rgba(15, 23, 42, 0.13);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.07);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(ellipse 60% 45% at 15% 0%, var(--ambient-a), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 10%, var(--ambient-b), transparent 65%);
+      background-attachment: fixed;
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 20px 24px;
+      }
+    }
+
+    body.is-embed {
+      padding: 10px 14px;
+    }
+
+    body.is-embed #back-to-hub-link {
+      display: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.is-embed .container {
+      gap: 10px;
+    }
+
+    .sketch-font {
+      font-family: "Virgil", "Comic Sans MS", "Segoe Print", "Bradley Hand", ui-rounded, system-ui, sans-serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 1120px) {
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-pill {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .back-hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--secondary);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-hub-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .page-title {
+      margin: 5px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 768px) {
+      .page-title {
+        font-size: 24px;
+      }
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn, .lang-btn, .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .mode-btn:hover, .lang-btn:hover, .theme-btn:hover {
+      color: var(--foreground);
+      background: var(--secondary);
+    }
+
+    .mode-btn.active, .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .lang-sep {
+      color: var(--border);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      color: var(--muted-foreground);
+    }
+
+    .metric-value {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted-foreground);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 7.6fr) minmax(320px, 4.4fr);
+      }
+    }
+
+    .card {
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .canvas-card {
+      overflow: hidden;
+    }
+
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .mode-caption {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .excalidraw-grid {
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease, transform 0.15s ease;
+    }
+
+    .node-halo {
+      opacity: 0.18;
+      transition: opacity 0.22s ease;
+    }
+
+    .node-group:hover .node-halo,
+    .node-group.node-selected .node-halo {
+      opacity: 0.48;
+    }
+
+    .node-group:hover .node-box {
+      filter: drop-shadow(0 0 9px var(--primary));
+    }
+
+    .node-group.node-selected .node-box {
+      filter: drop-shadow(0 0 12px var(--primary));
+      stroke-width: 3.2;
+    }
+
+    .node-dim {
+      opacity: 0.22;
+    }
+
+    .node-dim .node-halo {
+      opacity: 0.04;
+    }
+
+    .edge {
+      cursor: pointer;
+      transition: opacity 0.22s ease, stroke-width 0.18s ease;
+    }
+
+    .edge-dim {
+      opacity: 0.13;
+    }
+
+    .edge-active {
+      stroke-dasharray: 8 5;
+      animation: flowDash 1.1s linear infinite;
+      filter: drop-shadow(0 0 4px currentColor);
+    }
+
+    .edge-highlight {
+      stroke-width: 3.3;
+      filter: drop-shadow(0 0 7px currentColor);
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -26;
+      }
+    }
+
+    .c-chart-1 { color: var(--chart-1); }
+    .c-chart-2 { color: var(--chart-2); }
+    .c-chart-3 { color: var(--chart-3); }
+    .c-chart-4 { color: var(--chart-4); }
+    .c-chart-5 { color: var(--chart-5); }
+    .c-fg { color: var(--foreground); }
+    .c-warn { color: var(--warning); }
+    .c-success { color: var(--success); }
+    .c-error { color: var(--error); }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-pad {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    body.is-embed .topbar {
+      padding-bottom: 10px;
+      gap: 10px;
+    }
+
+    body.is-embed .metric-card {
+      padding: 9px 12px;
+    }
+
+    body.is-embed .sidebar {
+      gap: 10px;
+    }
+
+    body.is-embed .panel-pad {
+      padding: 12px 14px;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+    }
+
+    .insp-badge {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .insp-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .insp-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+    }
+
+    .insp-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      line-height: 1.45;
+    }
+
+    .bullet-arrow {
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .table-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .table-total {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .gate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .gate-title {
+      font-weight: 600;
+      font-size: 11.5px;
+      word-break: break-word;
+    }
+
+    .gate-desc {
+      font-size: 11px;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .chip-ok {
+      color: var(--success);
+      background: rgba(63, 185, 80, 0.14);
+      border-color: rgba(63, 185, 80, 0.35);
+    }
+
+    .chip-info {
+      color: var(--chart-1);
+      background: rgba(88, 166, 255, 0.14);
+      border-color: rgba(88, 166, 255, 0.35);
+    }
+
+    .chip-warn {
+      color: var(--warning);
+      background: rgba(227, 179, 65, 0.14);
+      border-color: rgba(227, 179, 65, 0.35);
+    }
+
+    .chip-err {
+      color: var(--error);
+      background: rgba(248, 81, 73, 0.14);
+      border-color: rgba(248, 81, 73, 0.35);
+    }
+
+    .table-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+
+    /* Bottom Proof Bundle & Contract Strip */
+    .quickstart-strip {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-color: rgba(63, 185, 80, 0.34);
+      background:
+        radial-gradient(circle at 8% 15%, var(--ambient-a), transparent 46%),
+        radial-gradient(circle at 92% 85%, var(--ambient-b), transparent 46%),
+        var(--card);
+    }
+
+    .strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .strip-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .strip-badge {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--success);
+      background: rgba(63, 185, 80, 0.14);
+      border: 1px solid rgba(63, 185, 80, 0.35);
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .steps-row {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(88, 166, 255, 0.16);
+      color: var(--chart-1);
+      border: 1px solid rgba(88, 166, 255, 0.45);
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+    }
+
+    .step-num.s2 {
+      background: rgba(57, 208, 216, 0.16);
+      color: var(--chart-3);
+      border-color: rgba(57, 208, 216, 0.45);
+      box-shadow: 0 0 12px rgba(57, 208, 216, 0.2);
+    }
+
+    .step-num.s3 {
+      background: rgba(63, 185, 80, 0.16);
+      color: var(--success);
+      border-color: rgba(63, 185, 80, 0.45);
+      box-shadow: 0 0 12px rgba(63, 185, 80, 0.2);
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-bottom: 2px;
+    }
+
+    .step-sub {
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+      line-height: 1.4;
+    }
+
+    .step-arrow {
+      display: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 18px;
+      text-align: center;
+      user-select: none;
+    }
+
+    @media (min-width: 960px) {
+      .step-arrow {
+        display: block;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 10px;
+      }
+
+      body.is-embed {
+        padding: 8px;
+      }
+
+      .controls-cluster {
+        width: 100%;
+      }
+
+      .pill-bar {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .mode-btn, .lang-btn, .theme-btn {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .back-hub-link {
+        min-height: 34px;
+        padding: 6px 12px;
+      }
+
+      .excalidraw-grid {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .flow-svg {
+        min-width: 680px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header & Scenario Toolbar -->
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <a id="back-to-hub-link" class="back-hub-link" href="/">&larr; Back to Hub</a>
+          <span class="version-pill">PS5RecompHub v1.0.0</span>
+          <span id="ui-subtitle" class="subtitle">Hardware-Verified DEV Merge Pipeline · Interactive Excalidraw Guide</span>
+        </div>
+        <h1 id="ui-title" class="page-title sketch-font">Community DEV Testing → 7-Session Log History → Proof .zip → Official Merge PR</h1>
+      </div>
+
+      <div class="controls-cluster">
+        <!-- 4 Scenario Filter Pills -->
+        <div class="pill-bar" role="group" aria-label="DEV merge flow scenario selector">
+          <button data-mode="full" class="mode-btn active" type="button">Full Pipeline</button>
+          <button data-mode="custom" class="mode-btn" type="button">Custom / Merged eboot.bin</button>
+          <button data-mode="proof" class="mode-btn" type="button">7-Session Proof &amp; Privacy Guard</button>
+          <button data-mode="offline" class="mode-btn" type="button">Offline PR Export</button>
+        </div>
+
+        <!-- Language + Theme Controls -->
+        <div class="pill-bar">
+          <div role="group" aria-label="Language switcher" style="display:flex;align-items:center;gap:2px;">
+            <button data-lang="es" class="lang-btn" type="button">ES</button>
+            <span class="lang-sep">|</span>
+            <button data-lang="en" class="lang-btn active" type="button">EN</button>
+          </div>
+          <span class="lang-sep">|</span>
+          <button id="theme-toggle" class="theme-btn" type="button" title="Toggle theme">
+            <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Metrics Strip -->
+    <section class="metrics-grid" aria-label="Key DEV Merge Metrics">
+      <div class="metric-card">
+        <div id="m1-label" class="metric-label">Port Contract &amp; Isolation</div>
+        <div class="metric-value mono">DEV Tag <span id="m1-sub" class="metric-sub">(port_config.json)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m2-label" class="metric-label">Rolling Session Buffer</div>
+        <div class="metric-value mono">5–7 Runs <span id="m2-sub" class="metric-sub">(FPS · FMEM · SHA-256)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m3-label" class="metric-label">Privacy &amp; Clean-Room</div>
+        <div class="metric-value mono">0 Secrets <span id="m3-sub" class="metric-sub">(IPs · tokens · saves/)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m4-label" class="metric-label">1-Click Proof Bundle</div>
+        <div class="metric-value mono">Proof .zip <span id="m4-sub" class="metric-sub">(100% offline ready)</span></div>
+      </div>
+    </section>
+
+    <!-- Main Canvas + Side Inspector -->
+    <main class="main-grid">
+      <!-- Excalidraw Canvas -->
+      <section class="card canvas-card">
+        <div class="canvas-header">
+          <span id="ui-canvas-hint">Click any stage block or flow arrow to inspect contracts, privacy rules, and PR bundle contents</span>
+          <span id="mode-caption" class="mode-caption">Showing: Full 6-Stage Hardware-Verified DEV Merge Pipeline</span>
+        </div>
+        <div class="excalidraw-grid">
+          <svg id="flow-svg" viewBox="0 0 1120 790" class="flow-svg" role="img" aria-label="PS5RecompHub DEV Testing to Official Merge PR Flow Diagram">
+            <defs>
+              <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" result="noise" seed="17"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <filter id="halo-blur" x="-18%" y="-18%" width="136%" height="136%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Background Lane Labels -->
+            <g opacity="0.72">
+              <rect x="14" y="14" width="342" height="762" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-1" x="30" y="40" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">1. DEV PORT &amp; COLD BUILD (PS5)</text>
+
+              <rect x="374" y="14" width="372" height="762" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-2" x="390" y="40" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">2. 7-SESSION PLAYTEST &amp; PRIVACY</text>
+
+              <rect x="764" y="14" width="342" height="762" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-3" x="780" y="40" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">3. PROOF BUNDLE &amp; OFFICIAL PR</text>
+            </g>
+
+            <!-- ANIMATED MARCHING-ANTS EDGES -->
+            <g id="edges" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- dev_upload -> custom_eboot -->
+              <path data-modes="full,custom" data-from="dev_upload" data-to="custom_eboot" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 188 206 L 188 234" />
+              <!-- dev_upload -> cold_build (direct path when using built-in runtime) -->
+              <path data-modes="full,proof,offline" data-from="dev_upload" data-to="cold_build" class="edge c-chart-1" stroke="currentColor" marker-end="url(#arrow)" d="M 36 134 C 20 134, 20 490, 36 490" />
+              <!-- custom_eboot -> cold_build -->
+              <path data-modes="full,custom" data-from="custom_eboot" data-to="cold_build" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 188 378 L 188 408" />
+              <!-- cold_build -> cleanroom_rule -->
+              <path data-modes="full,proof,offline" data-from="cold_build" data-to="cleanroom_rule" class="edge c-warn" stroke="currentColor" marker-end="url(#arrow)" d="M 188 570 L 188 600" />
+              <!-- cold_build -> playtest_history -->
+              <path data-modes="full,custom,proof,offline" data-from="cold_build" data-to="playtest_history" class="edge c-chart-2" stroke="currentColor" marker-end="url(#arrow)" d="M 340 472 C 366 472, 366 156, 392 156" />
+              <!-- playtest_history -> proof_checklist -->
+              <path data-modes="full,proof,offline" data-from="playtest_history" data-to="proof_checklist" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 560 256 L 560 286" />
+              <!-- proof_checklist -> privacy_guard -->
+              <path data-modes="full,proof,offline" data-from="proof_checklist" data-to="privacy_guard" class="edge c-error" stroke="currentColor" marker-end="url(#arrow)" d="M 560 486 L 560 516" />
+              <!-- playtest_history -> proof_bundle (custom fast lane) -->
+              <path data-modes="full,custom" data-from="playtest_history" data-to="proof_bundle" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 728 126 L 780 126" />
+              <!-- privacy_guard -> proof_bundle -->
+              <path data-modes="full,proof,offline" data-from="privacy_guard" data-to="proof_bundle" class="edge c-success" stroke="currentColor" marker-end="url(#arrow)" d="M 728 622 C 754 622, 754 182, 780 182" />
+              <!-- proof_bundle -> offline_export -->
+              <path data-modes="full,offline" data-from="proof_bundle" data-to="offline_export" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 934 292 L 934 320" />
+              <!-- offline_export -> merge_pr -->
+              <path data-modes="full,offline" data-from="offline_export" data-to="merge_pr" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 934 476 L 934 506" />
+              <!-- proof_bundle -> merge_pr (direct online/PR path) -->
+              <path data-modes="full,custom,proof" data-from="proof_bundle" data-to="merge_pr" class="edge c-success" stroke="currentColor" marker-end="url(#arrow)" d="M 1088 180 C 1106 180, 1106 626, 1088 626" />
+            </g>
+
+            <!-- NODES -->
+            <!-- Stage 1: Upload Dev Port -->
+            <g class="node-group" data-id="dev_upload" data-modes="full,custom,proof,offline">
+              <rect class="node-halo" x="34" y="60" width="308" height="148" rx="16" fill="var(--chart-1)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="62" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="dev_upload.0" x="188" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-1)">1. Upload Dev Port (.zip)</text>
+              <text data-svg="dev_upload.1" x="188" y="113" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Built-in ps5recomphub_* OR custom</text>
+              <text data-svg="dev_upload.2" x="188" y="133" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">port_config.json · source_platform</text>
+              <text data-svg="dev_upload.3" x="188" y="153" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">"SW" | "SW2" · entry_code_so</text>
+              <text data-svg="dev_upload.4" x="188" y="177" text-anchor="middle" font-size="11" fill="var(--chart-1)">Tagged DEV · isolated from Official</text>
+            </g>
+
+            <!-- Custom / Merged eboot.bin -->
+            <g class="node-group" data-id="custom_eboot" data-modes="full,custom">
+              <rect class="node-halo" x="34" y="232" width="308" height="148" rx="16" fill="var(--chart-4)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="234" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.3" filter="url(#sketch)"/>
+              <text data-svg="custom_eboot.0" x="188" y="262" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-4)">Custom / Merged eboot.bin</text>
+              <text data-svg="custom_eboot.1" x="188" y="285" text-anchor="middle" font-size="11.5" fill="var(--foreground)">universal_eboot: "custom"</text>
+              <text data-svg="custom_eboot.2" x="188" y="305" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">SHA-256 verified atomic hot-swap</text>
+              <text data-svg="custom_eboot.3" x="188" y="325" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Keeps *_code.so · saves/ · .ini intact</text>
+              <text data-svg="custom_eboot.4" x="188" y="349" text-anchor="middle" font-size="11" fill="var(--success)">Supports merged multi-title runtimes</text>
+            </g>
+
+            <!-- Stage 2: Clean-Room Cold Build on PS5 -->
+            <g class="node-group" data-id="cold_build" data-modes="full,custom,proof,offline">
+              <rect class="node-halo" x="34" y="406" width="308" height="166" rx="16" fill="var(--chart-2)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="408" width="304" height="162" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="cold_build.0" x="188" y="436" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-2)">2. Clean-Room Cold Build (PS5)</text>
+              <text data-svg="cold_build.1" x="188" y="459" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Lift ARM64→C++ · Clang 18 · MemGate</text>
+              <text data-svg="cold_build.2" x="188" y="479" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Link *_code.so + SPIR-V .pack</text>
+              <text data-svg="cold_build.3" x="188" y="499" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Measures Cold Build time from scratch</text>
+              <text data-svg="cold_build.4" x="188" y="519" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Measures Cached Rebuild time (~16s)</text>
+              <text data-svg="cold_build.5" x="188" y="544" text-anchor="middle" font-size="11" fill="var(--success)">100% real console hardware timings</text>
+            </g>
+
+            <!-- Clean-Room & DEV Isolation -->
+            <g class="node-group" data-id="cleanroom_rule" data-modes="full,custom,proof,offline">
+              <rect class="node-halo" x="34" y="598" width="308" height="150" rx="16" fill="var(--warning)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="600" width="304" height="146" rx="14" fill="var(--background)" stroke="var(--warning)" stroke-width="2.2" stroke-dasharray="6 4" filter="url(#sketch)"/>
+              <text data-svg="cleanroom_rule.0" x="188" y="628" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--warning)">Clean-Room &amp; DEV Isolation</text>
+              <text data-svg="cleanroom_rule.1" x="188" y="651" text-anchor="middle" font-size="11.5" fill="var(--foreground)">tier: "dev" · official: false</text>
+              <text data-svg="cleanroom_rule.2" x="188" y="671" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">0 game dumps · 0 keys · 0 saves/</text>
+              <text data-svg="cleanroom_rule.3" x="188" y="691" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Never pollutes Official Catalog</text>
+              <text data-svg="cleanroom_rule.4" x="188" y="716" text-anchor="middle" font-size="11" fill="var(--success)">Promotes to Official ONLY via PR</text>
+            </g>
+
+            <!-- Stage 3: Live Playtest & 7-Session History -->
+            <g class="node-group" data-id="playtest_history" data-modes="full,custom,proof,offline">
+              <rect class="node-halo" x="390" y="60" width="340" height="198" rx="16" fill="var(--chart-3)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="62" width="336" height="194" rx="14" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="playtest_history.0" x="560" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-3)">3. Live Playtest &amp; 7-Session History</text>
+              <text data-svg="playtest_history.1" x="560" y="114" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Playtest on real PS5 hardware</text>
+              <text data-svg="playtest_history.2" x="560" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-3)">Rolling 5–7 session ring buffer:</text>
+              <text data-svg="playtest_history.3" x="560" y="158" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Console build logs &amp; phase timings</text>
+              <text data-svg="playtest_history.4" x="560" y="178" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Live FPS · DMEM / FMEM · draws</text>
+              <text data-svg="playtest_history.5" x="560" y="198" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Exact eboot.bin SHA-256 digest</text>
+              <text data-svg="playtest_history.6" x="560" y="222" text-anchor="middle" font-size="11" fill="var(--success)">• Optional 4K framebuffer screenshot</text>
+            </g>
+
+            <!-- Stage 4A: Automated Proof Checklist -->
+            <g class="node-group" data-id="proof_checklist" data-modes="full,proof,offline">
+              <rect class="node-halo" x="390" y="284" width="340" height="204" rx="16" fill="var(--success)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="286" width="336" height="200" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="proof_checklist.0" x="560" y="314" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--success)">4. Automated Proof Checklist</text>
+              <text data-svg="proof_checklist.1" x="560" y="338" text-anchor="middle" font-size="11.5" fill="var(--foreground)">• Cold build completed (0 errors)</text>
+              <text data-svg="proof_checklist.2" x="560" y="359" text-anchor="middle" font-size="11.5" fill="var(--foreground)">• Live hardware boot &amp; frame loop</text>
+              <text data-svg="proof_checklist.3" x="560" y="380" text-anchor="middle" font-size="11.5" fill="var(--foreground)">• Exact eboot.bin SHA-256 match</text>
+              <text data-svg="proof_checklist.4" x="560" y="401" text-anchor="middle" font-size="11.5" fill="var(--foreground)">• Valid port_config.json schema</text>
+              <text data-svg="proof_checklist.5" x="560" y="422" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Clean-room: 0 saves/ &amp; 0 dumps</text>
+              <text data-svg="proof_checklist.6" x="560" y="452" text-anchor="middle" font-size="11" fill="var(--success)">All hardware gates verified automatically</text>
+            </g>
+
+            <!-- Stage 4B: Privacy Redaction Engine -->
+            <g class="node-group" data-id="privacy_guard" data-modes="full,proof,offline">
+              <rect class="node-halo" x="390" y="514" width="340" height="234" rx="16" fill="var(--error)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="516" width="336" height="230" rx="14" fill="var(--background)" stroke="var(--error)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="privacy_guard.0" x="560" y="544" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--error)">Privacy Redaction Engine</text>
+              <text data-svg="privacy_guard.1" x="560" y="568" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Auto-scrubs every log before export:</text>
+              <text data-svg="privacy_guard.2" x="560" y="591" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• LAN IPs (10.x / 192.168.x / 172.x)</text>
+              <text data-svg="privacy_guard.3" x="560" y="611" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Local usernames &amp; host paths</text>
+              <text data-svg="privacy_guard.4" x="560" y="631" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• NAS / SMB passwords &amp; secrets</text>
+              <text data-svg="privacy_guard.5" x="560" y="651" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Bearer tokens &amp; X-Auth-Token</text>
+              <text data-svg="privacy_guard.6" x="560" y="675" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">• saves/ · auth.token strictly excluded</text>
+              <text data-svg="privacy_guard.7" x="560" y="708" text-anchor="middle" font-size="11" fill="var(--success)">Safe to attach publicly to GitHub/PRs</text>
+            </g>
+
+            <!-- Stage 5: One-Click Proof Bundle (.zip) -->
+            <g class="node-group" data-id="proof_bundle" data-modes="full,custom,proof,offline">
+              <rect class="node-halo" x="778" y="60" width="312" height="234" rx="16" fill="var(--chart-1)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="62" width="308" height="230" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="proof_bundle.0" x="934" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-1)">5. One-Click Proof Bundle (.zip)</text>
+              <text data-svg="proof_bundle.1" x="934" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">Inside dev-proof-&lt;slug&gt;.zip:</text>
+              <text data-svg="proof_bundle.2" x="934" y="136" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• port_config.json (contract)</text>
+              <text data-svg="proof_bundle.3" x="934" y="156" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Tested eboot.bin (SHA-256 match)</text>
+              <text data-svg="proof_bundle.4" x="934" y="176" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• 5–7 redacted session logs</text>
+              <text data-svg="proof_bundle.5" x="934" y="196" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• hardware_report.json</text>
+              <text data-svg="proof_bundle.6" x="934" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Auto PR_SUMMARY.md table</text>
+              <text data-svg="proof_bundle.7" x="934" y="242" text-anchor="middle" font-size="11" fill="var(--success)">• Optional 4K screenshot PNG</text>
+            </g>
+
+            <!-- Offline Export Path -->
+            <g class="node-group" data-id="offline_export" data-modes="full,offline">
+              <rect class="node-halo" x="778" y="318" width="312" height="160" rx="16" fill="var(--chart-3)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="320" width="308" height="156" rx="14" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2.3" filter="url(#sketch)"/>
+              <text data-svg="offline_export.0" x="934" y="348" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-3)">100% Offline PR Export</text>
+              <text data-svg="offline_export.1" x="934" y="372" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Air-gapped PS5 friendly!</text>
+              <text data-svg="offline_export.2" x="934" y="394" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Download Proof .zip from :7777</text>
+              <text data-svg="offline_export.3" x="934" y="414" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Save to PC, phone, or USB drive</text>
+              <text data-svg="offline_export.4" x="934" y="440" text-anchor="middle" font-size="11" fill="var(--success)">Attach to PR later from any PC</text>
+            </g>
+
+            <!-- Stage 6: Official Merge PR & Catalog -->
+            <g class="node-group" data-id="merge_pr" data-modes="full,custom,proof,offline">
+              <rect class="node-halo" x="778" y="504" width="312" height="244" rx="16" fill="var(--success)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="506" width="308" height="240" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.6" filter="url(#sketch)"/>
+              <text data-svg="merge_pr.0" x="934" y="534" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--success)">6. Official Merge PR → Catalog</text>
+              <text data-svg="merge_pr.1" x="934" y="558" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Open PR with Proof .zip attached</text>
+              <text data-svg="merge_pr.2" x="934" y="582" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--success)">Maintainers audit real evidence:</text>
+              <text data-svg="merge_pr.3" x="934" y="604" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• hardware_report.json + 7 logs</text>
+              <text data-svg="merge_pr.4" x="934" y="624" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• Cold vs cached build timings</text>
+              <text data-svg="merge_pr.5" x="934" y="644" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• port_config.json + SHA-256</text>
+              <text data-svg="merge_pr.6" x="934" y="676" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">Merged → ships to ALL users</text>
+              <text data-svg="merge_pr.7" x="934" y="698" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--success)">in Official PS5RecompHub Catalog!</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right Side Inspector + Hardware Proof Checklist Matrix -->
+      <aside class="sidebar">
+        <!-- Dynamic Stage Inspector -->
+        <section class="card panel-pad">
+          <div class="panel-header">
+            <span id="ui-insp-label" class="panel-eyebrow">Stage Inspector</span>
+            <span id="insp-badge" class="insp-badge">Stage 1 · Upload</span>
+          </div>
+          <h2 id="insp-title" class="insp-title sketch-font">1. Upload Dev Port (.zip) / Custom eboot.bin</h2>
+          <p id="insp-desc" class="insp-desc"></p>
+          <div id="insp-bullets" class="insp-bullets"></div>
+        </section>
+
+        <!-- Hardware Proof Bundle & Privacy Checklist Matrix -->
+        <section class="card panel-pad">
+          <div class="panel-header">
+            <h3 id="ui-table-title" class="table-title sketch-font">Hardware Proof &amp; Privacy Gates</h3>
+            <span id="ui-table-total" class="table-total mono">6 Gates</span>
+          </div>
+          <div class="gate-list">
+            <div class="gate-row">
+              <div>
+                <div class="gate-title mono">Cold Build + Cached Rebuild</div>
+                <div id="g0-desc" class="gate-desc">Clean-room lift/compile/link on PS5 (0 errors)</div>
+              </div>
+              <span class="status-chip chip-ok mono">PASS</span>
+            </div>
+
+            <div class="gate-row">
+              <div>
+                <div class="gate-title mono">5–7 Session Rolling History</div>
+                <div id="g1-desc" class="gate-desc">FPS, DMEM/FMEM, draws, build logs &amp; 4K PNG</div>
+              </div>
+              <span class="status-chip chip-info mono">7 LOGS</span>
+            </div>
+
+            <div class="gate-row">
+              <div>
+                <div class="gate-title mono">eboot.bin SHA-256 + port_config.json</div>
+                <div id="g2-desc" class="gate-desc">universal_eboot &amp; source_platform ("SW"|"SW2")</div>
+              </div>
+              <span class="status-chip chip-ok mono">MATCH</span>
+            </div>
+
+            <div class="gate-row">
+              <div>
+                <div class="gate-title mono">Privacy Redaction Scrub</div>
+                <div id="g3-desc" class="gate-desc">LAN IPs, usernames, NAS pass, Bearer/X-Auth</div>
+              </div>
+              <span class="status-chip chip-err mono">REDACTED</span>
+            </div>
+
+            <div class="gate-row">
+              <div>
+                <div class="gate-title mono">Clean-Room Exclusion</div>
+                <div id="g4-desc" class="gate-desc">Zero saves/, zero exefs/romfs dumps, zero keys</div>
+              </div>
+              <span class="status-chip chip-warn mono">EXCLUDED</span>
+            </div>
+          </div>
+          <div id="ui-table-foot" class="table-foot"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom 3-Step Merge PR Summary Strip -->
+    <section class="card quickstart-strip" aria-label="DEV to Official Merge PR Quick Guide">
+      <div class="strip-head">
+        <h2 id="ui-strip-title" class="strip-title sketch-font">From Local DEV Build to Official PS5RecompHub Catalog in 3 Steps</h2>
+        <span id="ui-strip-badge" class="strip-badge">Hardware-Verified · Clean-Room · Offline Ready</span>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <div id="step-1-title" class="step-title">Declare port_config.json &amp; Upload DEV .zip</div>
+            <div id="step-1-sub" class="step-sub">Pick a built-in <code>ps5recomphub_*</code> runtime or ship <code>universal_eboot: "custom"</code> with <code>source_platform: "SW" | "SW2"</code>.</div>
+          </div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step-card">
+          <span class="step-num s2">2</span>
+          <div>
+            <div id="step-2-title" class="step-title">Cold Build &amp; Playtest 5–7 Sessions on PS5</div>
+            <div id="step-2-sub" class="step-sub">The Hub automatically logs build timings, FPS/DMEM/FMEM telemetry, SHA-256, and scrubs private IPs &amp; tokens.</div>
+          </div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step-card">
+          <span class="step-num s3">3</span>
+          <div>
+            <div id="step-3-title" class="step-title">Export Proof .zip &amp; Open Official Merge PR</div>
+            <div id="step-3-sub" class="step-sub">Attach <code>dev-proof-&lt;slug&gt;.zip</code> (with <code>hardware_report.json</code> &amp; <code>PR_SUMMARY.md</code>) even from an offline PS5!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const I18N = {
+      es: {
+        docTitle: "PS5RecompHub v1.0.0 — Flujo DEV Testing, Historial de 7 Sesiones y Merge PR Oficial",
+        svgAria: "Diagrama Excalidraw del Pipeline DEV Testing a Merge PR Oficial en PS5RecompHub",
+        backToHub: "← Volver al Hub",
+        subtitle: "Pipeline DEV Verificado en Hardware · Guía Excalidraw Interactiva",
+        title: "DEV Testing en Comunidad → Historial 7 Sesiones → Proof .zip → Merge PR Oficial",
+        modes: {
+          full: "Pipeline Completo",
+          custom: "eboot.bin Custom / Combinado",
+          proof: "Prueba 7 Sesiones y Privacidad",
+          offline: "Exportación PR Offline"
+        },
+        modeCaptions: {
+          full: "Mostrando: Pipeline Completo de 6 Etapas (DEV → Proof .zip → PR Oficial)",
+          custom: "Mostrando: Ruta de eboot.bin Personalizado o Combinado (universal_eboot: \"custom\")",
+          proof: "Mostrando: Historial de 7 Sesiones, Checklist Hardware y Redacción de Privacidad",
+          offline: "Mostrando: Exportación 100% Offline del Proof .zip para PS5 sin Internet"
+        },
+        themeDark: "Oscuro",
+        themeLight: "Claro",
+        metrics: {
+          m1Label: "Contrato y Aislamiento",
+          m1Sub: "(port_config.json)",
+          m2Label: "Historial Rodante",
+          m2Sub: "(FPS · FMEM · SHA-256)",
+          m3Label: "Privacidad y Clean-Room",
+          m3Sub: "(0 IPs · tokens · saves/)",
+          m4Label: "Paquete Proof 1-Clic",
+          m4Sub: "(100% apto offline)"
+        },
+        canvasHint: "Haz clic en cualquier etapa o flecha para inspeccionar contratos, reglas de privacidad y contenido del PR",
+        inspLabel: "Inspector de Etapa",
+        tableTitle: "Compuertas de Prueba y Privacidad",
+        tableTotal: "6 Compuertas",
+        gateDescs: [
+          "Lift/compilación/link clean-room en PS5 (0 errores)",
+          "FPS, DMEM/FMEM, draws, logs de build y PNG 4K",
+          "universal_eboot y source_platform (\"SW\" | \"SW2\")",
+          "IPs LAN, usuarios, pass NAS, Bearer y X-Auth-Token",
+          "Cero saves/, cero dumps exefs/romfs y cero llaves"
+        ],
+        tableFootHtml: "Todo Proof Bundle <code>.zip</code> se genera localmente en el PS5 y redacta secretos automáticamente antes de que salga de tu consola.",
+        stripTitle: "De Build DEV Local al Catálogo Oficial de PS5RecompHub en 3 Pasos",
+        stripBadge: "Verificado en Hardware · Clean-Room · Offline Ready",
+        steps: [
+          {
+            title: "1. Declara port_config.json y Sube tu .zip DEV",
+            subHtml: "Elige un runtime integrado <code>ps5recomphub_*</code> o incluye <code>universal_eboot: \"custom\"</code> con <code>source_platform: \"SW\" | \"SW2\"</code>."
+          },
+          {
+            title: "2. Haz Cold Build y Prueba 5–7 Sesiones en PS5",
+            subHtml: "El Hub guarda tiempos reales de build, telemetría FPS/DMEM/FMEM, SHA-256 y limpia IPs privadas y tokens."
+          },
+          {
+            title: "3. Exporta el Proof .zip y Abre el Merge PR Oficial",
+            subHtml: "Adjunta <code>dev-proof-&lt;slug&gt;.zip</code> (con <code>hardware_report.json</code> y <code>PR_SUMMARY.md</code>) ¡incluso desde un PS5 offline!"
+          }
+        ],
+        lanes: {
+          "lane-1": "1. PORT DEV Y COLD BUILD (PS5)",
+          "lane-2": "2. PLAYTEST 7 SESIONES Y PRIVACIDAD",
+          "lane-3": "3. PROOF BUNDLE Y PR OFICIAL"
+        },
+        svgNodes: {
+          dev_upload: [
+            "1. Subir Port Dev (.zip)",
+            "Runtime ps5recomphub_* O custom eboot",
+            "port_config.json · source_platform",
+            "\"SW\" | \"SW2\" · entry_code_so",
+            "Etiqueta DEV · aislado del Oficial"
+          ],
+          custom_eboot: [
+            "eboot.bin Custom / Combinado",
+            "universal_eboot: \"custom\"",
+            "Hot-swap atómico con SHA-256",
+            "Mantiene *_code.so · saves/ · .ini",
+            "Soporta runtimes multi-juego unidos"
+          ],
+          cold_build: [
+            "2. Cold Build Clean-Room (PS5)",
+            "Lift ARM64→C++ · Clang 18 · MemGate",
+            "Enlaza *_code.so + SPIR-V .pack",
+            "Mide tiempo real de Cold Build (m:ss)",
+            "Mide tiempo de Rebuild en caché (~16s)",
+            "Tiempos 100% de hardware real PS5"
+          ],
+          cleanroom_rule: [
+            "Clean-Room y Aislamiento DEV",
+            "tier: \"dev\" · official: false",
+            "0 dumps de juego · 0 llaves · 0 saves/",
+            "Nunca contamina el Catálogo Oficial",
+            "Sube a Oficial SOLO vía Merge PR"
+          ],
+          playtest_history: [
+            "3. Playtest Vivo e Historial 7 Sesiones",
+            "Verificación en gameplay real PS5",
+            "Buffer circular de 5–7 sesiones:",
+            "• Logs de build y tiempos por fase",
+            "• FPS vivos · DMEM / FMEM · draws",
+            "• Digest SHA-256 exacto de eboot.bin",
+            "• Screenshot 4K opcional del framebuffer"
+          ],
+          proof_checklist: [
+            "4. Checklist Automático de Prueba",
+            "• Cold build completo (0 errores)",
+            "• Arranque real en PS5 y loop de frames",
+            "• Coincidencia exacta SHA-256 eboot.bin",
+            "• Esquema válido de port_config.json",
+            "• Clean-room: 0 saves/ y 0 dumps",
+            "Todas las compuertas verificadas auto"
+          ],
+          privacy_guard: [
+            "Motor de Redacción de Privacidad",
+            "Limpia cada log antes de exportar:",
+            "• IPs LAN (10.x / 192.168.x / 172.x)",
+            "• Usuarios locales y rutas del host",
+            "• Contraseñas NAS / SMB y secretos",
+            "• Bearer tokens y X-Auth-Token",
+            "• saves/ · auth.token 100% excluidos",
+            "Cero datos privados salen del PS5"
+          ],
+          proof_bundle: [
+            "5. Proof Bundle en 1 Clic (.zip)",
+            "Contenido de dev-proof-<slug>.zip:",
+            "• port_config.json (contrato)",
+            "• eboot.bin probado (match SHA-256)",
+            "• 5–7 logs de sesión redactados",
+            "• hardware_report.json",
+            "• Tabla automática PR_SUMMARY.md",
+            "• Screenshot PNG 4K opcional"
+          ],
+          offline_export: [
+            "Exportación PR 100% Offline",
+            "¡Compatible con PS5 sin internet!",
+            "Descarga Proof .zip desde :7777",
+            "Guárdalo en PC, móvil o USB",
+            "Adjúntalo al PR luego desde cualquier PC"
+          ],
+          merge_pr: [
+            "6. Merge PR Oficial → Catálogo",
+            "Abre Merge PR con tu Proof .zip",
+            "Mantenedores auditan evidencia real:",
+            "• hardware_report.json + 7 logs",
+            "• Tiempos Cold vs Rebuild en caché",
+            "• port_config.json + SHA-256",
+            "Mergeado → llega a TODOS los usuarios",
+            "¡en el Catálogo Oficial PS5RecompHub!"
+          ]
+        },
+        details: {
+          dev_upload: {
+            badge: "Etapa 1 · Carga DEV",
+            title: "1. Subir Port Dev (.zip) y Declarar port_config.json",
+            desc: "Sube un paquete DEV desde el navegador (:7777). El port declara su contrato en port_config.json eligiendo un runtime universal del Hub (ps5recomphub_*) o un binario propio.",
+            bullets: [
+              "Runtimes integrados disponibles: ps5recomphub_nxrt, ps5recomphub_las, ps5recomphub_las_hwai, ps5recomphub_eow, ps5recomphub_orbitals, ps5recomphub_bayo2, ps5recomphub_bayo3.",
+              "Declara source_platform: \"SW\" o \"SW2\" para mostrar la insignia correcta en el carrusel y pre-validador de dumps.",
+              "Queda marcado automáticamente con tier: \"dev\" y etiqueta DEV para no mezclarse nunca con los ports Oficiales."
+            ]
+          },
+          custom_eboot: {
+            badge: "Etapa 1B · Custom Runtime",
+            title: "eboot.bin Universal Personalizado o Combinado",
+            desc: "Si tu port necesita un backend propio o fusionado entre múltiples títulos, declara universal_eboot: \"custom\" en port_config.json e incluye tu eboot.bin dentro del .zip DEV.",
+            bullets: [
+              "También soporta hot-swap individual desde la pestaña Dev / Agente IA con verificación SHA-256 en el navegador.",
+              "Reemplaza únicamente eboot.bin manteniendo intactos *_code.so, saves/, sce_sys/ y archivos .ini.",
+              "El SHA-256 del binario probado queda vinculado al reporte de prueba para el Merge PR."
+            ]
+          },
+          cold_build: {
+            badge: "Etapa 2 · Cold Build PS5",
+            title: "2. Cold Build Clean-Room en Hardware Real PS5",
+            desc: "El Hub ejecuta un build completo desde cero directamente en el PS5 (Lift ARM64→C++, Clang 18 + MemGate, link ld.lld de *_code.so y compilación SPIR-V) midiendo tiempos reales.",
+            bullets: [
+              "Documenta tanto el tiempo exacto de Cold Build (desde cero) como el tiempo de Rebuild en caché (~16s al tocar hooks.cpp).",
+              "Registra errores/warnings de compilación, hilos Zen 2 y consumo pico de memoria FMEM.",
+              "Garantiza que cualquier usuario final podrá reproducir la compilación sin PC ni compiladores externos."
+            ]
+          },
+          cleanroom_rule: {
+            badge: "Regla Clean-Room",
+            title: "Aislamiento DEV y Cero Activos Protegidos",
+            desc: "Toda prueba DEV opera bajo reglas estrictas de clean-room: los dumps y partidas guardadas del desarrollador permanecen únicamente en su PS5.",
+            bullets: [
+              "Excluye de forma dura exefs/, romfs/, llaves, archivos *_code.so del juego y la carpeta saves/.",
+              "Los ports DEV viven en su propio registro aislado (dev_ports/) y jamás sobrescriben entradas oficiales.",
+              "Solo tras aprobar la revisión del Merge PR se publica el contrato en el catálogo oficial."
+            ]
+          },
+          playtest_history: {
+            badge: "Etapa 3 · 7 Sesiones",
+            title: "3. Playtest en Vivo e Historial Rodante de 5–7 Sesiones",
+            desc: "Al probar el juego en PS5, el Hub conserva automáticamente un buffer circular con las últimas 5–7 sesiones de compilación y gameplay real.",
+            bullets: [
+              "Cada sesión registra: logs de consola del build, stdout/stderr del juego, FPS promedio/mínimo, uso de DMEM/FMEM y draw calls.",
+              "Almacena el hash SHA-256 exacto del eboot.bin ejecutado para demostrar que los logs corresponden al binario probado.",
+              "Permite adjuntar un screenshot 4K opcional capturado directamente del framebuffer de la consola."
+            ]
+          },
+          proof_checklist: {
+            badge: "Etapa 4A · Verificación",
+            title: "4. Checklist Automático de Prueba en Hardware",
+            desc: "Antes de generar el paquete para el PR, el Hub valida automáticamente cada compuerta técnica de reproducibilidad y legalidad.",
+            bullets: [
+              "Cold build completado con 0 errores fatales y self-verify ABI aprobado.",
+              "Arranque real en PS5 verificado + métricas estables en el historial de 5–7 sesiones.",
+              "Coincidencia exacta de SHA-256 de eboot.bin, esquema válido de port_config.json y verificación clean-room (0 saves/ y 0 dumps)."
+            ]
+          },
+          privacy_guard: {
+            badge: "Etapa 4B · Privacidad",
+            title: "Motor Automático de Redacción de Privacidad",
+            desc: "Cada log de build y runtime pasa por un filtro determinista de sanitización antes de entrar al Proof Bundle .zip.",
+            bullets: [
+              "Redacta direcciones IP privadas de LAN (10.x.x.x, 192.168.x.x, 172.16–31.x.x) y nombres de usuario locales.",
+              "Elimina o enmascara contraseñas NAS/SMB, auth.token, headers Authorization: Bearer y X-Auth-Token.",
+              "Excluye de raíz saves/, nas_config.json y credenciales para que el .zip pueda publicarse sin riesgo."
+            ]
+          },
+          proof_bundle: {
+            badge: "Etapa 5 · Proof .zip",
+            title: "5. Paquete Proof Bundle en 1 Clic (dev-proof-<slug>.zip)",
+            desc: "Empaqueta en un solo archivo .zip limpio toda la evidencia verificada en consola real, listo para adjuntar al Merge PR.",
+            bullets: [
+              "Incluye port_config.json, el eboot.bin probado (con SHA-256 verificado) y los 5–7 logs de sesión redactados.",
+              "Genera hardware_report.json (telemetría estructurada) y PR_SUMMARY.md con tabla Markdown de benchmarks lista para pegar.",
+              "Adjunta opcionalmente el screenshot 4K PNG del gameplay verificado en PS5."
+            ]
+          },
+          offline_export: {
+            badge: "Etapa 5B · 100% Offline",
+            title: "Exportación Offline para Consolas PS5 sin Internet",
+            desc: "No necesitas conectar tu PS5 a GitHub ni Codeberg para contribuir: el Proof Bundle completo se descarga en local por navegador.",
+            bullets: [
+              "Descarga dev-proof-<slug>.zip directo desde http://<IP-PS5>:7777 hacia tu PC, teléfono o unidad USB.",
+              "La tabla PR_SUMMARY.md y los checksums SHA-256 ya vienen pre-calculados dentro del archivo.",
+              "Abre el Merge PR más tarde desde cualquier PC con internet arrastrando el .zip verificado."
+            ]
+          },
+          merge_pr: {
+            badge: "Etapa 6 · Merge Oficial",
+            title: "6. Merge PR Oficial y Distribución al Catálogo Comunitario",
+            desc: "Con el Proof Bundle adjunto, los mantenedores revisan datos reales de hardware PS5 en segundos, aprueban el contrato y lo integran al catálogo oficial.",
+            bullets: [
+              "Los revisores comprueban hardware_report.json, las 5–7 sesiones redactadas, tiempos de Cold Build y el hash de eboot.bin.",
+              "Tras el merge, el port deja la etiqueta local DEV y pasa a estar disponible para toda la comunidad en PS5RecompHub.",
+              "Cualquier usuario en el mundo podrá compilar su propio dump legal en PS5 con 1 clic siguiendo tu contrato verificado."
+            ]
+          }
+        }
+      },
+      en: {
+        docTitle: "PS5RecompHub v1.0.0 — DEV Testing, 7-Session Proof & Official Merge PR Flow",
+        svgAria: "PS5RecompHub DEV Testing to Official Merge PR Excalidraw Diagram",
+        backToHub: "← Back to Hub",
+        subtitle: "Hardware-Verified DEV Merge Pipeline · Interactive Excalidraw Guide",
+        title: "Community DEV Testing → 7-Session Log History → Proof .zip → Official Merge PR",
+        modes: {
+          full: "Full Pipeline",
+          custom: "Custom / Merged eboot.bin",
+          proof: "7-Session Proof & Privacy Guard",
+          offline: "Offline PR Export"
+        },
+        modeCaptions: {
+          full: "Showing: Full 6-Stage Hardware-Verified DEV Merge Pipeline",
+          custom: "Showing: Custom or Merged eboot.bin Path (universal_eboot: \"custom\")",
+          proof: "Showing: 7-Session Rolling History, Proof Checklist & Privacy Redaction",
+          offline: "Showing: 100% Offline Proof .zip Export for Air-Gapped PS5s"
+        },
+        themeDark: "Dark",
+        themeLight: "Light",
+        metrics: {
+          m1Label: "Port Contract & Isolation",
+          m1Sub: "(port_config.json)",
+          m2Label: "Rolling Session Buffer",
+          m2Sub: "(FPS · FMEM · SHA-256)",
+          m3Label: "Privacy & Clean-Room",
+          m3Sub: "(0 IPs · tokens · saves/)",
+          m4Label: "1-Click Proof Bundle",
+          m4Sub: "(100% offline ready)"
+        },
+        canvasHint: "Click any stage block or flow arrow to inspect contracts, privacy rules, and PR bundle contents",
+        inspLabel: "Stage Inspector",
+        tableTitle: "Hardware Proof & Privacy Gates",
+        tableTotal: "6 Gates",
+        gateDescs: [
+          "Clean-room lift/compile/link on PS5 (0 errors)",
+          "FPS, DMEM/FMEM, draws, build logs & 4K PNG",
+          "universal_eboot & source_platform (\"SW\" | \"SW2\")",
+          "LAN IPs, usernames, NAS pass, Bearer & X-Auth",
+          "Zero saves/, zero exefs/romfs dumps, zero keys"
+        ],
+        tableFootHtml: "Every Proof Bundle <code>.zip</code> is built locally on the PS5 and automatically redacts all secrets before leaving your console.",
+        stripTitle: "From Local DEV Build to Official PS5RecompHub Catalog in 3 Steps",
+        stripBadge: "Hardware-Verified · Clean-Room · Offline Ready",
+        steps: [
+          {
+            title: "1. Declare port_config.json & Upload DEV .zip",
+            subHtml: "Pick a built-in <code>ps5recomphub_*</code> runtime or bundle <code>universal_eboot: \"custom\"</code> with <code>source_platform: \"SW\" | \"SW2\"</code>."
+          },
+          {
+            title: "2. Cold Build & Playtest 5–7 Sessions on PS5",
+            subHtml: "The Hub automatically records real build timings, FPS/DMEM/FMEM telemetry, SHA-256, and scrubs private IPs & tokens."
+          },
+          {
+            title: "3. Export Proof .zip & Open Official Merge PR",
+            subHtml: "Attach <code>dev-proof-&lt;slug&gt;.zip</code> (with <code>hardware_report.json</code> &amp; <code>PR_SUMMARY.md</code>) even from an offline PS5!"
+          }
+        ],
+        lanes: {
+          "lane-1": "1. DEV PORT & COLD BUILD (PS5)",
+          "lane-2": "2. 7-SESSION PLAYTEST & PRIVACY",
+          "lane-3": "3. PROOF BUNDLE & OFFICIAL PR"
+        },
+        svgNodes: {
+          dev_upload: [
+            "1. Upload Dev Port (.zip)",
+            "Built-in ps5recomphub_* OR custom",
+            "port_config.json · source_platform",
+            "\"SW\" | \"SW2\" · entry_code_so",
+            "Tagged DEV · isolated from Official"
+          ],
+          custom_eboot: [
+            "Custom / Merged eboot.bin",
+            "universal_eboot: \"custom\"",
+            "SHA-256 verified atomic hot-swap",
+            "Keeps *_code.so · saves/ · .ini intact",
+            "Supports merged multi-title runtimes"
+          ],
+          cold_build: [
+            "2. Clean-Room Cold Build (PS5)",
+            "Lift ARM64→C++ · Clang 18 · MemGate",
+            "Link *_code.so + SPIR-V .pack",
+            "Measures Cold Build time from scratch",
+            "Measures Cached Rebuild time (~16s)",
+            "100% real console hardware timings"
+          ],
+          cleanroom_rule: [
+            "Clean-Room & DEV Isolation",
+            "tier: \"dev\" · official: false",
+            "0 game dumps · 0 keys · 0 saves/",
+            "Never pollutes Official Catalog",
+            "Promotes to Official ONLY via PR"
+          ],
+          playtest_history: [
+            "3. Live Playtest & 7-Session History",
+            "Playtest on real PS5 hardware",
+            "Rolling 5–7 session ring buffer:",
+            "• Console build logs & phase timings",
+            "• Live FPS · DMEM / FMEM · draws",
+            "• Exact eboot.bin SHA-256 digest",
+            "• Optional 4K framebuffer screenshot"
+          ],
+          proof_checklist: [
+            "4. Automated Proof Checklist",
+            "• Cold build completed (0 errors)",
+            "• Live hardware boot & frame loop",
+            "• Exact eboot.bin SHA-256 match",
+            "• Valid port_config.json schema",
+            "• Clean-room: 0 saves/ & 0 dumps",
+            "All hardware gates verified automatically"
+          ],
+          privacy_guard: [
+            "Privacy Redaction Engine",
+            "Auto-scrubs every log before export:",
+            "• LAN IPs (10.x / 192.168.x / 172.x)",
+            "• Local usernames & host paths",
+            "• NAS / SMB passwords & secrets",
+            "• Bearer tokens & X-Auth-Token",
+            "• saves/ · auth.token strictly excluded",
+            "Safe to attach publicly to GitHub/PRs"
+          ],
+          proof_bundle: [
+            "5. One-Click Proof Bundle (.zip)",
+            "Inside dev-proof-<slug>.zip:",
+            "• port_config.json (contract)",
+            "• Tested eboot.bin (SHA-256 match)",
+            "• 5–7 redacted session logs",
+            "• hardware_report.json",
+            "• Auto PR_SUMMARY.md table",
+            "• Optional 4K screenshot PNG"
+          ],
+          offline_export: [
+            "100% Offline PR Export",
+            "Air-gapped PS5 friendly!",
+            "Download Proof .zip from :7777",
+            "Save to PC, phone, or USB drive",
+            "Attach to PR later from any PC"
+          ],
+          merge_pr: [
+            "6. Official Merge PR → Catalog",
+            "Open PR with Proof .zip attached",
+            "Maintainers audit real evidence:",
+            "• hardware_report.json + 7 logs",
+            "• Cold vs cached build timings",
+            "• port_config.json + SHA-256",
+            "Merged → ships to ALL users",
+            "in Official PS5RecompHub Catalog!"
+          ]
+        },
+        details: {
+          dev_upload: {
+            badge: "Stage 1 · DEV Upload",
+            title: "1. Upload Dev Port (.zip) & Declare port_config.json",
+            desc: "Upload a DEV package straight from your browser (:7777). The port declares its contract in port_config.json by selecting a built-in Hub universal runtime (ps5recomphub_*) or bundling its own.",
+            bullets: [
+              "Built-in runtimes: ps5recomphub_nxrt, ps5recomphub_las, ps5recomphub_las_hwai, ps5recomphub_eow, ps5recomphub_orbitals, ps5recomphub_bayo2, ps5recomphub_bayo3.",
+              "Declares source_platform: \"SW\" or \"SW2\" so carousel cards and the dump pre-validator display the accurate platform badge.",
+              "Automatically tagged tier: \"dev\" with a DEV badge so local test builds never mix with Official verified catalog ports."
+            ]
+          },
+          custom_eboot: {
+            badge: "Stage 1B · Custom Runtime",
+            title: "Custom or Merged Universal eboot.bin",
+            desc: "If your port requires a custom or multi-title merged universal runtime, set universal_eboot: \"custom\" in port_config.json and bundle your eboot.bin inside the DEV .zip.",
+            bullets: [
+              "Also supports single-file SHA-256 verified hot-swap in the Dev / AI Agent tab right from the browser.",
+              "Replaces only eboot.bin while preserving *_code.so, saves/, sce_sys/, and .ini configs intact.",
+              "The tested binary's SHA-256 is recorded inside the Proof Bundle for PR verification."
+            ]
+          },
+          cold_build: {
+            badge: "Stage 2 · PS5 Cold Build",
+            title: "2. Clean-Room Cold Build on Real PS5 Hardware",
+            desc: "The Hub executes a full clean-room build directly on the PS5 (ARM64→C++ lift, Clang 18 + MemGate, ld.lld *_code.so link, and SPIR-V shader compile) while recording real hardware timings.",
+            bullets: [
+              "Documents both Cold Build duration (from scratch) and Cached Rebuild duration (~16s when updating hooks.cpp).",
+              "Captures compiler diagnostics, Zen 2 thread concurrency, and peak FMEM memory usage.",
+              "Proves end users can reproduce the build cleanly on-console with zero PC compilers."
+            ]
+          },
+          cleanroom_rule: {
+            badge: "Clean-Room Rule",
+            title: "DEV Isolation & Zero Copyrighted / Private Assets",
+            desc: "All DEV testing follows strict clean-room isolation: your game dumps and personal saves stay strictly on your PS5.",
+            bullets: [
+              "Hard-excludes exefs/, romfs/, key files, compiled *_code.so game modules, and saves/.",
+              "DEV ports live in an isolated dev_ports/ registry and never overwrite Official catalog entries.",
+              "Promotion to Official happens ONLY after maintainer review of a verified Merge PR."
+            ]
+          },
+          playtest_history: {
+            badge: "Stage 3 · 7 Sessions",
+            title: "3. Live Playtest & 5–7 Session Rolling Ring History",
+            desc: "As you playtest on real PS5 hardware, the Hub automatically maintains a rolling 5–7 session history of build and runtime evidence.",
+            bullets: [
+              "Each session stores console build logs, game stdout/stderr, average/min FPS, DMEM/FMEM footprint, and draw call counts.",
+              "Locks the exact eboot.bin SHA-256 digest per session so logs match the tested executable bit-for-bit.",
+              "Optionally captures a 4K framebuffer PNG screenshot straight from the PS5."
+            ]
+          },
+          proof_checklist: {
+            badge: "Stage 4A · Verification",
+            title: "4. Automated Hardware Proof Checklist",
+            desc: "Before packaging the PR bundle, the Hub runs automated verification gates over your build and session history.",
+            bullets: [
+              "Cold build completed with 0 errors and passing ABI self-verify.",
+              "Live PS5 hardware boot and frame loop confirmed across rolling sessions.",
+              "Exact eboot.bin SHA-256 match, valid port_config.json schema, and clean-room check (0 saves/ & 0 dumps)."
+            ]
+          },
+          privacy_guard: {
+            badge: "Stage 4B · Privacy",
+            title: "Automated Privacy Redaction Engine",
+            desc: "Every build and runtime log passes through deterministic sanitization before entering the Proof Bundle .zip.",
+            bullets: [
+              "Redacts private LAN IPv4 addresses (10.x, 192.168.x, 172.16–31.x) and local usernames/host paths.",
+              "Scrubs NAS/SMB credentials, auth.token, Authorization: Bearer tokens, and X-Auth-Token headers.",
+              "Strictly excludes saves/ and nas_config.json so the exported .zip is 100% safe for public PRs."
+            ]
+          },
+          proof_bundle: {
+            badge: "Stage 5 · Proof .zip",
+            title: "5. One-Click Proof Bundle (dev-proof-<slug>.zip)",
+            desc: "Packages all verified console hardware evidence into a single clean archive ready for your Official Merge PR.",
+            bullets: [
+              "Contains port_config.json, tested eboot.bin (SHA-256 matched), and 5–7 redacted session logs.",
+              "Generates structured hardware_report.json plus a ready-to-paste PR_SUMMARY.md benchmark table.",
+              "Includes an optional 4K PNG screenshot captured directly from the PS5 framebuffer."
+            ]
+          },
+          offline_export: {
+            badge: "Stage 5B · 100% Offline",
+            title: "100% Offline Export for Air-Gapped PS5s",
+            desc: "Your PS5 never needs internet access to contribute: the entire Proof Bundle downloads locally over LAN.",
+            bullets: [
+              "Download dev-proof-<slug>.zip from http://<PS5-IP>:7777 straight to a PC, phone, or USB drive.",
+              "PR_SUMMARY.md and all SHA-256 digests are pre-computed inside the archive.",
+              "Open the Merge PR later from any internet-connected PC by attaching the verified .zip."
+            ]
+          },
+          merge_pr: {
+            badge: "Stage 6 · Official Merge",
+            title: "6. Official Merge PR & Community Catalog Rollout",
+            desc: "Open a Merge PR with your Proof Bundle attached — maintainers verify real PS5 evidence, merge the contract, and every user receives it in PS5RecompHub.",
+            bullets: [
+              "Reviewers inspect hardware_report.json, the 5–7 redacted logs, Cold vs Cached build timings, and eboot.bin SHA-256.",
+              "Once merged, the port graduates from local DEV isolation into the Official PS5RecompHub Catalog.",
+              "Every user worldwide can then build their own legal dump on PS5 in 1 click using your verified contract."
+            ]
+          }
+        }
+      }
+    };
+
+    let currentLang = "en";
+    let currentMode = "full";
+    let currentNode = "playtest_history";
+
+    function sanitizeHexColor(raw) {
+      const s = String(raw || "").trim().replace(/^#/, "");
+      if (/^[0-9a-fA-F]{3}$/.test(s) || /^[0-9a-fA-F]{6}$/.test(s)) {
+        return "#" + s.toLowerCase();
+      }
+      return "";
+    }
+
+    function hexToRgba(hex, alpha) {
+      let h = hex.replace("#", "");
+      if (h.length === 3) {
+        h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      }
+      const n = parseInt(h, 16);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyAccent(accentHex) {
+      const clean = sanitizeHexColor(accentHex);
+      if (!clean) return;
+      const root = document.documentElement;
+      root.style.setProperty("--primary", clean);
+      root.style.setProperty("--ambient-a", hexToRgba(clean, getEffectiveTheme() === "light" ? 0.11 : 0.18));
+      // Pick readable foreground contrast on primary pill
+      let h = clean.replace("#", "");
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      const n = parseInt(h, 16);
+      const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      root.style.setProperty("--primary-foreground", lum > 0.62 ? "#071320" : "#ffffff");
+    }
+
+    function getEffectiveTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      if (explicit === "light" || explicit === "dark") return explicit;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+      return "dark";
+    }
+
+    function updateThemeButton() {
+      const t = I18N[currentLang];
+      const theme = getEffectiveTheme();
+      document.getElementById("theme-label").textContent = theme === "light" ? t.themeLight : t.themeDark;
+      const icon = document.getElementById("theme-icon");
+      if (theme === "light") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function setTheme(theme) {
+      if (theme !== "dark" && theme !== "light") return;
+      document.documentElement.dataset.theme = theme;
+      updateThemeButton();
+      const paramAccent = sanitizeHexColor(new URLSearchParams(window.location.search).get("accent"));
+      if (paramAccent) applyAccent(paramAccent);
+    }
+
+    function toggleTheme() {
+      const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+      setTheme(next);
+    }
+
+    function selectNode(id) {
+      const d = I18N[currentLang].details[id];
+      if (!d) return;
+      currentNode = id;
+      document.getElementById("insp-badge").textContent = d.badge;
+      document.getElementById("insp-title").textContent = d.title;
+      document.getElementById("insp-desc").textContent = d.desc;
+
+      const ul = document.getElementById("insp-bullets");
+      ul.innerHTML = "";
+      d.bullets.forEach(b => {
+        const row = document.createElement("div");
+        row.className = "bullet-item";
+        const arrow = document.createElement("span");
+        arrow.className = "bullet-arrow";
+        arrow.textContent = "→";
+        const txt = document.createElement("span");
+        txt.textContent = b;
+        row.appendChild(arrow);
+        row.appendChild(txt);
+        ul.appendChild(row);
+      });
+
+      document.querySelectorAll(".node-group").forEach(n => {
+        n.classList.toggle("node-selected", n.dataset.id === id);
+      });
+
+      // Highlight connected marching-ant edges while keeping all active flow arrows alive
+      document.querySelectorAll(".edge").forEach(e => {
+        const connected = e.dataset.from === id || e.dataset.to === id;
+        const modes = (e.dataset.modes || "").split(",");
+        const on = currentMode === "full" || modes.includes(currentMode);
+        e.classList.toggle("edge-highlight", connected && on);
+        e.classList.toggle("edge-active", on);
+        e.classList.toggle("edge-dim", !on);
+      });
+    }
+
+    function setMode(mode, preserveSelection = false) {
+      currentMode = mode;
+      const t = I18N[currentLang];
+      document.getElementById("mode-caption").textContent = t.modeCaptions[mode];
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.querySelectorAll(".node-group").forEach(n => {
+        const modes = (n.dataset.modes || "").split(",");
+        n.classList.toggle("node-dim", mode !== "full" && !modes.includes(mode));
+      });
+      document.querySelectorAll(".edge").forEach(e => {
+        const modes = (e.dataset.modes || "").split(",");
+        const on = mode === "full" || modes.includes(mode);
+        e.classList.toggle("edge-dim", !on);
+        e.classList.toggle("edge-active", on);
+      });
+      if (!preserveSelection) {
+        if (mode === "custom") selectNode("custom_eboot");
+        else if (mode === "proof") selectNode("privacy_guard");
+        else if (mode === "offline") selectNode("offline_export");
+        else selectNode("playtest_history");
+      } else {
+        selectNode(currentNode);
+      }
+    }
+
+    function setLang(lang, persist = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      if (persist) {
+        try { localStorage.setItem("ps5rh_lang", lang); } catch (_) {}
+      }
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      document.getElementById("flow-svg").setAttribute("aria-label", t.svgAria);
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.textContent = t.backToHub;
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("ui-title").textContent = t.title;
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.textContent = t.modes[btn.dataset.mode];
+      });
+
+      document.getElementById("m1-label").textContent = t.metrics.m1Label;
+      document.getElementById("m1-sub").textContent = t.metrics.m1Sub;
+      document.getElementById("m2-label").textContent = t.metrics.m2Label;
+      document.getElementById("m2-sub").textContent = t.metrics.m2Sub;
+      document.getElementById("m3-label").textContent = t.metrics.m3Label;
+      document.getElementById("m3-sub").textContent = t.metrics.m3Sub;
+      document.getElementById("m4-label").textContent = t.metrics.m4Label;
+      document.getElementById("m4-sub").textContent = t.metrics.m4Sub;
+
+      document.getElementById("ui-canvas-hint").textContent = t.canvasHint;
+      document.getElementById("ui-insp-label").textContent = t.inspLabel;
+      document.getElementById("ui-table-title").textContent = t.tableTitle;
+      document.getElementById("ui-table-total").textContent = t.tableTotal;
+
+      t.gateDescs.forEach((txt, i) => {
+        const el = document.getElementById("g" + i + "-desc");
+        if (el) el.textContent = txt;
+      });
+      document.getElementById("ui-table-foot").innerHTML = t.tableFootHtml;
+
+      document.getElementById("ui-strip-title").textContent = t.stripTitle;
+      document.getElementById("ui-strip-badge").textContent = t.stripBadge;
+      t.steps.forEach((st, i) => {
+        const tEl = document.getElementById("step-" + (i + 1) + "-title");
+        const sEl = document.getElementById("step-" + (i + 1) + "-sub");
+        if (tEl) tEl.textContent = st.title;
+        if (sEl) sEl.innerHTML = st.subHtml;
+      });
+
+      Object.keys(t.lanes).forEach(id => {
+        document.getElementById(id).textContent = t.lanes[id];
+      });
+
+      document.querySelectorAll("[data-svg]").forEach(el => {
+        const parts = el.dataset.svg.split(".");
+        const nodeKey = parts[0];
+        const idx = Number(parts[1]);
+        if (t.svgNodes[nodeKey] && t.svgNodes[nodeKey][idx] !== undefined) {
+          el.textContent = t.svgNodes[nodeKey][idx];
+        }
+      });
+
+      updateThemeButton();
+      setMode(currentMode, true);
+    }
+
+    document.querySelectorAll(".node-group").forEach(g => {
+      g.addEventListener("click", () => selectNode(g.dataset.id));
+    });
+    document.querySelectorAll(".edge").forEach(edge => {
+      edge.addEventListener("click", () => {
+        if (edge.dataset.to) selectNode(edge.dataset.to);
+      });
+    });
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.addEventListener("click", () => setMode(b.dataset.mode));
+    });
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.addEventListener("click", () => setLang(b.dataset.lang));
+    });
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", updateThemeButton);
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isEmbed = urlParams.get("embed") === "1";
+    if (isEmbed) {
+      document.body.classList.add("is-embed");
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.hidden = true;
+      window.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "ps5rh-dev-pr-close" }, window.location.origin);
+        }
+      });
+    }
+
+    window.addEventListener("message", (ev) => {
+      if (window.location.origin !== "null" && ev.origin !== window.location.origin) return;
+      if (!ev.data || typeof ev.data !== "object") return;
+      if (ev.data.type === "ps5rh-sync-state") {
+        if (ev.data.lang === "en" || ev.data.lang === "es") {
+          setLang(ev.data.lang, false);
+        }
+        if (ev.data.theme === "dark" || ev.data.theme === "light") {
+          setTheme(ev.data.theme);
+        }
+        if (ev.data.accent) {
+          applyAccent(ev.data.accent);
+        }
+      }
+    });
+
+    const paramTheme = (urlParams.get("theme") || "").toLowerCase();
+    if (paramTheme === "dark" || paramTheme === "light") {
+      document.documentElement.dataset.theme = paramTheme;
+    }
+
+    const paramAccent = sanitizeHexColor(urlParams.get("accent"));
+    if (paramAccent) {
+      applyAccent(paramAccent);
+    }
+
+    const paramLang = (urlParams.get("lang") || "").toLowerCase();
+    const storedLang = (() => {
+      try { return (localStorage.getItem("ps5rh_lang") || "").toLowerCase(); } catch (_) { return ""; }
+    })();
+    const autoLang = ((navigator.language || "en").toLowerCase().startsWith("es")) ? "es" : "en";
+    const initialLang = (paramLang === "es" || paramLang === "en")
+      ? paramLang
+      : ((storedLang === "es" || storedLang === "en") ? storedLang : autoLang);
+
+    const paramMode = (urlParams.get("mode") || "").toLowerCase();
+    const validModes = ["full", "custom", "proof", "offline"];
+    const initialMode = validModes.includes(paramMode) ? paramMode : "full";
+
+    currentMode = initialMode;
+    setLang(initialLang, paramLang === "es" || paramLang === "en");
+    setMode(initialMode, false);
+  </script>
+</body>
+</html>

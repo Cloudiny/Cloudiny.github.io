@@ -19,6 +19,7 @@ const I18N = {
     hero_sub:
       "Open-source static recompilation ports powered by the universal PS5RecompHub (Windows 10/11 & Linux) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
     cta_explore: "Explore All Ports",
+    cta_how_interactive: "How It Works (Interactive)",
     cta_youtube: "▶ Watch PS5 Footage on YouTube",
     cta_github: "Follow @Cloudiny on GitHub",
     stat_ports: "Native PS5 Ports",
@@ -86,6 +87,7 @@ const I18N = {
     hero_sub:
       "Ports open-source de recompilación estática impulsados por el PS5RecompHub universal (Windows 10/11 y Linux) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
     cta_explore: "Ver Todos los Ports",
+    cta_how_interactive: "Cómo Funciona (Interactivo)",
     cta_youtube: "▶ Ver Gameplay PS5 en YouTube",
     cta_github: "Seguir a @Cloudiny en GitHub",
     stat_ports: "Ports Nativos PS5",

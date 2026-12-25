@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5RecompHub v1.0.0 — Unified Agent API v2 Quick-Start Flow</title>
+  <style>
+    :root {
+      --background: #0d1117;
+      --foreground: #e6edf3;
+      --card: #161b22;
+      --border: #2a3340;
+      --primary: #58a6ff;
+      --primary-foreground: #071320;
+      --secondary: #212833;
+      --secondary-foreground: #dbe4ef;
+      --muted-foreground: #8b98a9;
+      --chart-1: #58a6ff;
+      --chart-2: #a371f7;
+      --chart-3: #39d0d8;
+      --chart-4: #f0883e;
+      --chart-5: #f778ba;
+      --chart-6: #7ee787;
+      --warning: #e3b341;
+      --success: #3fb950;
+      --error: #f85149;
+      --grid-dot: rgba(230, 237, 243, 0.12);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --card: #ffffff;
+        --border: #cbd5e1;
+        --primary: #0284c7;
+        --primary-foreground: #ffffff;
+        --secondary: #e2e8f0;
+        --secondary-foreground: #1e293b;
+        --muted-foreground: #475569;
+        --chart-1: #0284c7;
+        --chart-2: #7c3aed;
+        --chart-3: #0d9488;
+        --chart-4: #d97706;
+        --chart-5: #db2777;
+        --chart-6: #16a34a;
+        --warning: #ca8a04;
+        --success: #16a34a;
+        --error: #dc2626;
+        --grid-dot: rgba(15, 23, 42, 0.13);
+        --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+        color-scheme: light;
+      }
+    }
+
+    :root[data-theme="light"] {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --chart-1: #0284c7;
+      --chart-2: #7c3aed;
+      --chart-3: #0d9488;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #16a34a;
+      --warning: #ca8a04;
+      --success: #16a34a;
+      --error: #dc2626;
+      --grid-dot: rgba(15, 23, 42, 0.13);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 20px 24px;
+      }
+    }
+
+    body.is-embed {
+      padding: 10px 14px;
+    }
+
+    body.is-embed #back-to-hub-link {
+      display: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.is-embed .container {
+      gap: 10px;
+    }
+
+    .sketch-font {
+      font-family: "Virgil", "Comic Sans MS", "Segoe Print", "Bradley Hand", ui-rounded, system-ui, sans-serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 1120px) {
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-pill {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .back-hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--secondary);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-hub-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .page-title {
+      margin: 5px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 768px) {
+      .page-title {
+        font-size: 24px;
+      }
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn, .lang-btn, .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .mode-btn:hover, .lang-btn:hover, .theme-btn:hover {
+      color: var(--foreground);
+      background: var(--secondary);
+    }
+
+    .mode-btn.active, .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .lang-sep {
+      color: var(--border);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      color: var(--muted-foreground);
+    }
+
+    .metric-value {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted-foreground);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 7.6fr) minmax(320px, 4.4fr);
+      }
+    }
+
+    .card {
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .canvas-card {
+      overflow: hidden;
+    }
+
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .mode-caption {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .excalidraw-grid {
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease, transform 0.15s ease;
+    }
+
+    .node-halo {
+      opacity: 0.18;
+      transition: opacity 0.22s ease;
+    }
+
+    .node-group:hover .node-halo,
+    .node-group.node-selected .node-halo {
+      opacity: 0.48;
+    }
+
+    .node-group:hover .node-box {
+      filter: drop-shadow(0 0 9px var(--primary));
+    }
+
+    .node-group.node-selected .node-box {
+      filter: drop-shadow(0 0 12px var(--primary));
+      stroke-width: 3.2;
+    }
+
+    .node-dim {
+      opacity: 0.22;
+    }
+
+    .node-dim .node-halo {
+      opacity: 0.04;
+    }
+
+    .edge-dim {
+      opacity: 0.13;
+    }
+
+    .edge-active {
+      stroke-dasharray: 8 5;
+      animation: flowDash 1.1s linear infinite;
+      filter: drop-shadow(0 0 4px currentColor);
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -26;
+      }
+    }
+
+    .c-chart-1 { color: var(--chart-1); }
+    .c-chart-2 { color: var(--chart-2); }
+    .c-chart-3 { color: var(--chart-3); }
+    .c-chart-4 { color: var(--chart-4); }
+    .c-chart-5 { color: var(--chart-5); }
+    .c-fg { color: var(--foreground); }
+    .c-warn { color: var(--warning); }
+    .c-success { color: var(--success); }
+    .c-error { color: var(--error); }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-pad {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    body.is-embed .topbar {
+      padding-bottom: 10px;
+      gap: 10px;
+    }
+
+    body.is-embed .metric-card {
+      padding: 9px 12px;
+    }
+
+    body.is-embed .sidebar {
+      gap: 10px;
+    }
+
+    body.is-embed .panel-pad {
+      padding: 12px 14px;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+    }
+
+    .insp-badge {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .insp-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .insp-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+    }
+
+    .insp-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      line-height: 1.45;
+    }
+
+    .bullet-arrow {
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .table-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .table-total {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .guard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .guard-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .guard-endpoint {
+      font-weight: 600;
+      font-size: 11.5px;
+      word-break: break-word;
+    }
+
+    .guard-desc {
+      font-size: 11px;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .chip-ok {
+      color: var(--success);
+      background: rgba(63, 185, 80, 0.14);
+      border-color: rgba(63, 185, 80, 0.35);
+    }
+
+    .chip-warn {
+      color: var(--warning);
+      background: rgba(227, 179, 65, 0.14);
+      border-color: rgba(227, 179, 65, 0.35);
+    }
+
+    .chip-conflict {
+      color: var(--chart-4);
+      background: rgba(240, 136, 62, 0.14);
+      border-color: rgba(240, 136, 62, 0.35);
+    }
+
+    .chip-err {
+      color: var(--error);
+      background: rgba(248, 81, 73, 0.14);
+      border-color: rgba(248, 81, 73, 0.35);
+    }
+
+    .table-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+
+    /* Bottom 3-Step Quick-Start Strip */
+    .quickstart-strip {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-color: rgba(88, 166, 255, 0.32);
+      background:
+        radial-gradient(circle at 8% 15%, rgba(88, 166, 255, 0.08), transparent 44%),
+        radial-gradient(circle at 92% 85%, rgba(163, 113, 247, 0.08), transparent 44%),
+        var(--card);
+    }
+
+    .strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .strip-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .strip-badge {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--chart-3);
+      background: rgba(57, 208, 216, 0.12);
+      border: 1px solid rgba(57, 208, 216, 0.35);
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .steps-row {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(88, 166, 255, 0.16);
+      color: var(--primary);
+      border: 1px solid rgba(88, 166, 255, 0.45);
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+    }
+
+    .step-num.s2 {
+      background: rgba(163, 113, 247, 0.16);
+      color: var(--chart-2);
+      border-color: rgba(163, 113, 247, 0.45);
+      box-shadow: 0 0 12px rgba(163, 113, 247, 0.2);
+    }
+
+    .step-num.s3 {
+      background: rgba(63, 185, 80, 0.16);
+      color: var(--success);
+      border-color: rgba(63, 185, 80, 0.45);
+      box-shadow: 0 0 12px rgba(63, 185, 80, 0.2);
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-bottom: 2px;
+    }
+
+    .step-sub {
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+      line-height: 1.4;
+    }
+
+    .step-arrow {
+      display: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 18px;
+      text-align: center;
+      user-select: none;
+    }
+
+    @media (min-width: 900px) {
+      .step-arrow {
+        display: block;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 10px;
+      }
+
+      body.is-embed {
+        padding: 8px;
+      }
+
+      .controls-cluster {
+        width: 100%;
+      }
+
+      .pill-bar {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .mode-btn, .lang-btn, .theme-btn {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .back-hub-link {
+        min-height: 34px;
+        padding: 6px 12px;
+      }
+
+      .excalidraw-grid {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .flow-svg {
+        min-width: 680px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header & Mode Toolbar -->
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <a id="back-to-hub-link" class="back-hub-link" href="/">&larr; Back to Hub</a>
+          <span class="version-pill">PS5RecompHub v1.0.0</span>
+          <span id="ui-subtitle" class="subtitle">Unified Agent API v2 · Interactive Excalidraw Guide</span>
+        </div>
+        <h1 id="ui-title" class="page-title sketch-font">AI Agent Quick-Start Flow: 1-Call Discovery, Hot-Swap, Telemetry &amp; Human Guard</h1>
+      </div>
+
+      <div class="controls-cluster">
+        <!-- 4 Flow Modes -->
+        <div class="pill-bar" role="group" aria-label="Agent API flow mode selector">
+          <button data-mode="discovery" class="mode-btn active" type="button">1. Setup &amp; Discovery</button>
+          <button data-mode="autopilot" class="mode-btn" type="button">2. Autopilot Test Loop</button>
+          <button data-mode="telemetry" class="mode-btn" type="button">3. Surgical FS &amp; Telemetry</button>
+          <button data-mode="locks" class="mode-btn" type="button">4. Lock &amp; Human Guard</button>
+        </div>
+
+        <!-- Language + Theme Controls -->
+        <div class="pill-bar">
+          <div role="group" aria-label="Language switcher" style="display:flex;align-items:center;gap:2px;">
+            <button data-lang="es" class="lang-btn" type="button">ES</button>
+            <span class="lang-sep">|</span>
+            <button data-lang="en" class="lang-btn active" type="button">EN</button>
+          </div>
+          <span class="lang-sep">|</span>
+          <button id="theme-toggle" class="theme-btn" type="button" title="Toggle theme">
+            <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Metrics Strip -->
+    <section class="metrics-grid" aria-label="Key Agent API metrics">
+      <div class="metric-card">
+        <div id="m1-label" class="metric-label">LAN Endpoint &amp; Auth</div>
+        <div class="metric-value mono">:7777 <span id="m1-sub" class="metric-sub">(Bearer 128-bit)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m2-label" class="metric-label">Autonomous Hot-Swap</div>
+        <div class="metric-value mono">1-Call <span id="m2-sub" class="metric-sub">(SHA-256 atomic)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m3-label" class="metric-label">Protected Vault Guard</div>
+        <div class="metric-value mono">403 <span id="m3-sub" class="metric-sub">(saves · token · nas)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m4-label" class="metric-label">Human-Playing Guard</div>
+        <div class="metric-value mono">423 Locked <span id="m4-sub" class="metric-sub">(zero play interruption)</span></div>
+      </div>
+    </section>
+
+    <!-- Main Canvas + Side Inspector -->
+    <main class="main-grid">
+      <!-- Excalidraw Canvas -->
+      <section class="card canvas-card">
+        <div class="canvas-header">
+          <span id="ui-canvas-hint">Click any node to inspect HTTP endpoints, payloads, SHA-256 guarantees &amp; error guards</span>
+          <span id="mode-caption" class="mode-caption">Showing: Mode 1 — 1-Shot Setup &amp; Discovery</span>
+        </div>
+        <div class="excalidraw-grid">
+          <svg id="flow-svg" viewBox="0 0 1120 790" class="flow-svg" role="img" aria-label="PS5RecompHub Agent API v2 Flow Diagram">
+            <defs>
+              <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" result="noise" seed="11"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <filter id="halo-blur" x="-18%" y="-18%" width="136%" height="136%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Background Lane Labels -->
+            <g opacity="0.72">
+              <rect x="14" y="14" width="342" height="762" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-1" x="30" y="40" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">1. AI AGENT &amp; GUARDED ENTRY (PC / LAN)</text>
+
+              <rect x="374" y="14" width="372" height="762" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-2" x="390" y="40" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">2. PS5 AGENT API v2 (:7777)</text>
+
+              <rect x="764" y="14" width="342" height="762" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-3" x="780" y="40" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">3. LIVE TELEMETRY &amp; VERDICT</text>
+            </g>
+
+            <!-- EDGES -->
+            <g id="edges" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Mode 1: Discovery -->
+              <path data-modes="discovery" class="edge c-chart-1" stroke="currentColor" marker-end="url(#arrow)" d="M 188 148 L 188 178" />
+              <path data-modes="discovery" class="edge c-chart-1" stroke="currentColor" marker-end="url(#arrow)" d="M 340 105 C 366 105, 366 105, 392 105" />
+              <path data-modes="discovery" class="edge c-chart-1" stroke="currentColor" marker-end="url(#arrow)" d="M 340 221 C 368 221, 366 145, 392 145" />
+              <path data-modes="discovery" class="edge c-success" stroke="currentColor" marker-end="url(#arrow)" d="M 728 124 L 780 124" />
+
+              <!-- Mode 2: Autopilot 1-Call Loop -->
+              <path data-modes="autopilot" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 36 105 C 20 105, 20 342, 36 342" />
+              <path data-modes="autopilot" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 340 342 C 366 342, 366 276, 392 276" />
+              <path data-modes="autopilot" class="edge c-chart-2" stroke="currentColor" marker-end="url(#arrow)" d="M 560 334 L 560 366" />
+              <path data-modes="autopilot" class="edge c-success" stroke="currentColor" marker-end="url(#arrow)" d="M 728 454 C 756 454, 756 314, 780 314" />
+
+              <!-- Mode 3: Surgical FS & Live Telemetry -->
+              <path data-modes="telemetry" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 36 126 C 22 126, 22 762, 180 762 L 540 762 C 560 762, 560 756, 560 746" />
+              <path data-modes="telemetry" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 728 622 C 756 622, 756 514, 780 514" />
+              <path data-modes="telemetry" class="edge c-error" stroke="currentColor" marker-end="url(#arrow)" d="M 728 692 L 780 692" />
+
+              <!-- Mode 4: Multi-Agent Lock & Human Guard -->
+              <path data-modes="locks" class="edge c-chart-5" stroke="currentColor" marker-end="url(#arrow)" d="M 340 128 C 350 128, 350 482, 340 482" />
+              <path data-modes="locks" class="edge c-chart-5" stroke="currentColor" marker-end="url(#arrow)" d="M 340 456 C 366 456, 366 164, 392 164" />
+              <path data-modes="locks" class="edge c-warn" stroke="currentColor" marker-end="url(#arrow)" d="M 188 568 L 188 602" />
+              <path data-modes="locks" class="edge c-error" stroke="currentColor" marker-end="url(#arrow)" d="M 188 746 C 188 764, 210 764, 340 764 L 912 764 C 932 764, 932 756, 932 746" />
+            </g>
+
+            <!-- NODES -->
+            <!-- Lane 1: AI Coding Agent -->
+            <g class="node-group" data-id="agent" data-modes="discovery,autopilot,telemetry,locks">
+              <rect class="node-halo" x="34" y="60" width="308" height="90" rx="16" fill="var(--primary)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="62" width="304" height="86" rx="14" fill="var(--background)" stroke="var(--primary)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="agent.0" x="188" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--foreground)">AI Coding Agent</text>
+              <text data-svg="agent.1" x="188" y="112" text-anchor="middle" font-size="11.5" fill="var(--primary)">Antigravity · Claude · Codex · Cursor</text>
+              <text data-svg="agent.2" x="188" y="132" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">LAN HTTP :7777 · Bearer Token</text>
+            </g>
+
+            <!-- Lane 1: Quick-Start Prompt & Token -->
+            <g class="node-group" data-id="prompt" data-modes="discovery">
+              <rect class="node-halo" x="34" y="176" width="308" height="90" rx="16" fill="var(--chart-1)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="178" width="304" height="86" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="prompt.0" x="188" y="206" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-1)">Copy Quick-Start Prompt</text>
+              <text data-svg="prompt.1" x="188" y="227" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Includes http://&lt;PS5_IP&gt;:7777 + Bearer</text>
+              <text data-svg="prompt.2" x="188" y="247" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">1 paste in agent chat = zero manual setup</text>
+            </g>
+
+            <!-- Lane 1: PC Compile -->
+            <g class="node-group" data-id="pc_compile" data-modes="autopilot">
+              <rect class="node-halo" x="34" y="292" width="308" height="100" rx="16" fill="var(--chart-4)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="294" width="304" height="96" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="pc_compile.0" x="188" y="322" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-4)">Compile Patch on PC</text>
+              <text data-svg="pc_compile.1" x="188" y="344" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Updated eboot.bin / hooks.cpp / .ini</text>
+              <text data-svg="pc_compile.2" x="188" y="364" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Compute SHA-256 digest before upload</text>
+            </g>
+
+            <!-- Lane 1: Multi-Agent Lock -->
+            <g class="node-group" data-id="lock_a" data-modes="locks">
+              <rect class="node-halo" x="34" y="422" width="308" height="148" rx="16" fill="var(--chart-5)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="424" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--chart-5)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="lock_a.0" x="188" y="452" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-5)">Multi-Agent Lock Lease</text>
+              <text data-svg="lock_a.1" x="188" y="474" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Agent A: POST /api/v1/lock (TTL lease)</text>
+              <text data-svg="lock_a.2" x="188" y="494" text-anchor="middle" font-size="11.5" fill="var(--chart-4)">Agent B → 409 Conflict (no collisions!)</text>
+              <text data-svg="lock_a.3" x="188" y="514" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Owner passes X-Agent-Id / Bearer token</text>
+              <text data-svg="lock_a.4" x="188" y="534" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Auto-expires on TTL or POST /lock/release</text>
+              <text data-svg="lock_a.5" x="188" y="554" text-anchor="middle" font-size="11" fill="var(--success)">Prevents concurrent eboot/test races</text>
+            </g>
+
+            <!-- Lane 1: Human-Playing Guard -->
+            <g class="node-group" data-id="human_guard" data-modes="locks">
+              <rect class="node-halo" x="34" y="600" width="308" height="148" rx="16" fill="var(--warning)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="36" y="602" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--warning)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="human_guard.0" x="188" y="630" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--warning)">Human-Playing Guard (423)</text>
+              <text data-svg="human_guard.1" x="188" y="652" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Real human launches a game on PS5</text>
+              <text data-svg="human_guard.2" x="188" y="672" text-anchor="middle" font-size="11.5" fill="var(--warning)">All agent mutations → 423 Locked</text>
+              <text data-svg="human_guard.3" x="188" y="692" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Detects active_game.running (human)</text>
+              <text data-svg="human_guard.4" x="188" y="712" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Agents NEVER interrupt live gameplay</text>
+              <text data-svg="human_guard.5" x="188" y="732" text-anchor="middle" font-size="11" fill="var(--success)">Web UI &amp; local player always win</text>
+            </g>
+
+            <!-- Lane 2: Capabilities & OpenAPI -->
+            <g class="node-group" data-id="capabilities" data-modes="discovery,locks">
+              <rect class="node-halo" x="390" y="60" width="340" height="128" rx="16" fill="var(--chart-1)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="62" width="336" height="124" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="capabilities.0" x="560" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-1)">1-Shot Discovery Endpoints</text>
+              <text data-svg="capabilities.1" x="560" y="114" text-anchor="middle" font-size="11.5" fill="var(--foreground)">GET /api/v1/capabilities &amp; /openapi.json</text>
+              <text data-svg="capabilities.2" x="560" y="135" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Mounted drives (/data, /mnt/ext1) + free GB</text>
+              <text data-svg="capabilities.3" x="560" y="155" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">active_game, lock state &amp; full schema</text>
+              <text data-svg="capabilities.4" x="560" y="175" text-anchor="middle" font-size="11" fill="var(--success)">No FTP · No OrbitPlay · No manual pad</text>
+            </g>
+
+            <!-- Lane 2: Fast Update -->
+            <g class="node-group" data-id="fast_update" data-modes="autopilot">
+              <rect class="node-halo" x="390" y="216" width="340" height="120" rx="16" fill="var(--chart-4)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="218" width="336" height="116" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="fast_update.0" x="560" y="246" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-4)">Atomic Hot-Swap (Fast Update)</text>
+              <text data-svg="fast_update.1" x="560" y="269" text-anchor="middle" font-size="11.5" fill="var(--foreground)">POST /api/v1/fast-update?title_id=...&amp;sha256=...</text>
+              <text data-svg="fast_update.2" x="560" y="290" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Streams eboot.bin → .tmp → SHA-256 → rename()</text>
+              <text data-svg="fast_update.3" x="560" y="311" text-anchor="middle" font-size="11" fill="var(--success)">Zero partial binary · saves/ untouched</text>
+            </g>
+
+            <!-- Lane 2: 1-Call Autopilot Test Run -->
+            <g class="node-group" data-id="test_run" data-modes="autopilot">
+              <rect class="node-halo" x="390" y="364" width="340" height="180" rx="16" fill="var(--chart-2)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="366" width="336" height="176" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="test_run.0" x="560" y="394" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-2)">Autopilot 1-Call Test Run</text>
+              <text data-svg="test_run.1" x="560" y="416" text-anchor="middle" font-size="11.5" fill="var(--foreground)">POST /api/v1/game/test-run</text>
+              <text data-svg="test_run.2" x="560" y="438" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">1. Auto-launch title &amp; wait for boot</text>
+              <text data-svg="test_run.3" x="560" y="458" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">2. Run input/sequence controller macro</text>
+              <text data-svg="test_run.4" x="560" y="478" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">3. Capture screenshot + game/metrics FPS</text>
+              <text data-svg="test_run.5" x="560" y="498" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">4. Crash / hang check + clean stop</text>
+              <text data-svg="test_run.6" x="560" y="522" text-anchor="middle" font-size="11" fill="var(--success)">Full hardware QA loop in 1 HTTP call</text>
+            </g>
+
+            <!-- Lane 2: Surgical FS -->
+            <g class="node-group" data-id="surgical_fs" data-modes="telemetry">
+              <rect class="node-halo" x="390" y="572" width="340" height="176" rx="16" fill="var(--chart-3)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="392" y="574" width="336" height="172" rx="14" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="surgical_fs.0" x="560" y="602" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-3)">Surgical Sandboxed Filesystem</text>
+              <text data-svg="surgical_fs.1" x="560" y="625" text-anchor="middle" font-size="11.5" fill="var(--foreground)">GET/POST /api/v1/fs/{list,read,write,delete}</text>
+              <text data-svg="surgical_fs.2" x="560" y="647" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Sandboxed strictly to /data &amp; /mnt/ext1</text>
+              <text data-svg="surgical_fs.3" x="560" y="667" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Atomic SHA-256 writes (.ini, hooks, configs)</text>
+              <text data-svg="surgical_fs.4" x="560" y="689" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">Hard 403 block on sensitive paths:</text>
+              <text data-svg="surgical_fs.5" x="560" y="709" text-anchor="middle" font-size="11.5" fill="var(--error)">saves/ · auth.token · nas_config.json</text>
+              <text data-svg="surgical_fs.6" x="560" y="731" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Path traversal (..) &amp; symlinks rejected</text>
+            </g>
+
+            <!-- Lane 3: Schema Ready -->
+            <g class="node-group" data-id="schema_ready" data-modes="discovery">
+              <rect class="node-halo" x="778" y="60" width="312" height="128" rx="16" fill="var(--success)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="62" width="308" height="124" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="schema_ready.0" x="934" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--success)">Instant Full Context</text>
+              <text data-svg="schema_ready.1" x="934" y="114" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Typed OpenAPI schema + endpoint map</text>
+              <text data-svg="schema_ready.2" x="934" y="135" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Knows installed ports &amp; storage drives</text>
+              <text data-svg="schema_ready.3" x="934" y="155" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Checks active_game before acting</text>
+              <text data-svg="schema_ready.4" x="934" y="175" text-anchor="middle" font-size="11" fill="var(--success)">Ready to iterate in &lt; 1 second</text>
+            </g>
+
+            <!-- Lane 3: Single JSON Verdict -->
+            <g class="node-group" data-id="verdict" data-modes="autopilot">
+              <rect class="node-halo" x="778" y="230" width="312" height="168" rx="16" fill="var(--success)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="232" width="308" height="164" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="verdict.0" x="934" y="260" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--success)">Single JSON Verdict</text>
+              <text data-svg="verdict.1" x="934" y="284" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Returned straight to AI Agent</text>
+              <text data-svg="verdict.2" x="934" y="306" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• status: pass / crash / timeout</text>
+              <text data-svg="verdict.3" x="934" y="326" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• fps_avg, frame_time_ms, RSS RAM</text>
+              <text data-svg="verdict.4" x="934" y="346" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">• screenshot PNG + tail of game-logs</text>
+              <text data-svg="verdict.5" x="934" y="372" text-anchor="middle" font-size="11" fill="var(--success)">Agent fixes code &amp; repeats automatically</text>
+            </g>
+
+            <!-- Lane 3: Live Telemetry -->
+            <g class="node-group" data-id="live_telemetry" data-modes="telemetry">
+              <rect class="node-halo" x="778" y="430" width="312" height="168" rx="16" fill="var(--chart-3)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="432" width="308" height="164" rx="14" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="live_telemetry.0" x="934" y="460" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-3)">Live Hardware Telemetry</text>
+              <text data-svg="live_telemetry.1" x="934" y="484" text-anchor="middle" font-size="11.5" fill="var(--foreground)">GET /api/v1/game/metrics (FPS / RAM)</text>
+              <text data-svg="live_telemetry.2" x="934" y="506" text-anchor="middle" font-size="11.5" fill="var(--foreground)">GET /api/v1/game-logs (stdout / stderr)</text>
+              <text data-svg="live_telemetry.3" x="934" y="528" text-anchor="middle" font-size="11.5" fill="var(--foreground)">GET /api/v1/screenshot (live framebuffer)</text>
+              <text data-svg="live_telemetry.4" x="934" y="554" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Real-time observability without HDMI capture</text>
+              <text data-svg="live_telemetry.5" x="934" y="574" text-anchor="middle" font-size="11" fill="var(--success)">Pollable or embedded in test-run</text>
+            </g>
+
+            <!-- Lane 3: Protected Vault -->
+            <g class="node-group" data-id="safety_vault" data-modes="telemetry,locks">
+              <rect class="node-halo" x="778" y="622" width="312" height="126" rx="16" fill="var(--error)" filter="url(#halo-blur)"/>
+              <rect class="node-box" x="780" y="624" width="308" height="122" rx="14" fill="var(--background)" stroke="var(--error)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="safety_vault.0" x="934" y="652" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--error)">403 &amp; 423 Safety Vault</text>
+              <text data-svg="safety_vault.1" x="934" y="675" text-anchor="middle" font-size="11.5" fill="var(--foreground)">403: saves/ · auth.token · nas_config.json</text>
+              <text data-svg="safety_vault.2" x="934" y="695" text-anchor="middle" font-size="11.5" fill="var(--warning)">423: Human gameplay active on console</text>
+              <text data-svg="safety_vault.3" x="934" y="715" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">409: Another AI agent holds TTL lock</text>
+              <text data-svg="safety_vault.4" x="934" y="734" text-anchor="middle" font-size="11" fill="var(--success)">User data &amp; sessions strictly safe</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right Side Inspector + Guard Status Cheat Sheet -->
+      <aside class="sidebar">
+        <!-- Dynamic Node Inspector -->
+        <section class="card panel-pad">
+          <div class="panel-header">
+            <span id="ui-insp-label" class="panel-eyebrow">Node Inspector</span>
+            <span id="insp-badge" class="insp-badge">Mode 1 · Discovery</span>
+          </div>
+          <h2 id="insp-title" class="insp-title sketch-font">1-Shot Discovery Endpoints</h2>
+          <p id="insp-desc" class="insp-desc"></p>
+          <div id="insp-bullets" class="insp-bullets"></div>
+        </section>
+
+        <!-- Unified Agent API v2 Status & Guard Matrix -->
+        <section class="card panel-pad">
+          <div class="panel-header">
+            <h3 id="ui-table-title" class="table-title sketch-font">Agent API v2 Endpoint &amp; Guard Matrix</h3>
+            <span id="ui-table-total" class="table-total mono">LAN :7777</span>
+          </div>
+          <div class="guard-list">
+            <div class="guard-row">
+              <div>
+                <div class="guard-endpoint mono">GET /api/v1/capabilities · openapi.json</div>
+                <div id="g0-desc" class="guard-desc">Full schema, mounted drives, active_game &amp; lock</div>
+              </div>
+              <span class="status-chip chip-ok mono">200 OK</span>
+            </div>
+
+            <div class="guard-row">
+              <div>
+                <div class="guard-endpoint mono">POST /api/v1/fast-update · game/test-run</div>
+                <div id="g1-desc" class="guard-desc">Atomic SHA-256 swap + launch/macro/metrics/stop</div>
+              </div>
+              <span class="status-chip chip-ok mono">200 OK</span>
+            </div>
+
+            <div class="guard-row">
+              <div>
+                <div class="guard-endpoint mono">GET/POST /api/v1/fs/{list,read,write,delete}</div>
+                <div id="g2-desc" class="guard-desc">Sandboxed /data &amp; /mnt/ext1 (saves/·token·nas)</div>
+              </div>
+              <span class="status-chip chip-err mono">403 Vault</span>
+            </div>
+
+            <div class="guard-row">
+              <div>
+                <div class="guard-endpoint mono">POST /api/v1/lock · /api/v1/lock/release</div>
+                <div id="g3-desc" class="guard-desc">Exclusive TTL lease blocks colliding agents</div>
+              </div>
+              <span class="status-chip chip-conflict mono">409 Lock</span>
+            </div>
+
+            <div class="guard-row">
+              <div>
+                <div class="guard-endpoint mono">Human-Playing Guard (active_game)</div>
+                <div id="g4-desc" class="guard-desc">Auto-blocks agent mutations during human play</div>
+              </div>
+              <span class="status-chip chip-warn mono">423 Guard</span>
+            </div>
+          </div>
+          <div id="ui-table-foot" class="table-foot"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom 3-Step Quick-Start Strip -->
+    <section class="card quickstart-strip" aria-label="3-Step Quick-Start Strip">
+      <div class="strip-head">
+        <h2 id="ui-strip-title" class="strip-title sketch-font">3-Step Quick-Start: Connect Any AI Agent in 30 Seconds</h2>
+        <span id="ui-strip-badge" class="strip-badge">Cloudiny 12-Title Proven Workflow</span>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <div id="step-1-title" class="step-title">Click "Copy Agent Quick-Start Prompt"</div>
+            <div id="step-1-sub" class="step-sub">Bundles your PS5 LAN URL (:7777), 128-bit Bearer token, and full API v2 instructions.</div>
+          </div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step-card">
+          <span class="step-num s2">2</span>
+          <div>
+            <div id="step-2-title" class="step-title">Paste into your AI coding agent</div>
+            <div id="step-2-sub" class="step-sub">Works out of the box in Antigravity, Claude, Codex, or Cursor — zero plugins or FTP setup.</div>
+          </div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step-card">
+          <span class="step-num s3">3</span>
+          <div>
+            <div id="step-3-title" class="step-title">Watch it hot-swap, test, and verify on real PS5 hardware</div>
+            <div id="step-3-sub" class="step-sub">The exact autonomous loop Cloudiny used to port and verify 12 native PS5 titles.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const I18N = {
+      es: {
+        docTitle: "PS5RecompHub v1.0.0 — Flujo Quick-Start API Agente IA v2",
+        svgAria: "Diagrama Excalidraw API Agente IA PS5RecompHub",
+        backToHub: "← Volver al Hub",
+        subtitle: "API Unificada de Agente v2 · Guía Excalidraw Interactiva",
+        title: "Flujo Quick-Start para Agentes IA: Descubrimiento, Hot-Swap, Telemetría y Protección Humana",
+        modes: {
+          discovery: "1. Configuración y Descubrimiento",
+          autopilot: "2. Bucle Autónomo en 1 Llamada",
+          telemetry: "3. Archivos Quirúrgicos y Telemetría",
+          locks: "4. Lock Multi-Agente y Protección Humana"
+        },
+        modeCaptions: {
+          discovery: "Mostrando: Modo 1 — Configuración y Descubrimiento en 1 Llamada",
+          autopilot: "Mostrando: Modo 2 — Bucle Autónomo en 1 Llamada (test-run)",
+          telemetry: "Mostrando: Modo 3 — Archivos Quirúrgicos (403 Vault) y Telemetría en Vivo",
+          locks: "Mostrando: Modo 4 — Lock Multi-Agente (409) y Protección Humana (423)"
+        },
+        themeDark: "Oscuro",
+        themeLight: "Claro",
+        metrics: {
+          m1Label: "Puerto LAN y Auth",
+          m1Sub: "(Bearer 128-bit)",
+          m2Label: "Hot-Swap Autónomo",
+          m2Sub: "(SHA-256 atómico)",
+          m3Label: "Bóveda Protegida",
+          m3Sub: "(saves · token · nas)",
+          m4Label: "Protección Humana",
+          m4Sub: "(0 interrupciones)"
+        },
+        canvasHint: "Haz clic en cualquier nodo para inspeccionar endpoints HTTP, payloads, SHA-256 y bloqueos de seguridad",
+        inspLabel: "Inspector del Bloque",
+        tableTitle: "Matriz de Endpoints y Guardias API v2",
+        tableTotal: "LAN :7777",
+        guardDescs: [
+          "Esquema completo, discos montados, active_game y lock",
+          "Swap atómico SHA-256 + lanzar/macro/métricas/parar",
+          "Sandbox /data y /mnt/ext1 (saves/·token·nas bloqueados)",
+          "Lease TTL exclusivo evita colisiones entre agentes",
+          "Bloquea mutaciones si un humano está jugando en PS5"
+        ],
+        tableFootHtml: "Los usuarios que solo juegan nunca necesitan token. Los agentes de IA usan <code>Authorization: Bearer &lt;token&gt;</code> sobre tu LAN sin abrir FTP ni OrbitPlay.",
+        stripTitle: "Quick-Start en 3 Pasos: Conecta tu Agente IA en 30 Segundos",
+        stripBadge: "Flujo Probado en 12 Títulos por Cloudiny",
+        steps: [
+          {
+            title: "1. Haz clic en \"Copiar Prompt Quick-Start para Agente IA\"",
+            sub: "Empaqueta la URL LAN de tu PS5 (:7777), el Bearer token de 128 bits y las reglas completas de la API v2."
+          },
+          {
+            title: "2. Pégalo en tu agente de código IA",
+            sub: "Funciona directo en Antigravity, Claude, Codex o Cursor — sin plugins ni FTP manual."
+          },
+          {
+            title: "3. Obsérvalo hacer hot-swap, probar y verificar en hardware real PS5",
+            sub: "El mismo flujo autónomo que Cloudiny usó para portear y verificar 12 títulos nativos en PS5."
+          }
+        ],
+        lanes: {
+          "lane-1": "1. AGENTE IA Y ENTRADA PROTEGIDA (PC / LAN)",
+          "lane-2": "2. API AGENTE PS5 v2 (:7777)",
+          "lane-3": "3. TELEMETRÍA EN VIVO Y VEREDICTO"
+        },
+        svgNodes: {
+          agent: [
+            "Agente de Código IA",
+            "Antigravity · Claude · Codex · Cursor",
+            "LAN HTTP :7777 · Bearer Token"
+          ],
+          prompt: [
+            "Copiar Prompt Quick-Start",
+            "Incluye http://<PS5_IP>:7777 + Bearer",
+            "1 pegado en el chat = cero setup manual"
+          ],
+          pc_compile: [
+            "Compilar Parche en PC",
+            "Nuevo eboot.bin / hooks.cpp / .ini",
+            "Calcula hash SHA-256 antes de subir"
+          ],
+          lock_a: [
+            "Lock Multi-Agente (Lease TTL)",
+            "Agente A: POST /api/v1/lock (lease TTL)",
+            "Agente B → 409 Conflict (¡sin choques!)",
+            "El dueño envía X-Agent-Id / Bearer",
+            "Expira por TTL o POST /lock/release",
+            "Evita carreras al probar o hacer swap"
+          ],
+          human_guard: [
+            "Protección Humana (423 Locked)",
+            "Un humano abre un juego real en el PS5",
+            "Mutaciones de agente → 423 Locked",
+            "Detecta active_game.running (humano)",
+            "NUNCA interrumpe partidas en vivo",
+            "El jugador humano siempre tiene prioridad"
+          ],
+          capabilities: [
+            "Descubrimiento en 1 Llamada",
+            "GET /api/v1/capabilities y /openapi.json",
+            "Discos montados (/data, /mnt/ext1) + GB",
+            "active_game, estado de lock y esquema",
+            "Sin FTP · Sin OrbitPlay · Sin mando manual"
+          ],
+          fast_update: [
+            "Hot-Swap Atómico (Fast Update)",
+            "POST /api/v1/fast-update?title_id=...&sha256=...",
+            "Sube eboot.bin → .tmp → SHA-256 → rename()",
+            "Cero binarios rotos · saves/ intactos"
+          ],
+          test_run: [
+            "Prueba Autónoma en 1 Llamada",
+            "POST /api/v1/game/test-run",
+            "1. Lanza título y espera arranque",
+            "2. Ejecuta macro input/sequence",
+            "3. Toma screenshot + FPS game/metrics",
+            "4. Verifica crashes/cuelgues y cierra limpio",
+            "Ciclo QA completo en 1 petición HTTP"
+          ],
+          surgical_fs: [
+            "Archivos Quirúrgicos (Sandbox)",
+            "GET/POST /api/v1/fs/{list,read,write,delete}",
+            "Limitado a /data y /mnt/ext1",
+            "Escritura atómica SHA-256 (.ini, hooks)",
+            "Bloqueo duro 403 en rutas críticas:",
+            "saves/ · auth.token · nas_config.json",
+            "Rechaza traversal (..) y symlinks"
+          ],
+          schema_ready: [
+            "Contexto Total al Instante",
+            "Esquema OpenAPI tipado + mapa endpoints",
+            "Conoce ports instalados y discos libres",
+            "Revisa active_game antes de actuar",
+            "Listo para iterar en < 1 segundo"
+          ],
+          verdict: [
+            "Veredicto JSON Único",
+            "Devuelto directo al Agente IA",
+            "• status: pass / crash / timeout",
+            "• fps_avg, frame_time_ms, RAM RSS",
+            "• screenshot PNG + cola de game-logs",
+            "El agente corrige y reintenta solo"
+          ],
+          live_telemetry: [
+            "Telemetría Hardware en Vivo",
+            "GET /api/v1/game/metrics (FPS / RAM)",
+            "GET /api/v1/game-logs (stdout / stderr)",
+            "GET /api/v1/screenshot (framebuffer vivo)",
+            "Observabilidad real sin capturadora HDMI",
+            "Consultable directo o vía test-run"
+          ],
+          safety_vault: [
+            "Bóveda de Seguridad 403 y 423",
+            "403: saves/ · auth.token · nas_config.json",
+            "423: Gameplay humano activo en consola",
+            "409: Otro agente IA posee el lock TTL",
+            "Tus partidas y sesiones 100% a salvo"
+          ]
+        },
+        details: {
+          agent: {
+            badge: "Cliente IA · LAN",
+            title: "Agente de Código IA (Antigravity / Claude / Codex / Cursor)",
+            desc: "Cualquier agente capaz de ejecutar curl o peticiones HTTP se conecta directo al PS5 en http://<PS5_IP>:7777 usando el header Authorization: Bearer <token>.",
+            bullets: [
+              "Cero dependencias especiales en el PS5: el servidor HTTP nativo en C sirve toda la API v2.",
+              "Un solo prompt Quick-Start le enseña al agente las reglas de descubrimiento, locks y Protección Humana.",
+              "Compatible con flujos autónomos locales o scripts CI de verificación en hardware real."
+            ]
+          },
+          prompt: {
+            badge: "Modo 1 · 1-Click",
+            title: "Copiar Prompt Quick-Start + Bearer Token",
+            desc: "Desde la pestaña Dev / AI Agent del Hub, un clic copia el prompt maestro con la IP/puerto LAN actual y el Bearer token persistente de 128 bits.",
+            bullets: [
+              "El usuario Web UI normal en LAN nunca necesita token ni ve prompts de desarrollo.",
+              "El token se puede revelar, copiar o regenerar al instante si cambias de máquina.",
+              "El prompt instruye al agente a consultar /api/v1/capabilities primero y respetar 423 Locked."
+            ]
+          },
+          capabilities: {
+            badge: "Modo 1 · Descubrimiento",
+            title: "GET /api/v1/capabilities & /api/v1/openapi.json",
+            desc: "En una sola petición HTTP sobre LAN :7777, el agente descubre todo el esquema OpenAPI, discos montados, juegos instalados y el estado live de active_game.",
+            bullets: [
+              "Elimina por completo FTP manual, herramientas OrbitPlay o navegar menús con el mando a mano.",
+              "Devuelve unidades disponibles (/data, /mnt/ext1) con espacio libre real en bytes.",
+              "Incluye lock_state y human_playing para que el agente sepa antes de mutar si la consola está libre."
+            ]
+          },
+          schema_ready: {
+            badge: "Modo 1 · Resultado",
+            title: "Esquema Completo y Cero Adivinanzas en < 1s",
+            desc: "Con la respuesta de capabilities y openapi.json, el agente sabe qué endpoints existen, qué parámetros aceptan y qué rutas están protegidas.",
+            bullets: [
+              "Tipos JSON exactos para fast-update, fs/*, game/test-run, input/sequence y lock.",
+              "Identifica de inmediato el Title ID instalado y sus rutas en SSD interno o M.2.",
+              "Listo para entrar en el bucle autónomo de compilación y prueba."
+            ]
+          },
+          pc_compile: {
+            badge: "Modo 2 · PC Host",
+            title: "Compilación de Parche en PC + Hash SHA-256",
+            desc: "Tras editar código del runtime o hooks en el PC, el agente compila el nuevo eboot.bin (o configuración) y calcula su digest SHA-256 local antes de enviarlo.",
+            bullets: [
+              "Enviar el query param sha256=<hex> garantiza integridad bit a bit durante la transferencia LAN.",
+              "Si cambia solo un .ini o script, puede usar /api/v1/fs/write en lugar de re-subir el binario.",
+              "Todo el flujo funciona sobre HTTP estándar sin montar recursos compartidos ni cables extra."
+            ]
+          },
+          fast_update: {
+            badge: "Modo 2 · Hot-Swap",
+            title: "POST /api/v1/fast-update (Swap Atómico + SHA-256)",
+            desc: "Recibe el nuevo eboot.bin por streaming HTTP, verifica el hash SHA-256 en un archivo temporal y ejecuta rename() atómico sobre el título destino.",
+            bullets: [
+              "Nunca deja un eboot.bin truncado si se corta la red: solo reemplaza tras validar el SHA-256.",
+              "Respeta estrictamente saves/, shader_cache/ y demás datos del usuario.",
+              "Devuelve HTTP 423 si un humano está jugando o HTTP 409 si otro agente tiene el lock."
+            ]
+          },
+          test_run: {
+            badge: "Modo 2 · Autopilot",
+            title: "POST /api/v1/game/test-run (Bucle QA en 1 Llamada)",
+            desc: "Orquesta toda la prueba en hardware real PS5 dentro de una sola petición: lanza el juego, espera arranque, inyecta macro de mando, captura pantalla/métricas y cierra limpio.",
+            bullets: [
+              "Ejecuta input/sequence (ej. CONFIRM, DPAD_RIGHT, START) para navegar menús sin intervención humana.",
+              "Mide FPS promedio, frame time, memoria RSS y vigila crashes o cuelgues automáticamente.",
+              "Siempre termina cerrando el proceso limpiamente para dejar la consola lista para la siguiente iteración."
+            ]
+          },
+          verdict: {
+            badge: "Modo 2 · Veredicto",
+            title: "Veredicto JSON Único de Vuelta al Agente IA",
+            desc: "Al finalizar test-run, el agente recibe un único objeto JSON estructurado con el diagnóstico completo de la ejecución en consola real.",
+            bullets: [
+              "Incluye estado final (pass / crash / timeout), métricas FPS y resumen de logs.",
+              "Adjunta referencia al screenshot del framebuffer para inspección visual multimodal.",
+              "Permite que el agente decida si el parche pasó o ajuste el código y repita el ciclo en segundos."
+            ]
+          },
+          surgical_fs: {
+            badge: "Modo 3 · Sandbox FS",
+            title: "GET/POST /api/v1/fs/{list,read,write,delete}",
+            desc: "Acceso quirúrgico de archivos limitado estrictamente a /data y /mnt/ext1 con escrituras atómicas verificadas por SHA-256 y protección dura 403.",
+            bullets: [
+              "Permite listar directorios, leer logs/configs y actualizar .ini o hooks con atomicidad.",
+              "Bloquea con HTTP 403 Forbidden cualquier escritura o borrado sobre saves/, auth.token y nas_config.json.",
+              "Normaliza rutas y rechaza traversal (..) o salidas fuera del sandbox permitido."
+            ]
+          },
+          live_telemetry: {
+            badge: "Modo 3 · Telemetría",
+            title: "game/metrics · game-logs · screenshot",
+            desc: "Tres endpoints dedicados para observar la PS5 en tiempo real sin necesidad de capturadora HDMI ni consola serial UART.",
+            bullets: [
+              "GET /api/v1/game/metrics: FPS en vivo, frametime y uso de memoria del título.",
+              "GET /api/v1/game-logs: salida stdout/stderr y diagnósticos del runtime en curso.",
+              "GET /api/v1/screenshot: captura PNG directa del framebuffer actual del juego."
+            ]
+          },
+          lock_a: {
+            badge: "Modo 4 · Concurrencia",
+            title: "POST /api/v1/lock (Lease TTL Multi-Agente)",
+            desc: "Evita que dos agentes de IA o scripts pisen sus builds simultáneamente mediante un lock exclusivo con TTL en segundos.",
+            bullets: [
+              "Agente A adquiere el lock con { agent_id, ttl_seconds } y recibe su token de lease.",
+              "Si Agente B intenta hacer fast-update, test-run o adquirir lock, recibe HTTP 409 Conflict.",
+              "El lock se libera con POST /api/v1/lock/release o caduca automáticamente al expirar el TTL."
+            ]
+          },
+          human_guard: {
+            badge: "Modo 4 · Prioridad Humana",
+            title: "Protección Humana Automática (HTTP 423 Locked)",
+            desc: "Si un jugador real abre cualquier juego en el PS5, el guardia detecta la sesión humana activa y bloquea al instante toda mutación de agentes.",
+            bullets: [
+              "Cualquier llamada a fast-update, game/test-run, input/sequence o fs/write devuelve 423 Locked.",
+              "Los agentes nunca cierran ni interrumpen una partida humana en curso.",
+              "En cuanto el jugador sale del juego, la API vuelve a aceptar iteraciones autónomas."
+            ]
+          },
+          safety_vault: {
+            badge: "Modo 3 & 4 · Blindaje",
+            title: "Frontera Dura 403 / 409 / 423",
+            desc: "Capa de defensa en el servidor C que garantiza que ningún bug de un agente pueda dañar partidas, credenciales o sesiones de juego.",
+            bullets: [
+              "403 Forbidden: protege saves/, auth.token y nas_config.json contra lectura/escritura destructiva.",
+              "409 Conflict: serializa múltiples agentes IA sin condiciones de carrera.",
+              "423 Locked: protege la experiencia del usuario real en el televisor."
+            ]
+          }
+        }
+      },
+      en: {
+        docTitle: "PS5RecompHub v1.0.0 — Unified Agent API v2 Quick-Start Flow",
+        svgAria: "PS5RecompHub Unified Agent API v2 Excalidraw Diagram",
+        backToHub: "← Back to Hub",
+        subtitle: "Unified Agent API v2 · Interactive Excalidraw Guide",
+        title: "AI Agent Quick-Start Flow: 1-Call Discovery, Hot-Swap, Telemetry & Human Guard",
+        modes: {
+          discovery: "1. Setup & Discovery",
+          autopilot: "2. Autopilot Test Loop",
+          telemetry: "3. Surgical FS & Telemetry",
+          locks: "4. Lock & Human Guard"
+        },
+        modeCaptions: {
+          discovery: "Showing: Mode 1 — 1-Shot Setup & Discovery",
+          autopilot: "Showing: Mode 2 — Autopilot 1-Call Test Loop",
+          telemetry: "Showing: Mode 3 — Surgical FS (403 Vault) & Live Telemetry",
+          locks: "Showing: Mode 4 — Multi-Agent Lock (409) & Human Guard (423)"
+        },
+        themeDark: "Dark",
+        themeLight: "Light",
+        metrics: {
+          m1Label: "LAN Endpoint & Auth",
+          m1Sub: "(Bearer 128-bit)",
+          m2Label: "Autonomous Hot-Swap",
+          m2Sub: "(SHA-256 atomic)",
+          m3Label: "Protected Vault Guard",
+          m3Sub: "(saves · token · nas)",
+          m4Label: "Human-Playing Guard",
+          m4Sub: "(zero play interruption)"
+        },
+        canvasHint: "Click any node to inspect HTTP endpoints, payloads, SHA-256 guarantees & error guards",
+        inspLabel: "Block Inspector",
+        tableTitle: "Agent API v2 Endpoint & Guard Matrix",
+        tableTotal: "LAN :7777",
+        guardDescs: [
+          "Full schema, mounted drives, active_game & lock state",
+          "Atomic SHA-256 swap + launch/macro/metrics/clean stop",
+          "Sandboxed /data & /mnt/ext1 (saves/·token·nas blocked)",
+          "Exclusive TTL lease prevents colliding AI agents",
+          "Auto-blocks agent mutations during live human play"
+        ],
+        tableFootHtml: "Casual players never need a token. AI coding agents pass <code>Authorization: Bearer &lt;token&gt;</code> over your LAN with zero FTP or OrbitPlay setup.",
+        stripTitle: "3-Step Quick-Start: Connect Any AI Agent in 30 Seconds",
+        stripBadge: "Cloudiny 12-Title Proven Workflow",
+        steps: [
+          {
+            title: "1. Click \"Copy Agent Quick-Start Prompt\"",
+            sub: "Bundles your PS5 LAN URL (:7777), 128-bit Bearer token, and full API v2 instructions."
+          },
+          {
+            title: "2. Paste into your AI coding agent",
+            sub: "Works out of the box in Antigravity, Claude, Codex, or Cursor — zero plugins or FTP setup."
+          },
+          {
+            title: "3. Watch it hot-swap, test, and verify on real PS5 hardware",
+            sub: "The exact autonomous loop Cloudiny used to port and verify 12 native PS5 titles."
+          }
+        ],
+        lanes: {
+          "lane-1": "1. AI AGENT & GUARDED ENTRY (PC / LAN)",
+          "lane-2": "2. PS5 AGENT API v2 (:7777)",
+          "lane-3": "3. LIVE TELEMETRY & VERDICT"
+        },
+        svgNodes: {
+          agent: [
+            "AI Coding Agent",
+            "Antigravity · Claude · Codex · Cursor",
+            "LAN HTTP :7777 · Bearer Token"
+          ],
+          prompt: [
+            "Copy Quick-Start Prompt",
+            "Includes http://<PS5_IP>:7777 + Bearer",
+            "1 paste in agent chat = zero manual setup"
+          ],
+          pc_compile: [
+            "Compile Patch on PC",
+            "Updated eboot.bin / hooks.cpp / .ini",
+            "Compute SHA-256 digest before upload"
+          ],
+          lock_a: [
+            "Multi-Agent Lock Lease",
+            "Agent A: POST /api/v1/lock (TTL lease)",
+            "Agent B → 409 Conflict (no collisions!)",
+            "Owner passes X-Agent-Id / Bearer token",
+            "Auto-expires on TTL or POST /lock/release",
+            "Prevents concurrent eboot/test races"
+          ],
+          human_guard: [
+            "Human-Playing Guard (423)",
+            "Real human launches a game on PS5",
+            "All agent mutations → 423 Locked",
+            "Detects active_game.running (human)",
+            "Agents NEVER interrupt live gameplay",
+            "Web UI & local player always win"
+          ],
+          capabilities: [
+            "1-Shot Discovery Endpoints",
+            "GET /api/v1/capabilities & /openapi.json",
+            "Mounted drives (/data, /mnt/ext1) + free GB",
+            "active_game, lock state & full schema",
+            "No FTP · No OrbitPlay · No manual pad"
+          ],
+          fast_update: [
+            "Atomic Hot-Swap (Fast Update)",
+            "POST /api/v1/fast-update?title_id=...&sha256=...",
+            "Streams eboot.bin → .tmp → SHA-256 → rename()",
+            "Zero partial binary · saves/ untouched"
+          ],
+          test_run: [
+            "Autopilot 1-Call Test Run",
+            "POST /api/v1/game/test-run",
+            "1. Auto-launch title & wait for boot",
+            "2. Run input/sequence controller macro",
+            "3. Capture screenshot + game/metrics FPS",
+            "4. Crash / hang check + clean stop",
+            "Full hardware QA loop in 1 HTTP call"
+          ],
+          surgical_fs: [
+            "Surgical Sandboxed Filesystem",
+            "GET/POST /api/v1/fs/{list,read,write,delete}",
+            "Sandboxed strictly to /data & /mnt/ext1",
+            "Atomic SHA-256 writes (.ini, hooks, configs)",
+            "Hard 403 block on sensitive paths:",
+            "saves/ · auth.token · nas_config.json",
+            "Path traversal (..) & symlinks rejected"
+          ],
+          schema_ready: [
+            "Instant Full Context",
+            "Typed OpenAPI schema + endpoint map",
+            "Knows installed ports & storage drives",
+            "Checks active_game before acting",
+            "Ready to iterate in < 1 second"
+          ],
+          verdict: [
+            "Single JSON Verdict",
+            "Returned straight to AI Agent",
+            "• status: pass / crash / timeout",
+            "• fps_avg, frame_time_ms, RSS RAM",
+            "• screenshot PNG + tail of game-logs",
+            "Agent fixes code & repeats automatically"
+          ],
+          live_telemetry: [
+            "Live Hardware Telemetry",
+            "GET /api/v1/game/metrics (FPS / RAM)",
+            "GET /api/v1/game-logs (stdout / stderr)",
+            "GET /api/v1/screenshot (live framebuffer)",
+            "Real-time observability without HDMI capture",
+            "Pollable or embedded in test-run"
+          ],
+          safety_vault: [
+            "403 & 423 Safety Vault",
+            "403: saves/ · auth.token · nas_config.json",
+            "423: Human gameplay active on console",
+            "409: Another AI agent holds TTL lock",
+            "User data & sessions strictly safe"
+          ]
+        },
+        details: {
+          agent: {
+            badge: "AI Client · LAN",
+            title: "AI Coding Agent (Antigravity / Claude / Codex / Cursor)",
+            desc: "Any coding agent that can issue HTTP requests connects directly to your PS5 at http://<PS5_IP>:7777 using Authorization: Bearer <token>.",
+            bullets: [
+              "Zero extra daemon dependencies on PS5: the native C HTTP server exposes the entire API v2.",
+              "A single Quick-Start prompt teaches the agent discovery, multi-agent locks, and Human-Playing Guard rules.",
+              "Supports both interactive agent chats and headless CI verification loops on real PS5 hardware."
+            ]
+          },
+          prompt: {
+            badge: "Mode 1 · 1-Click",
+            title: "Copy Quick-Start Prompt + Bearer Token",
+            desc: "From the Hub's Dev / AI Agent tab, one click copies the complete bootstrap prompt containing your live LAN URL (:7777) and persistent 128-bit Bearer token.",
+            bullets: [
+              "Normal Web UI players on your LAN never need a token or developer setup.",
+              "The Bearer token can be revealed, copied, or regenerated anytime.",
+              "Instructs the agent to query /api/v1/capabilities first and strictly respect 423 Locked."
+            ]
+          },
+          capabilities: {
+            badge: "Mode 1 · Discovery",
+            title: "GET /api/v1/capabilities & /api/v1/openapi.json",
+            desc: "In a single HTTP call over LAN :7777, the agent receives the full OpenAPI schema, mounted storage drives, installed titles, and live active_game status.",
+            bullets: [
+              "Eliminates manual FTP transfers, OrbitPlay clicks, or touching the PS5 controller during iteration.",
+              "Reports mounted /data and /mnt/ext1 drives with live free bytes.",
+              "Includes lock state and human_playing flag before any mutation is attempted."
+            ]
+          },
+          schema_ready: {
+            badge: "Mode 1 · Ready",
+            title: "Instant Full Schema & Zero-Guesswork Context",
+            desc: "Armed with capabilities and openapi.json, the agent immediately knows every supported endpoint, parameter schema, and storage path.",
+            bullets: [
+              "Typed schemas for fast-update, fs/*, game/test-run, input/sequence, and lock endpoints.",
+              "Resolves installed Title IDs and target paths automatically.",
+              "Ready to enter the autonomous compile-swap-verify loop in under 1 second."
+            ]
+          },
+          pc_compile: {
+            badge: "Mode 2 · PC Host",
+            title: "Compile Patch on PC + SHA-256 Digest",
+            desc: "After editing runtime or hook code on the PC, the agent compiles the updated eboot.bin (or config patch) and computes its SHA-256 hash prior to upload.",
+            bullets: [
+              "Passing sha256=<hex> enforces bit-exact verification across the LAN transfer.",
+              "For .ini or hook config tweaks, the agent can alternatively write directly via /api/v1/fs/write.",
+              "No SMB shares, USB drives, or extra cables required."
+            ]
+          },
+          fast_update: {
+            badge: "Mode 2 · Hot-Swap",
+            title: "POST /api/v1/fast-update (Atomic Swap + SHA-256)",
+            desc: "Streams the new eboot.bin over HTTP, verifies its SHA-256 digest in a staging temp file, and atomically swaps via rename() on the target title.",
+            bullets: [
+              "Never leaves a half-written binary if a transfer drops: rename() runs only after SHA-256 matches.",
+              "Strictly preserves user saves/, shader caches, and dumps.",
+              "Returns 423 Locked if a human is playing, or 409 Conflict if another agent holds the lock."
+            ]
+          },
+          test_run: {
+            badge: "Mode 2 · Autopilot",
+            title: "POST /api/v1/game/test-run (1-Call QA Loop)",
+            desc: "Runs the full hardware verification sequence in a single call: auto-launch title, wait for boot, inject controller macro, capture screenshot & FPS metrics, and stop cleanly.",
+            bullets: [
+              "Executes input/sequence macros (e.g., CONFIRM, DPAD_RIGHT, START) to navigate menus hands-free.",
+              "Measures average FPS, frame time, RSS memory, and checks for crashes or hangs.",
+              "Always terminates the test process cleanly so the console is ready for the next iteration."
+            ]
+          },
+          verdict: {
+            badge: "Mode 2 · Verdict",
+            title: "Single JSON Verdict Returned to AI Agent",
+            desc: "When test-run completes, the agent receives a single structured JSON verdict summarizing the entire PS5 hardware run.",
+            bullets: [
+              "Reports pass / crash / timeout status, FPS & memory metrics, and log tail.",
+              "Includes framebuffer screenshot reference for visual verification.",
+              "Lets the agent diagnose regressions, patch code, and re-run automatically."
+            ]
+          },
+          surgical_fs: {
+            badge: "Mode 3 · Sandboxed FS",
+            title: "GET/POST /api/v1/fs/{list,read,write,delete}",
+            desc: "Surgical file operations strictly sandboxed to /data and /mnt/ext1 with atomic SHA-256 writes and hard 403 protection on sensitive paths.",
+            bullets: [
+              "List directories, inspect configs/logs, and atomically write .ini or hook files.",
+              "Hard HTTP 403 Forbidden guard blocks access to saves/, auth.token, and nas_config.json.",
+              "Canonicalizes paths and rejects traversal (..) or escaping symlinks."
+            ]
+          },
+          live_telemetry: {
+            badge: "Mode 3 · Telemetry",
+            title: "game/metrics · game-logs · screenshot",
+            desc: "Three live observability endpoints giving the AI agent full visibility into PS5 execution without an HDMI capture card or UART cable.",
+            bullets: [
+              "GET /api/v1/game/metrics: live FPS, frame timing, and title memory usage.",
+              "GET /api/v1/game-logs: real-time stdout/stderr and runtime diagnostics.",
+              "GET /api/v1/screenshot: direct PNG capture of the live game framebuffer."
+            ]
+          },
+          lock_a: {
+            badge: "Mode 4 · Concurrency",
+            title: "POST /api/v1/lock (TTL Multi-Agent Lease)",
+            desc: "Prevents multiple AI agents or automation scripts from overwriting each other's builds by enforcing an exclusive TTL lease.",
+            bullets: [
+              "Agent A calls POST /api/v1/lock with { agent_id, ttl_seconds } to hold exclusive access.",
+              "Agent B receives HTTP 409 Conflict on mutating calls — zero collisions.",
+              "Automatically releases when TTL expires or immediately via POST /api/v1/lock/release."
+            ]
+          },
+          human_guard: {
+            badge: "Mode 4 · Human Priority",
+            title: "Human-Playing Guard (Automatic 423 Locked)",
+            desc: "Whenever a real player launches a game on the PS5, the Human-Playing Guard automatically rejects mutating agent requests with HTTP 423 Locked.",
+            bullets: [
+              "Blocks fast-update, game/test-run, input/sequence, and destructive fs operations while active_game is running for a human.",
+              "Guarantees AI agents NEVER kill or interrupt live gameplay on the TV.",
+              "Automatically resumes availability once the human exits the game."
+            ]
+          },
+          safety_vault: {
+            badge: "Mode 3 & 4 · Hard Guard",
+            title: "403 / 409 / 423 Safety Boundary",
+            desc: "Enforced directly in the native C HTTP server so no buggy script or overeager agent can corrupt saves, credentials, or active gameplay.",
+            bullets: [
+              "403 Forbidden: protects saves/, auth.token, and nas_config.json.",
+              "409 Conflict: serializes concurrent AI agents cleanly.",
+              "423 Locked: keeps the local player in full control at all times."
+            ]
+          }
+        }
+      }
+    };
+
+    let currentLang = "en";
+    let currentMode = "discovery";
+    let currentNode = "capabilities";
+
+    function getEffectiveTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      if (explicit === "light" || explicit === "dark") return explicit;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+      return "dark";
+    }
+
+    function updateThemeButton() {
+      const t = I18N[currentLang];
+      const theme = getEffectiveTheme();
+      document.getElementById("theme-label").textContent = theme === "light" ? t.themeLight : t.themeDark;
+      const icon = document.getElementById("theme-icon");
+      if (theme === "light") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function toggleTheme() {
+      const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      updateThemeButton();
+    }
+
+    function selectNode(id) {
+      const d = I18N[currentLang].details[id];
+      if (!d) return;
+      currentNode = id;
+      document.getElementById("insp-badge").textContent = d.badge;
+      document.getElementById("insp-title").textContent = d.title;
+      document.getElementById("insp-desc").textContent = d.desc;
+
+      const ul = document.getElementById("insp-bullets");
+      ul.innerHTML = "";
+      d.bullets.forEach(b => {
+        const row = document.createElement("div");
+        row.className = "bullet-item";
+        const arrow = document.createElement("span");
+        arrow.className = "bullet-arrow";
+        arrow.textContent = "→";
+        const txt = document.createElement("span");
+        txt.textContent = b;
+        row.appendChild(arrow);
+        row.appendChild(txt);
+        ul.appendChild(row);
+      });
+
+      document.querySelectorAll(".node-group").forEach(n => {
+        n.classList.toggle("node-selected", n.dataset.id === id);
+      });
+    }
+
+    function setMode(mode, preserveSelection = false) {
+      currentMode = mode;
+      const t = I18N[currentLang];
+      document.getElementById("mode-caption").textContent = t.modeCaptions[mode];
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.querySelectorAll(".node-group").forEach(n => {
+        const modes = (n.dataset.modes || "").split(",");
+        n.classList.toggle("node-dim", !modes.includes(mode));
+      });
+      document.querySelectorAll(".edge").forEach(e => {
+        const modes = (e.dataset.modes || "").split(",");
+        const on = modes.includes(mode);
+        e.classList.toggle("edge-dim", !on);
+        e.classList.toggle("edge-active", on);
+      });
+      if (!preserveSelection) {
+        if (mode === "discovery") selectNode("capabilities");
+        else if (mode === "autopilot") selectNode("test_run");
+        else if (mode === "telemetry") selectNode("surgical_fs");
+        else if (mode === "locks") selectNode("human_guard");
+      } else {
+        selectNode(currentNode);
+      }
+    }
+
+    function setLang(lang, persist = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      if (persist) {
+        try { localStorage.setItem("ps5rh_lang", lang); } catch (_) {}
+      }
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      document.getElementById("flow-svg").setAttribute("aria-label", t.svgAria);
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.textContent = t.backToHub;
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("ui-title").textContent = t.title;
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.textContent = t.modes[btn.dataset.mode];
+      });
+
+      document.getElementById("m1-label").textContent = t.metrics.m1Label;
+      document.getElementById("m1-sub").textContent = t.metrics.m1Sub;
+      document.getElementById("m2-label").textContent = t.metrics.m2Label;
+      document.getElementById("m2-sub").textContent = t.metrics.m2Sub;
+      document.getElementById("m3-label").textContent = t.metrics.m3Label;
+      document.getElementById("m3-sub").textContent = t.metrics.m3Sub;
+      document.getElementById("m4-label").textContent = t.metrics.m4Label;
+      document.getElementById("m4-sub").textContent = t.metrics.m4Sub;
+
+      document.getElementById("ui-canvas-hint").textContent = t.canvasHint;
+      document.getElementById("ui-insp-label").textContent = t.inspLabel;
+      document.getElementById("ui-table-title").textContent = t.tableTitle;
+      document.getElementById("ui-table-total").textContent = t.tableTotal;
+
+      t.guardDescs.forEach((txt, i) => {
+        const el = document.getElementById("g" + i + "-desc");
+        if (el) el.textContent = txt;
+      });
+      document.getElementById("ui-table-foot").innerHTML = t.tableFootHtml;
+
+      document.getElementById("ui-strip-title").textContent = t.stripTitle;
+      document.getElementById("ui-strip-badge").textContent = t.stripBadge;
+      t.steps.forEach((st, i) => {
+        const tEl = document.getElementById("step-" + (i + 1) + "-title");
+        const sEl = document.getElementById("step-" + (i + 1) + "-sub");
+        if (tEl) tEl.textContent = st.title;
+        if (sEl) sEl.textContent = st.sub;
+      });
+
+      Object.keys(t.lanes).forEach(id => {
+        document.getElementById(id).textContent = t.lanes[id];
+      });
+
+      document.querySelectorAll("[data-svg]").forEach(el => {
+        const parts = el.dataset.svg.split(".");
+        const nodeKey = parts[0];
+        const idx = Number(parts[1]);
+        if (t.svgNodes[nodeKey] && t.svgNodes[nodeKey][idx] !== undefined) {
+          el.textContent = t.svgNodes[nodeKey][idx];
+        }
+      });
+
+      updateThemeButton();
+      setMode(currentMode, true);
+    }
+
+    document.querySelectorAll(".node-group").forEach(g => {
+      g.addEventListener("click", () => selectNode(g.dataset.id));
+    });
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.addEventListener("click", () => setMode(b.dataset.mode));
+    });
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.addEventListener("click", () => setLang(b.dataset.lang));
+    });
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", updateThemeButton);
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isEmbed = urlParams.get("embed") === "1";
+    if (isEmbed) {
+      document.body.classList.add("is-embed");
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.hidden = true;
+      window.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "ps5rh-agent-quickstart-close" }, window.location.origin);
+        }
+      });
+    }
+    const paramLang = (urlParams.get("lang") || "").toLowerCase();
+    const storedLang = (() => {
+      try { return (localStorage.getItem("ps5rh_lang") || "").toLowerCase(); } catch (_) { return ""; }
+    })();
+    const autoLang = ((navigator.language || "en").toLowerCase().startsWith("es")) ? "es" : "en";
+    const initialLang = (paramLang === "es" || paramLang === "en")
+      ? paramLang
+      : ((storedLang === "es" || storedLang === "en") ? storedLang : autoLang);
+
+    const paramMode = (urlParams.get("mode") || "").toLowerCase();
+    const validModes = ["discovery", "autopilot", "telemetry", "locks"];
+    const initialMode = validModes.includes(paramMode) ? paramMode : "discovery";
+
+    currentMode = initialMode;
+    setLang(initialLang, paramLang === "es" || paramLang === "en");
+    setMode(initialMode, false);
+  </script>
+</body>
+</html>

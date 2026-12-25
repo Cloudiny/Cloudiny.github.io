@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5RecompHub v1.0.0 — Flujo de Arquitectura y Distribución</title>
+  <style>
+    :root {
+      --background: #0d1117;
+      --foreground: #e6edf3;
+      --card: #161b22;
+      --border: #2a3340;
+      --primary: #58a6ff;
+      --primary-foreground: #071320;
+      --secondary: #212833;
+      --secondary-foreground: #dbe4ef;
+      --muted-foreground: #8b98a9;
+      --chart-1: #58a6ff;
+      --chart-2: #a371f7;
+      --chart-3: #39d0d8;
+      --chart-4: #f0883e;
+      --chart-5: #f778ba;
+      --chart-6: #7ee787;
+      --warning: #e3b341;
+      --success: #3fb950;
+      --error: #f85149;
+      --grid-dot: rgba(230, 237, 243, 0.12);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --card: #ffffff;
+        --border: #cbd5e1;
+        --primary: #0284c7;
+        --primary-foreground: #ffffff;
+        --secondary: #e2e8f0;
+        --secondary-foreground: #1e293b;
+        --muted-foreground: #475569;
+        --chart-1: #0284c7;
+        --chart-2: #7c3aed;
+        --chart-3: #0d9488;
+        --chart-4: #d97706;
+        --chart-5: #db2777;
+        --chart-6: #16a34a;
+        --warning: #ca8a04;
+        --success: #16a34a;
+        --error: #dc2626;
+        --grid-dot: rgba(15, 23, 42, 0.13);
+        --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+        color-scheme: light;
+      }
+    }
+
+    :root[data-theme="light"] {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --chart-1: #0284c7;
+      --chart-2: #7c3aed;
+      --chart-3: #0d9488;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      --chart-6: #16a34a;
+      --warning: #ca8a04;
+      --success: #16a34a;
+      --error: #dc2626;
+      --grid-dot: rgba(15, 23, 42, 0.13);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 20px 24px;
+      }
+    }
+
+    body.is-embed {
+      padding: 10px 14px;
+    }
+
+    body.is-embed #back-to-hub-link {
+      display: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.is-embed .container {
+      gap: 10px;
+    }
+
+    .sketch-font {
+      font-family: "Virgil", "Comic Sans MS", "Segoe Print", "Bradley Hand", ui-rounded, system-ui, sans-serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 1080px) {
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-pill {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .back-hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--secondary);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-hub-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .page-title {
+      margin: 5px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 768px) {
+      .page-title {
+        font-size: 24px;
+      }
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-btn, .lang-btn, .theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .mode-btn:hover, .lang-btn:hover, .theme-btn:hover {
+      color: var(--foreground);
+      background: var(--secondary);
+    }
+
+    .mode-btn.active, .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .lang-sep {
+      color: var(--border);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      color: var(--muted-foreground);
+    }
+
+    .metric-value {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted-foreground);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 7.6fr) minmax(320px, 4.4fr);
+      }
+    }
+
+    .card {
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .canvas-card {
+      overflow: hidden;
+    }
+
+    .canvas-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .mode-caption {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .excalidraw-grid {
+      width: 100%;
+      overflow-x: auto;
+      padding: 8px;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .flow-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .node-group {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .node-group:hover .node-box {
+      filter: drop-shadow(0 0 8px var(--primary));
+    }
+
+    .node-group.node-selected .node-box {
+      filter: drop-shadow(0 0 10px var(--primary));
+      stroke-width: 3.2;
+    }
+
+    .node-dim {
+      opacity: 0.22;
+    }
+
+    .edge-dim {
+      opacity: 0.15;
+    }
+
+    .edge-active {
+      stroke-dasharray: 8 5;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -26;
+      }
+    }
+
+    .c-chart-1 { color: var(--chart-1); }
+    .c-chart-2 { color: var(--chart-2); }
+    .c-chart-3 { color: var(--chart-3); }
+    .c-chart-4 { color: var(--chart-4); }
+    .c-fg { color: var(--foreground); }
+    .c-warn { color: var(--warning); }
+    .c-success { color: var(--success); }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-pad {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    body.is-embed .topbar {
+      padding-bottom: 10px;
+      gap: 10px;
+    }
+
+    body.is-embed .metric-card {
+      padding: 9px 12px;
+    }
+
+    body.is-embed .sidebar {
+      gap: 10px;
+    }
+
+    body.is-embed .panel-pad {
+      padding: 12px 14px;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+    }
+
+    .insp-badge {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .insp-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .insp-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+    }
+
+    .insp-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      line-height: 1.45;
+    }
+
+    .bullet-arrow {
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .table-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .table-total {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .family-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    body.is-embed .family-list {
+      gap: 6px;
+    }
+
+    .family-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .family-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+
+    .family-name {
+      font-weight: 600;
+      font-size: 11.5px;
+      word-break: break-word;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+    }
+
+    .family-games {
+      color: var(--muted-foreground);
+    }
+
+    .table-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 10px;
+      }
+
+      body.is-embed {
+        padding: 8px;
+      }
+
+      .controls-cluster {
+        width: 100%;
+      }
+
+      .pill-bar {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .mode-btn, .lang-btn, .theme-btn {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .back-hub-link {
+        min-height: 34px;
+        padding: 6px 12px;
+      }
+
+      .excalidraw-grid {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .flow-svg {
+        min-width: 680px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header & Excalidraw-style Mode Toolbar -->
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <a id="back-to-hub-link" class="back-hub-link" href="/">← Volver al Hub</a>
+          <span class="version-pill">PS5RecompHub v1.0.0</span>
+          <span id="ui-subtitle" class="subtitle">Diagrama interactivo estilo Excalidraw</span>
+        </div>
+        <h1 id="ui-title" class="page-title sketch-font">Flujo Completo: del .ELF al Juego Nativo en PS5 (Online &amp; Offline)</h1>
+      </div>
+
+      <div class="controls-cluster">
+        <!-- Mode Switcher -->
+        <div class="pill-bar" role="group" aria-label="Flow mode selector">
+          <button data-mode="all" class="mode-btn" type="button">Flujo Completo</button>
+          <button data-mode="online" class="mode-btn" type="button">Modo Online (Auto)</button>
+          <button data-mode="offline" class="mode-btn" type="button">Modo Offline (Sin Internet)</button>
+          <button data-mode="fastupdate" class="mode-btn" type="button">Fast Update (10–16s)</button>
+        </div>
+
+        <!-- Language + Theme Controls -->
+        <div class="pill-bar">
+          <div role="group" aria-label="Language switcher" style="display:flex;align-items:center;gap:2px;">
+            <button data-lang="es" class="lang-btn active" type="button">ES</button>
+            <span class="lang-sep">|</span>
+            <button data-lang="en" class="lang-btn" type="button">EN</button>
+          </div>
+          <span class="lang-sep">|</span>
+          <button id="theme-toggle" class="theme-btn" type="button" title="Toggle theme">
+            <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span id="theme-label">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Metrics Strip -->
+    <section class="metrics-grid" aria-label="Key metrics">
+      <div class="metric-card">
+        <div id="m1-label" class="metric-label">App Hub (1 sola descarga)</div>
+        <div class="metric-value mono">307 KB <span id="m1-sub" class="metric-sub">(.elf)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m2-label" class="metric-label">eboot.bin Universales (6 familias)</div>
+        <div class="metric-value mono">147.7 MiB <span id="m2-sub" class="metric-sub">(20–31 MiB c/u)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m3-label" class="metric-label">Paquete por Juego (JSON + Hooks)</div>
+        <div class="metric-value mono">&lt; 500 KB <span id="m3-sub" class="metric-sub">(0 código juego)</span></div>
+      </div>
+      <div class="metric-card">
+        <div id="m4-label" class="metric-label">Toolchain PS5 (1 sola vez)</div>
+        <div class="metric-value mono">~123–216 MiB <span id="m4-sub" class="metric-sub">(~70 MiB zip)</span></div>
+      </div>
+    </section>
+
+    <!-- Main Canvas + Side Inspector -->
+    <main class="main-grid">
+      <!-- Excalidraw Canvas -->
+      <section class="card canvas-card">
+        <div class="canvas-header">
+          <span id="ui-canvas-hint">Haz clic en cualquier bloque para inspeccionar archivos, tamaños reales y rutas PS5</span>
+          <span id="mode-caption" class="mode-caption">Mostrando: Flujo Completo</span>
+        </div>
+        <div class="excalidraw-grid">
+          <svg id="flow-svg" viewBox="0 0 1080 760" class="flow-svg" role="img" aria-label="Diagrama Excalidraw PS5RecompHub">
+            <defs>
+              <!-- Subtle hand-drawn displacement filter -->
+              <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" result="noise" seed="7"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path d="M 1 2 L 10 6 L 1 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- Background Lane Labels (sketchy dashed zones) -->
+            <g opacity="0.72">
+              <rect x="16" y="16" width="320" height="728" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-1" x="32" y="42" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">1. INICIO &amp; DESCARGA (PC / NUBE)</text>
+
+              <rect x="354" y="16" width="370" height="728" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-2" x="370" y="42" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">2. COMPILACIÓN 100% EN PS5 (SIN PC)</text>
+
+              <rect x="742" y="16" width="322" height="728" rx="18" fill="none" stroke="var(--border)" stroke-width="1.8" stroke-dasharray="7 6" filter="url(#sketch)"/>
+              <text id="lane-3" x="758" y="42" class="sketch-font" font-size="13" font-weight="700" fill="var(--muted-foreground)">3. RESULTADO EN PS5 &amp; UPDATES</text>
+            </g>
+
+            <!-- EDGES -->
+            <g id="edges" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Start -> Online -->
+              <path data-modes="all,online" class="edge c-chart-1" stroke="currentColor" marker-end="url(#arrow)" d="M 176 146 C 176 172, 99 175, 97 205" />
+              <!-- Start -> Offline -->
+              <path data-modes="all,offline" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 176 146 C 176 172, 253 175, 255 205" />
+              <!-- Online -> Pack Repo -->
+              <path data-modes="all,online" class="edge c-chart-1" stroke="currentColor" marker-end="url(#arrow)" d="M 97 308 C 97 338, 155 344, 165 370" />
+              <!-- Offline -> Pack Repo -->
+              <path data-modes="all,offline" class="edge c-chart-3" stroke="currentColor" marker-end="url(#arrow)" d="M 255 308 C 255 338, 195 344, 185 370" />
+              <!-- Pack Repo -> Dump Upload -->
+              <path data-modes="all,online,offline" class="edge c-fg" stroke="currentColor" marker-end="url(#arrow)" d="M 176 508 L 176 560" />
+
+              <!-- Dump Upload -> Phase 1 Lift -->
+              <path data-modes="all,online,offline" class="edge c-chart-2" stroke="currentColor" marker-end="url(#arrow)" d="M 328 632 C 352 632, 352 112, 382 112" />
+              <!-- Phase 1 -> Phase 2 -->
+              <path data-modes="all,online,offline" class="edge c-chart-2" stroke="currentColor" marker-end="url(#arrow)" d="M 538 168 L 538 214" />
+              <!-- Phase 2 -> Phase 3 -->
+              <path data-modes="all,online,offline" class="edge c-chart-2" stroke="currentColor" marker-end="url(#arrow)" d="M 538 320 L 538 366" />
+              <!-- Phase 3 -> Phase 4 -->
+              <path data-modes="all,online,offline" class="edge c-chart-2" stroke="currentColor" marker-end="url(#arrow)" d="M 538 468 L 538 514" />
+              <!-- Phase 4 -> Auto Pause note -->
+              <path data-modes="all,online,offline" class="edge c-warn" stroke="currentColor" stroke-dasharray="5 5" d="M 538 618 L 538 652" />
+
+              <!-- Phase 4 -> Folder Layout -->
+              <path data-modes="all,online,offline" class="edge c-success" stroke="currentColor" marker-end="url(#arrow)" d="M 696 566 C 722 566, 722 140, 748 140" />
+              <!-- Folder Layout -> ShadowMount + Play -->
+              <path data-modes="all,online,offline,fastupdate" class="edge c-success" stroke="currentColor" marker-end="url(#arrow)" d="M 897 252 L 897 308" />
+              <!-- Fast Update -> Folder Layout (eboot.bin or hooks relink) -->
+              <path data-modes="all,fastupdate" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 897 472 C 897 450, 1054 450, 1054 140 C 1054 102, 1042 102, 1034 120" />
+              <!-- Fast Update from Online/Offline repo -->
+              <path data-modes="all,fastupdate" class="edge c-chart-4" stroke="currentColor" marker-end="url(#arrow)" d="M 328 440 C 365 440, 345 724, 560 724 C 745 724, 722 582, 748 582" />
+            </g>
+
+            <!-- NODES -->
+            <!-- N1: User downloads ELF -->
+            <g class="node-group" data-id="start" data-modes="all,online,offline">
+              <rect class="node-box" x="24" y="62" width="304" height="84" rx="14" fill="var(--background)" stroke="var(--primary)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="start.0" x="176" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--foreground)">Usuario baja el Hub (.elf)</text>
+              <text data-svg="start.1" x="176" y="111" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">ps5recomphub.elf (307 KB)</text>
+              <text data-svg="start.2" x="176" y="131" text-anchor="middle" font-size="12" fill="var(--primary)">Abre web UI en http://PS5:7777</text>
+            </g>
+
+            <!-- N2A: Online Path -->
+            <g class="node-group" data-id="online" data-modes="all,online">
+              <rect class="node-box" x="24" y="208" width="146" height="100" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="online.0" x="97" y="234" text-anchor="middle" class="sketch-font" font-size="13" font-weight="700" fill="var(--chart-1)">Con Internet</text>
+              <text data-svg="online.1" x="97" y="255" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Auto-descarga</text>
+              <text data-svg="online.2" x="97" y="273" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">GitHub / Codeberg</text>
+              <text data-svg="online.3" x="97" y="293" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">1 clic en el Hub</text>
+            </g>
+
+            <!-- N2B: Offline Path -->
+            <g class="node-group" data-id="offline" data-modes="all,offline">
+              <rect class="node-box" x="182" y="208" width="146" height="100" rx="14" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="offline.0" x="255" y="234" text-anchor="middle" class="sketch-font" font-size="13" font-weight="700" fill="var(--chart-3)">Sin Internet</text>
+              <text data-svg="offline.1" x="255" y="255" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Sube .ZIP desde PC</text>
+              <text data-svg="offline.2" x="255" y="273" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">al navegador :7777</text>
+              <text data-svg="offline.3" x="255" y="293" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">(o vía FTP/USB)</text>
+            </g>
+
+            <!-- N3: What is inside the Repo / Package -->
+            <g class="node-group" data-id="repo_pack" data-modes="all,online,offline,fastupdate">
+              <rect class="node-box" x="24" y="374" width="304" height="134" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="repo_pack.0" x="176" y="400" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--foreground)">Paquete del Repo (100% Legal)</text>
+              <text data-svg="repo_pack.1" x="176" y="423" text-anchor="middle" font-size="11.5" fill="var(--chart-4)">1. eboot.bin universal (20–31 MiB)</text>
+              <text data-svg="repo_pack.2" x="176" y="441" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0 código de juego · compartido por familia</text>
+              <text data-svg="repo_pack.3" x="176" y="463" text-anchor="middle" font-size="11.5" fill="var(--foreground)">2. Receta del juego (&lt;500 KB)</text>
+              <text data-svg="repo_pack.4" x="176" y="481" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">manifest.json + hooks.cpp + sites + .ini</text>
+              <text data-svg="repo_pack.5" x="176" y="499" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">3. Toolchain PS5 (1 vez: Clang+Py)</text>
+            </g>
+
+            <!-- N4: User uploads Dump -->
+            <g class="node-group" data-id="dump" data-modes="all,online,offline">
+              <rect class="node-box" x="24" y="564" width="304" height="136" rx="14" fill="var(--background)" stroke="var(--foreground)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="dump.0" x="176" y="592" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--foreground)">Usuario Sube su Dump Propio</text>
+              <text data-svg="dump.1" x="176" y="616" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Folder exefs/ + romfs/ (desencriptado)</text>
+              <text data-svg="dump.2" x="176" y="636" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Hub crea carpetas en automático,</text>
+              <text data-svg="dump.3" x="176" y="654" text-anchor="middle" font-size="11.5" fill="var(--foreground)">verifica espacio en SSD / M.2 y valida</text>
+              <text data-svg="dump.4" x="176" y="678" text-anchor="middle" font-size="11" fill="var(--error)">Rechaza contenedores encriptados / llaves</text>
+            </g>
+
+            <!-- PHASE 1: Lift -->
+            <g class="node-group" data-id="p1" data-modes="all,online,offline">
+              <rect class="node-box" x="384" y="62" width="310" height="106" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="p1.0" x="539" y="88" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-2)">Fase 1 · Lift ARM64 → C / C++</text>
+              <text data-svg="p1.1" x="539" y="111" text-anchor="middle" font-size="12" fill="var(--foreground)">rhn-nxrt-lifter.elf (27 MiB, Python 3.12)</text>
+              <text data-svg="p1.2" x="539" y="131" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Lee exefs/ del usuario + sites-main.txt</text>
+              <text data-svg="p1.3" x="539" y="151" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Tiempo real: ~5–55 min en PS5</text>
+            </g>
+
+            <!-- PHASE 2: Compile -->
+            <g class="node-group" data-id="p2" data-modes="all,online,offline">
+              <rect class="node-box" x="384" y="218" width="310" height="102" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="p2.0" x="539" y="244" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-2)">Fase 2 · Compilar con Clang 18</text>
+              <text data-svg="p2.1" x="539" y="267" text-anchor="middle" font-size="12" fill="var(--foreground)">rhn-*-builder.elf (93 MiB) + MemGate RAM</text>
+              <text data-svg="p2.2" x="539" y="287" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">8–12 hilos Zen 2 · caché .o reanudable</text>
+              <text data-svg="p2.3" x="539" y="307" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Compila código del juego + hooks.cpp</text>
+            </g>
+
+            <!-- PHASE 3: Link -->
+            <g class="node-group" data-id="p3" data-modes="all,online,offline">
+              <rect class="node-box" x="384" y="370" width="310" height="98" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="p3.0" x="539" y="396" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-2)">Fase 3 · Link + Self-Verify</text>
+              <text data-svg="p3.1" x="539" y="419" text-anchor="middle" font-size="12" fill="var(--foreground)">Emite &lt;juego&gt;_code.so (~120–180 MiB)</text>
+              <text data-svg="p3.2" x="539" y="439" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Enlaza en ~14s · prueba ABI en vivo</text>
+              <text data-svg="p3.3" x="539" y="457" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Vive SOLO en el PS5 del usuario</text>
+            </g>
+
+            <!-- PHASE 4: Shaders -->
+            <g class="node-group" data-id="p4" data-modes="all,online,offline">
+              <rect class="node-box" x="384" y="518" width="310" height="100" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.2" filter="url(#sketch)"/>
+              <text data-svg="p4.0" x="539" y="544" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-2)">Fase 4 · Shaders Nativos SPIR-V</text>
+              <text data-svg="p4.1" x="539" y="567" text-anchor="middle" font-size="12" fill="var(--foreground)">rhn-nxrt-shaders.elf (2.8 MiB, 0 .NET)</text>
+              <text data-svg="p4.2" x="539" y="587" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Maxwell + Ampere SM86 → .pack verificado</text>
+              <text data-svg="p4.3" x="539" y="606" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Guard fail-fast: nunca 0 shaders</text>
+            </g>
+
+            <!-- Auto-pause pill -->
+            <g class="node-group" data-id="autopause" data-modes="all,online,offline">
+              <rect class="node-box" x="384" y="654" width="310" height="54" rx="12" fill="var(--background)" stroke="var(--warning)" stroke-width="2" stroke-dasharray="6 4" filter="url(#sketch)"/>
+              <text data-svg="autopause.0" x="539" y="677" text-anchor="middle" class="sketch-font" font-size="12" font-weight="700" fill="var(--warning)">Auto-Pausa Inteligente (Juego Activo)</text>
+              <text data-svg="autopause.1" x="539" y="696" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Si alguien juega, pausa y reanuda caché .o</text>
+            </g>
+
+            <!-- RESULT 1: 2 Folders -->
+            <g class="node-group" data-id="folders" data-modes="all,online,offline,fastupdate">
+              <rect class="node-box" x="750" y="68" width="294" height="184" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.4" filter="url(#sketch)"/>
+              <text data-svg="folders.0" x="897" y="96" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--success)">Instalación Final en PS5</text>
+              <text data-svg="folders.1" x="766" y="122" font-size="11.5" font-weight="700" fill="var(--foreground)">Carpeta 1 (App /homebrew/PPSA…):</text>
+              <text data-svg="folders.2" x="774" y="140" font-size="11.5" fill="var(--muted-foreground)">• eboot.bin (universal, 20–31 MiB)</text>
+              <text data-svg="folders.3" x="774" y="157" font-size="11.5" fill="var(--muted-foreground)">• manifest.json + cover 4K BC7 DDS</text>
+              <text data-svg="folders.4" x="766" y="183" font-size="11.5" font-weight="700" fill="var(--foreground)">Carpeta 2 (Datos /&lt;juego&gt;-ps5/):</text>
+              <text data-svg="folders.5" x="774" y="201" font-size="11.5" fill="var(--muted-foreground)">• &lt;juego&gt;_code.so (compilado en PS5)</text>
+              <text data-svg="folders.6" x="774" y="218" font-size="11.5" fill="var(--muted-foreground)">• game/ (dump) + shader_cache/</text>
+              <text data-svg="folders.7" x="774" y="235" font-size="11.5" fill="var(--muted-foreground)">• saves/ (protegidos, nunca borrados)</text>
+            </g>
+
+            <!-- RESULT 2: ShadowMount+ & Play -->
+            <g class="node-group" data-id="play" data-modes="all,online,offline,fastupdate">
+              <rect class="node-box" x="750" y="312" width="294" height="114" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.6" filter="url(#sketch)"/>
+              <text data-svg="play.0" x="897" y="340" text-anchor="middle" class="sketch-font" font-size="15" font-weight="700" fill="var(--success)">ShadowMount+ → ¡A Jugar!</text>
+              <text data-svg="play.1" x="897" y="364" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Aparece en el Home del PS5</text>
+              <text data-svg="play.2" x="897" y="384" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">eboot.bin carga &lt;juego&gt;_code.so en RAM</text>
+              <text data-svg="play.3" x="897" y="404" text-anchor="middle" font-size="11" fill="var(--success)">4K · 60 FPS · Patched RADV + Title Heap</text>
+            </g>
+
+            <!-- RESULT 3: Fast Update (Dual Mode: eboot.bin 10s & Update .zip 16s) -->
+            <g class="node-group" data-id="fastupdate" data-modes="all,fastupdate">
+              <rect class="node-box" x="750" y="472" width="294" height="216" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.6" filter="url(#sketch)"/>
+              <text data-svg="fastupdate.0" x="897" y="500" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-4)">Fast Update (Online u Offline)</text>
+              <text data-svg="fastupdate.1" x="897" y="523" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-4)">1) eboot.bin solo (10s):</text>
+              <text data-svg="fastupdate.2" x="897" y="540" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Runtime · FPS · RADV · memoria · audio</text>
+              <text data-svg="fastupdate.3" x="897" y="563" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">2) Update .zip (16s):</text>
+              <text data-svg="fastupdate.4" x="897" y="580" text-anchor="middle" font-size="11" fill="var(--foreground)">Nuevo manifest.json / .ini / hooks.cpp</text>
+              <text data-svg="fastupdate.5" x="897" y="597" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Recompila SOLO hooks.cpp + relink .so</text>
+              <text data-svg="fastupdate.6" x="897" y="614" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">Reusa 99.8% de archivos .o en caché</text>
+              <text data-svg="fastupdate.7" x="897" y="640" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">• 0 re-lift · saves y shaders intactos</text>
+              <text data-svg="fastupdate.8" x="897" y="666" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--success)">Listo en 10s (eboot) / 16s (.zip)</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Right Side Inspector + Universal eboot.bin Size Breakdown -->
+      <aside class="sidebar">
+        <!-- Dynamic Node Inspector -->
+        <section class="card panel-pad">
+          <div class="panel-header">
+            <span id="ui-insp-label" class="panel-eyebrow">Inspector del Bloque</span>
+            <span id="insp-badge" class="insp-badge">Repo Público · 0 DMCA</span>
+          </div>
+          <h2 id="insp-title" class="insp-title sketch-font">Qué vive en el Repo del Juego</h2>
+          <p id="insp-desc" class="insp-desc"></p>
+          <div id="insp-bullets" class="insp-bullets"></div>
+        </section>
+
+        <!-- Exact Table of the 6 Universal eboot.bin Runtimes -->
+        <section class="card panel-pad">
+          <div class="panel-header">
+            <h3 id="ui-table-title" class="table-title sketch-font">Los 6 eboot.bin Universales</h3>
+            <span id="ui-table-total" class="table-total mono">147.7 MiB total</span>
+          </div>
+          <div class="family-list">
+            <div class="family-item">
+              <div class="family-row">
+                <span class="family-name mono">ps5recomphub-runtime-nxrt.eboot.bin</span>
+                <span id="fam-0-meta" class="mono">31.2 MiB</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 100%; background: var(--chart-1);"></div>
+              </div>
+              <div id="fam-0-games" class="family-games">Backend C++20 multi-título</div>
+            </div>
+
+            <div class="family-item">
+              <div class="family-row">
+                <span class="family-name mono">ps5recomphub-runtime-las.eboot.bin</span>
+                <span id="fam-1-meta" class="mono">27.5 MiB</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 88%; background: var(--chart-2);"></div>
+              </div>
+              <div id="fam-1-games" class="family-games">Backend C multi-título</div>
+            </div>
+
+            <div class="family-item">
+              <div class="family-row">
+                <span class="family-name mono">ps5recomphub-runtime-c1.eboot.bin</span>
+                <span id="fam-2-meta" class="mono">25.8 MiB</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 82%; background: var(--chart-3);"></div>
+              </div>
+              <div id="fam-2-games" class="family-games">Backend dedicado (Perfil C1)</div>
+            </div>
+
+            <div class="family-item">
+              <div class="family-row">
+                <span class="family-name mono">ps5recomphub-runtime-c2.eboot.bin</span>
+                <span id="fam-3-meta" class="mono">23.6 MiB</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 75%; background: var(--chart-4);"></div>
+              </div>
+              <div id="fam-3-games" class="family-games">Backend dedicado (Perfil C2)</div>
+            </div>
+
+            <div class="family-item">
+              <div class="family-row">
+                <span class="family-name mono">ps5recomphub-runtime-c3.eboot.bin</span>
+                <span id="fam-4-meta" class="mono">19.8 MiB</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 63%; background: var(--chart-5);"></div>
+              </div>
+              <div id="fam-4-games" class="family-games">Backend dedicado (Perfil C3)</div>
+            </div>
+
+            <div class="family-item">
+              <div class="family-row">
+                <span class="family-name mono">ps5recomphub-runtime-c4.eboot.bin</span>
+                <span id="fam-5-meta" class="mono">19.8 MiB</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 63%; background: var(--chart-6);"></div>
+              </div>
+              <div id="fam-5-games" class="family-games">Backend dedicado (Perfil C4)</div>
+            </div>
+          </div>
+          <div id="ui-table-foot" class="table-foot"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const I18N = {
+      es: {
+        docTitle: "PS5RecompHub v1.0.0 — Flujo de Arquitectura y Distribución",
+        svgAria: "Diagrama Excalidraw PS5RecompHub",
+        backToHub: "← Volver al Hub",
+        subtitle: "Diagrama interactivo estilo Excalidraw",
+        title: "Flujo Completo: del .ELF al Juego Nativo en PS5 (Online & Offline)",
+        modes: {
+          all: "Flujo Completo",
+          online: "Modo Online (Auto)",
+          offline: "Modo Offline (Sin Internet)",
+          fastupdate: "Fast Update (10–16s)"
+        },
+        modeCaptions: {
+          all: "Mostrando: Flujo Completo",
+          online: "Mostrando: Ruta Online (Auto-descarga)",
+          offline: "Mostrando: Ruta Offline (Paquetes .ZIP sin internet)",
+          fastupdate: "Mostrando: Fast Update (10s eboot.bin / 16s Update .zip)"
+        },
+        themeDark: "Oscuro",
+        themeLight: "Claro",
+        metrics: {
+          m1Label: "App Hub (1 sola descarga)",
+          m1Sub: "(.elf)",
+          m2Label: "eboot.bin Universales (6 familias)",
+          m2Sub: "(20–31 MiB c/u)",
+          m3Label: "Paquete por Juego (JSON + Hooks)",
+          m3Sub: "(0 código juego)",
+          m4Label: "Toolchain PS5 (1 sola vez)",
+          m4Sub: "(~70 MiB zip)"
+        },
+        canvasHint: "Haz clic en cualquier bloque para inspeccionar archivos, tamaños reales y rutas PS5",
+        inspLabel: "Inspector del Bloque",
+        tableTitle: "Los 6 eboot.bin Universales",
+        tableTotal: "147.7 MiB total",
+        familyMeta: [
+          "31.2 MiB",
+          "27.5 MiB",
+          "25.8 MiB",
+          "23.6 MiB",
+          "19.8 MiB",
+          "19.8 MiB"
+        ],
+        familyDescriptions: [
+          "Backend C++20 multi-título",
+          "Backend C multi-título",
+          "Backend dedicado (Perfil C1)",
+          "Backend dedicado (Perfil C2)",
+          "Backend dedicado (Perfil C3)",
+          "Backend dedicado (Perfil C4)"
+        ],
+        tableFootHtml: "El Hub selecciona automáticamente el runtime correspondiente según la versión del juego y su arquitectura de backend — el usuario <b>solo descarga el necesario</b> (20–31 MiB; ~10 MiB comprimido en .zip).",
+        lanes: {
+          "lane-1": "1. INICIO & DESCARGA (PC / NUBE)",
+          "lane-2": "2. COMPILACIÓN 100% EN PS5 (SIN PC)",
+          "lane-3": "3. RESULTADO EN PS5 & UPDATES"
+        },
+        svgNodes: {
+          start: [
+            "Usuario baja el Hub (.elf)",
+            "ps5recomphub.elf (307 KB)",
+            "Abre web UI en http://PS5:7777"
+          ],
+          online: [
+            "Con Internet",
+            "Auto-descarga",
+            "GitHub / Codeberg",
+            "1 clic en el Hub"
+          ],
+          offline: [
+            "Sin Internet",
+            "Sube .ZIP desde PC",
+            "al navegador :7777",
+            "(o vía FTP/USB)"
+          ],
+          repo_pack: [
+            "Paquete del Repo (100% Legal)",
+            "1. eboot.bin universal (20–31 MiB)",
+            "0 código de juego · compartido por familia",
+            "2. Receta del juego (<500 KB)",
+            "manifest.json + hooks.cpp + sites + .ini",
+            "3. Toolchain PS5 (1 vez: Clang+Py)"
+          ],
+          dump: [
+            "Usuario Sube su Dump Propio",
+            "Folder exefs/ + romfs/ (desencriptado)",
+            "Hub crea carpetas en automático,",
+            "verifica espacio en SSD / M.2 y valida",
+            "Rechaza contenedores encriptados / llaves"
+          ],
+          p1: [
+            "Fase 1 · Lift ARM64 → C / C++",
+            "rhn-nxrt-lifter.elf (27 MiB, Python 3.12)",
+            "Lee exefs/ del usuario + sites-main.txt",
+            "Tiempo real: ~5–55 min en PS5"
+          ],
+          p2: [
+            "Fase 2 · Compilar con Clang 18",
+            "rhn-*-builder.elf (93 MiB) + MemGate RAM",
+            "8–12 hilos Zen 2 · caché .o reanudable",
+            "Compila código del juego + hooks.cpp"
+          ],
+          p3: [
+            "Fase 3 · Link + Self-Verify",
+            "Emite <juego>_code.so (~120–180 MiB)",
+            "Enlaza en ~14s · prueba ABI en vivo",
+            "Vive SOLO en el PS5 del usuario"
+          ],
+          p4: [
+            "Fase 4 · Shaders Nativos SPIR-V",
+            "rhn-nxrt-shaders.elf (2.8 MiB, 0 .NET)",
+            "Maxwell + Ampere SM86 → .pack verificado",
+            "Guard fail-fast: nunca 0 shaders"
+          ],
+          autopause: [
+            "Auto-Pausa Inteligente (Juego Activo)",
+            "Si alguien juega, pausa y reanuda caché .o"
+          ],
+          folders: [
+            "Instalación Final en PS5",
+            "Carpeta 1 (App /homebrew/PPSA…):",
+            "• eboot.bin (universal, 20–31 MiB)",
+            "• manifest.json + cover 4K BC7 DDS",
+            "Carpeta 2 (Datos /<juego>-ps5/):",
+            "• <juego>_code.so (compilado en PS5)",
+            "• game/ (dump) + shader_cache/",
+            "• saves/ (protegidos, nunca borrados)"
+          ],
+          play: [
+            "ShadowMount+ → ¡A Jugar!",
+            "Aparece en el Home del PS5",
+            "eboot.bin carga <juego>_code.so en RAM",
+            "4K · 60 FPS · Patched RADV + Title Heap"
+          ],
+          fastupdate: [
+            "Fast Update (Online u Offline)",
+            "1) eboot.bin solo (10s):",
+            "Runtime · FPS · RADV · memoria · audio",
+            "2) Update .zip (16s):",
+            "Nuevo manifest.json / .ini / hooks.cpp",
+            "Recompila SOLO hooks.cpp + relink .so",
+            "Reusa 99.8% de archivos .o en caché",
+            "• 0 re-lift · saves y shaders intactos",
+            "Listo en 10s (eboot) / 16s (.zip)"
+          ]
+        },
+        details: {
+          start: {
+            badge: "Entrada · 307 KB",
+            title: "Usuario descarga ps5recomphub.elf",
+            desc: "Un solo payload ligerísimo de 307 KB (o app FSELF de 350 KB). Se lanza en el PS5 y levanta automáticamente el servidor web en http://<IP-PS5>:7777.",
+            bullets: [
+              "Cero instalación de compiladores en PC, cero WSL2, cero Docker.",
+              "Se controla desde el navegador del celular, tablet o PC en la misma red local.",
+              "Detecta en vivo qué juegos están instalados, espacio en /data y /mnt/ext1 y si alguien está jugando."
+            ]
+          },
+          online: {
+            badge: "Ruta A · Online",
+            title: "Descarga Automática (GitHub / Codeberg)",
+            desc: "Si el PS5 tiene salida a internet (manteniendo el Update Blocker / JB Shield activo), el Hub lee el catálogo y baja automáticamente solo los archivos necesarios.",
+            bullets: [
+              "Descarga el toolchain compartido 1 sola vez (lifter + Clang 18 + shaders).",
+              "Al elegir un juego, descarga su receta (<500 KB) y el eboot.bin universal de su familia (20–31 MiB) si aún no está en caché.",
+              "Detecta nuevas versiones automáticamente e ilumina Fast Update (10s solo eboot.bin / 16s Update .zip)."
+            ]
+          },
+          offline: {
+            badge: "Ruta B · 100% Offline",
+            title: "Importación Offline por .ZIP (Sin Internet en PS5)",
+            desc: "Ideal para consolas PS5 totalmente aisladas de internet. El usuario descarga los paquetes desde su PC o celular y los arrastra en la web del Hub (:7777).",
+            bullets: [
+              "Soporta 'Import Offline Pack / Upload Dev Port (.zip)' directo desde el navegador.",
+              "Acepta tanto paquetes oficiales firmados/verificados como builds locales (etiqueta DEV).",
+              "Funciona también para Fast Update offline: arrastra el nuevo eboot.bin (10s) o el Update .zip con manifest/.ini/hooks.cpp (16s)."
+            ]
+          },
+          repo_pack: {
+            badge: "Repo Público · 0 DMCA",
+            title: "Qué vive en el Repo del Juego",
+            desc: "El repositorio público de cada juego contiene CERO código propietario y CERO llaves. Solo contiene el motor genérico y las instrucciones JSON/hooks.",
+            bullets: [
+              "eboot.bin universal (20–31 MiB): 0 símbolos del juego (validado con llvm-nm), 0 PT_TLS, FSELF válido.",
+              "Receta del juego (<500 KB): manifest.json, <juego>_hooks.cpp, sites-main.txt, param.json, .ini.",
+              "Toolchain compartido (1 sola vez): rhn-nxrt-lifter.elf (27 MiB) + Clang 18 builder (93 MiB) + rhn-nxrt-shaders.elf (2.8 MiB)."
+            ]
+          },
+          dump: {
+            badge: "Dump del Usuario",
+            title: "Subida Automática del Dump Desencriptado",
+            desc: "El usuario solo selecciona la carpeta de su dump desencriptado (exefs/ + romfs/) desde la web UI. El Hub hace toda la estructura sin intervención manual.",
+            bullets: [
+              "Crea automáticamente las carpetas en /mnt/ext1/<juego>-ps5/game/ (o /data).",
+              "Verifica antes si hay espacio libre suficiente y bloquea USB lentos.",
+              "Rechaza archivos encriptados o llaves. Si se cancela la subida, reanuda archivos pendientes."
+            ]
+          },
+          p1: {
+            badge: "PS5 Fase 1",
+            title: "Lift ARM64 → C / C++ en el PS5",
+            desc: "rhn-nxrt-lifter.elf (27 MiB, CPython 3.12 + Capstone/LZ4 embebidos) traduce los binarios exefs del usuario a código fuente C/C++ en /data/recomphubnative/.",
+            bullets: [
+              "Usa sites-main.txt y el manifest del repo para resolver jump tables y hooks.",
+              "Soporta Switch 1, Switch 2 (ZBIC y NSO0) y módulos RomFS .nro.",
+              "100% en consola: el PC puede apagarse en cuanto termina de subir el dump."
+            ]
+          },
+          p2: {
+            badge: "PS5 Fase 2",
+            title: "Compilación Paralela con Clang 18 + MemGate",
+            desc: "Compila cada chunk a .o usando 8–12 hilos Zen 2 del PS5 regulados dinámicamente por MemGate para nunca quedarse sin memoria FMEM.",
+            bullets: [
+              "Caché incremental de .o en disco: si se pausa o reinicia, reutiliza en ~2s lo ya compilado.",
+              "Compila también <juego>_hooks.cpp contra la C-ABI pura de 28 helpers rhn_c_*.",
+              "Cero dependencias externas: sysroot y headers embebidos."
+            ]
+          },
+          p3: {
+            badge: "PS5 Fase 3",
+            title: "Link (ld.lld) + Self-Verify ABI",
+            desc: "Enlaza todos los .o en un único módulo dinámico <juego>_code.so (~120–180 MiB) en ~14 segundos y verifica en memoria que cada símbolo ABI resuelva.",
+            bullets: [
+              "El código traducido del juego vive EXCLUSIVAMENTE en <juego>_code.so dentro del PS5 del usuario.",
+              "Prueba rhn_dyn_load() (mmap RW → mprotect RX) y verifica todos los imports antes de terminar.",
+              "Si solo cambia hooks.cpp (Update .zip), recompila ese archivo y reenlaza en ~16 segundos."
+            ]
+          },
+          p4: {
+            badge: "PS5 Fase 4",
+            title: "Compilación Nativa de Shaders (0 .NET)",
+            desc: "rhn-nxrt-shaders.elf (2.8 MiB C++20 puro) traduce shaders Maxwell (Switch 1) y Ampere SM86 (Switch 2) a SPIR-V 1.3 y empaqueta el caché binario.",
+            bullets: [
+              "Validado: 4,844/4,844 (100%) en Switch 2 SM86 y 998/999 en Switch 1 Maxwell.",
+              "Guard fail-fast: rechaza automáticamente cualquier .pack vacío o con 0 shaders.",
+              "Elimina stutter de compilación en gameplay."
+            ]
+          },
+          autopause: {
+            badge: "Seguridad",
+            title: "Auto-Pausa si Alguien Abre un Juego",
+            desc: "El daemon monitorea /api/status. Si alguien abre un juego en el PS5, pausa el build liberando CPU y RAM sin afectar el gameplay.",
+            bullets: [
+              "Cuando se cierra el juego, reanuda desde el último .o guardado en disco.",
+              "Nunca interrumpe ni corrompe partidas en curso."
+            ]
+          },
+          folders: {
+            badge: "Resultado en Disco",
+            title: "Estructura Limpia de 2 Carpetas en PS5",
+            desc: "Separa totalmente el motor ejecutable (Carpeta 1) del código compilado, dump, shaders y partidas guardadas (Carpeta 2).",
+            bullets: [
+              "Carpeta 1 (/mnt/ext1/homebrew/PPSA…/): eboot.bin universal (20–31 MiB), manifest.json, param.json, cover 4K BC7 DDS.",
+              "Carpeta 2 (/mnt/ext1/<juego>-ps5/): <juego>_code.so, game/ (dump), shader_cache/, saves/.",
+              "Reinstalar cover o actualizar eboot.bin jamás toca tus saves ni tus shaders."
+            ]
+          },
+          play: {
+            badge: "Listo · 4K 60 FPS",
+            title: "Montaje con ShadowMount+ y Gameplay Nativo",
+            desc: "ShadowMount+ registra el título en el menú principal del PS5 con su ícono y cover 4K. Al abrirlo, eboot.bin carga <juego>_code.so dinámicamente.",
+            bullets: [
+              "Incluye Mesa RADV parcheado (0001..0004), Title Heap, AVX2 memcmp y mejoras FMEM/DMEM.",
+              "Soporte completo de saves (import/export incluso desde emulador).",
+              "Control remoto vía API para screenshots, logs y pruebas automatizadas."
+            ]
+          },
+          fastupdate: {
+            badge: "Actualización · 10–16s",
+            title: "Fast Update: eboot.bin solo (10s) o Update .zip (16s)",
+            desc: "Soporta dos modos ultra-rápidos tanto Online (1 clic en el Hub) como Offline (subiendo desde PC a :7777), sin volver a hacer Lift ni recompilar todo el juego:",
+            bullets: [
+              "eboot.bin solo (10s): para updates de runtime, FPS, Mesa RADV, memoria, audio o video donde *_code.so y la receta no cambiaron. Un solo eboot.bin actualiza a toda la familia.",
+              "Update .zip (16s): para parches que además traen nuevo manifest.json, .ini o hooks.cpp. Desempaca en automático, recompila SOLO hooks.cpp y reenlaza *_code.so reutilizando el 99.8% de los .o en caché.",
+              "Cero re-lift ARM64: tus shaders SPIR-V y partidas en saves/ permanecen 100% intactos."
+            ]
+          }
+        }
+      },
+      en: {
+        docTitle: "PS5RecompHub v1.0.0 — Architecture & Distribution Flow",
+        svgAria: "PS5RecompHub Excalidraw Architecture Diagram",
+        backToHub: "← Back to Hub",
+        subtitle: "Interactive Excalidraw-style diagram",
+        title: "Full Flow: From .ELF to Native PS5 Game (Online & Offline)",
+        modes: {
+          all: "Full Flow",
+          online: "Online Mode (Auto)",
+          offline: "Offline Mode (No Internet)",
+          fastupdate: "Fast Update (10–16s)"
+        },
+        modeCaptions: {
+          all: "Showing: Full Flow",
+          online: "Showing: Online Path (Auto-download)",
+          offline: "Showing: Offline Path (.ZIP packs without internet)",
+          fastupdate: "Showing: Fast Update (10s eboot.bin / 16s Update .zip)"
+        },
+        themeDark: "Dark",
+        themeLight: "Light",
+        metrics: {
+          m1Label: "Hub App (Single Download)",
+          m1Sub: "(.elf)",
+          m2Label: "Universal eboot.bin (6 Families)",
+          m2Sub: "(20–31 MiB each)",
+          m3Label: "Per-Game Package (JSON + Hooks)",
+          m3Sub: "(0 game code)",
+          m4Label: "PS5 Toolchain (One-Time)",
+          m4Sub: "(~70 MiB zip)"
+        },
+        canvasHint: "Click any block to inspect files, real sizes, and PS5 paths",
+        inspLabel: "Block Inspector",
+        tableTitle: "The 6 Universal eboot.bin Runtimes",
+        tableTotal: "147.7 MiB total",
+        familyMeta: [
+          "31.2 MiB",
+          "27.5 MiB",
+          "25.8 MiB",
+          "23.6 MiB",
+          "19.8 MiB",
+          "19.8 MiB"
+        ],
+        familyDescriptions: [
+          "Shared C++20 multi-title backend",
+          "Shared C multi-title backend",
+          "Dedicated runtime backend (Profile C1)",
+          "Dedicated runtime backend (Profile C2)",
+          "Dedicated runtime backend (Profile C3)",
+          "Dedicated runtime backend (Profile C4)"
+        ],
+        tableFootHtml: "The Hub automatically selects the matching runtime based on the game version and its backend architecture — users <b>only download the one needed</b> (20–31 MiB; ~10 MiB zipped).",
+        lanes: {
+          "lane-1": "1. START & DOWNLOAD (PC / CLOUD)",
+          "lane-2": "2. 100% ON-PS5 BUILD (NO PC)",
+          "lane-3": "3. PS5 RESULT & UPDATES"
+        },
+        svgNodes: {
+          start: [
+            "User downloads Hub (.elf)",
+            "ps5recomphub.elf (307 KB)",
+            "Opens web UI at http://PS5:7777"
+          ],
+          online: [
+            "With Internet",
+            "Auto-download",
+            "GitHub / Codeberg",
+            "1 click in the Hub"
+          ],
+          offline: [
+            "No Internet",
+            "Upload .ZIP from PC",
+            "to browser :7777",
+            "(or via FTP/USB)"
+          ],
+          repo_pack: [
+            "Repo Package (100% Legal)",
+            "1. Universal eboot.bin (20–31 MiB)",
+            "0 game code · shared per family",
+            "2. Game recipe (<500 KB)",
+            "manifest.json + hooks.cpp + sites + .ini",
+            "3. PS5 Toolchain (Once: Clang+Py)"
+          ],
+          dump: [
+            "User Uploads Own Dump",
+            "exefs/ + romfs/ folder (decrypted)",
+            "Hub creates directories automatically,",
+            "checks SSD / M.2 space & validates",
+            "Rejects encrypted containers / keys"
+          ],
+          p1: [
+            "Phase 1 · Lift ARM64 → C / C++",
+            "rhn-nxrt-lifter.elf (27 MiB, Python 3.12)",
+            "Reads user exefs/ + sites-main.txt",
+            "Real time: ~5–55 min on PS5"
+          ],
+          p2: [
+            "Phase 2 · Compile with Clang 18",
+            "rhn-*-builder.elf (93 MiB) + MemGate RAM",
+            "8–12 Zen 2 threads · resumable .o cache",
+            "Compiles game code + hooks.cpp"
+          ],
+          p3: [
+            "Phase 3 · Link + Self-Verify",
+            "Emits <game>_code.so (~120–180 MiB)",
+            "Links in ~14s · live ABI self-test",
+            "Lives ONLY on the user's PS5"
+          ],
+          p4: [
+            "Phase 4 · Native SPIR-V Shaders",
+            "rhn-nxrt-shaders.elf (2.8 MiB, 0 .NET)",
+            "Maxwell + Ampere SM86 → verified .pack",
+            "Fail-fast guard: never 0 shaders"
+          ],
+          autopause: [
+            "Smart Auto-Pause (Active Game)",
+            "Pauses when a game runs & resumes .o cache"
+          ],
+          folders: [
+            "Final PS5 Installation",
+            "Folder 1 (App /homebrew/PPSA…):",
+            "• eboot.bin (universal, 20–31 MiB)",
+            "• manifest.json + 4K BC7 DDS cover",
+            "Folder 2 (Data /<game>-ps5/):",
+            "• <game>_code.so (built on PS5)",
+            "• game/ (dump) + shader_cache/",
+            "• saves/ (protected, never wiped)"
+          ],
+          play: [
+            "ShadowMount+ → Ready to Play!",
+            "Appears on the PS5 Home screen",
+            "eboot.bin loads <game>_code.so in RAM",
+            "4K · 60 FPS · Patched RADV + Title Heap"
+          ],
+          fastupdate: [
+            "Fast Update (Online or Offline)",
+            "1) eboot.bin only (10s):",
+            "Runtime · FPS · RADV · memory · audio",
+            "2) Update .zip (16s):",
+            "New manifest.json / .ini / hooks.cpp",
+            "Rebuilds ONLY hooks.cpp + relinks .so",
+            "Reuses 99.8% of cached .o files",
+            "• 0 re-lift · saves & shaders intact",
+            "Ready in 10s (eboot) / 16s (.zip)"
+          ]
+        },
+        details: {
+          start: {
+            badge: "Entry · 307 KB",
+            title: "User downloads ps5recomphub.elf",
+            desc: "A single ultra-light 307 KB payload (or 350 KB FSELF app). Launched on PS5, it automatically starts the web server at http://<PS5-IP>:7777.",
+            bullets: [
+              "Zero PC compiler setup, zero WSL2, zero Docker.",
+              "Controlled from any phone, tablet, or PC browser on the local network.",
+              "Live-detects installed games, /data and /mnt/ext1 free space, and whether a game is active."
+            ]
+          },
+          online: {
+            badge: "Path A · Online",
+            title: "Automatic Download (GitHub / Codeberg)",
+            desc: "If the PS5 has internet access (with Update Blocker / JB Shield active), the Hub reads the catalog and downloads only the required files.",
+            bullets: [
+              "Downloads the shared toolchain once (lifter + Clang 18 + shaders).",
+              "When picking a game, downloads its recipe (<500 KB) and its family's universal eboot.bin (20–31 MiB) if not already cached.",
+              "Detects new releases automatically and lights up Fast Update (10s eboot.bin only / 16s Update .zip)."
+            ]
+          },
+          offline: {
+            badge: "Path B · 100% Offline",
+            title: "Offline .ZIP Import (Air-Gapped PS5)",
+            desc: "Designed for fully offline PS5 consoles. Download packages on a PC or phone and drag-and-drop them into the Hub web UI (:7777).",
+            bullets: [
+              "Supports 'Import Offline Pack / Upload Dev Port (.zip)' directly in the browser.",
+              "Accepts both verified official packages and local builds (DEV badge).",
+              "Also works for offline Fast Update: drop the new eboot.bin (10s) or an Update .zip with manifest/.ini/hooks.cpp (16s)."
+            ]
+          },
+          repo_pack: {
+            badge: "Public Repo · 0 DMCA",
+            title: "What Lives in the Game Repo",
+            desc: "Each game's public repository contains ZERO proprietary code and ZERO keys — only the generic runtime and JSON/hook instructions.",
+            bullets: [
+              "Universal eboot.bin (20–31 MiB): 0 game symbols (verified via llvm-nm), 0 PT_TLS, valid FSELF.",
+              "Game recipe (<500 KB): manifest.json, <game>_hooks.cpp, sites-main.txt, param.json, .ini.",
+              "Shared toolchain (one-time): rhn-nxrt-lifter.elf (27 MiB) + Clang 18 builder (93 MiB) + rhn-nxrt-shaders.elf (2.8 MiB)."
+            ]
+          },
+          dump: {
+            badge: "User Dump",
+            title: "Automatic Decrypted Dump Upload",
+            desc: "The user simply selects their decrypted dump folder (exefs/ + romfs/) in the web UI. The Hub builds the entire directory layout automatically.",
+            bullets: [
+              "Automatically creates /mnt/ext1/<game>-ps5/game/ (or /data) folders.",
+              "Pre-checks free SSD / M.2 space and blocks slow USB targets.",
+              "Rejects encrypted containers or key files. Resumes pending files if an upload is interrupted."
+            ]
+          },
+          p1: {
+            badge: "PS5 Phase 1",
+            title: "ARM64 → C / C++ Lift on PS5",
+            desc: "rhn-nxrt-lifter.elf (27 MiB, embedded CPython 3.12 + Capstone/LZ4) lifts the user's exefs binaries into C/C++ source under /data/recomphubnative/.",
+            bullets: [
+              "Uses sites-main.txt and the repo manifest to resolve jump tables and hooks.",
+              "Supports Switch 1, Switch 2 (ZBIC and NSO0), and RomFS .nro modules.",
+              "100% on-console: the PC can be turned off as soon as the dump upload finishes."
+            ]
+          },
+          p2: {
+            badge: "PS5 Phase 2",
+            title: "Parallel Clang 18 Compile + MemGate",
+            desc: "Compiles each lifted chunk to .o across 8–12 Zen 2 PS5 threads, dynamically throttled by MemGate so FMEM never runs out.",
+            bullets: [
+              "Incremental on-disk .o cache: if paused or rebooted, skips already-built objects in ~2s.",
+              "Also compiles <game>_hooks.cpp against the pure 28-helper rhn_c_* C-ABI.",
+              "Zero external dependencies: sysroot and headers are embedded."
+            ]
+          },
+          p3: {
+            badge: "PS5 Phase 3",
+            title: "Link (ld.lld) + ABI Self-Verify",
+            desc: "Links all .o objects into a single dynamic module <game>_code.so (~120–180 MiB) in ~14 seconds and verifies every ABI symbol resolves in memory.",
+            bullets: [
+              "Translated game code lives EXCLUSIVELY in <game>_code.so on the user's PS5.",
+              "Tests rhn_dyn_load() (mmap RW → mprotect RX) and checks all imports before finishing.",
+              "When only hooks.cpp changes (Update .zip), rebuilds that single file and relinks in ~16 seconds."
+            ]
+          },
+          p4: {
+            badge: "PS5 Phase 4",
+            title: "Native Shader Compilation (0 .NET)",
+            desc: "rhn-nxrt-shaders.elf (2.8 MiB pure C++20) translates Maxwell (Switch 1) and Ampere SM86 (Switch 2) shaders to SPIR-V 1.3 binary packs.",
+            bullets: [
+              "Verified: 4,844/4,844 (100%) on Switch 2 SM86 and 998/999 on Switch 1 Maxwell.",
+              "Fail-fast guard: automatically rejects any empty or 0-shader .pack.",
+              "Eliminates shader compilation stutter during gameplay."
+            ]
+          },
+          autopause: {
+            badge: "Safety",
+            title: "Smart Auto-Pause When a Game Launches",
+            desc: "The daemon monitors /api/status. If someone launches a game on the PS5, the build pauses immediately to free CPU and RAM without hurting gameplay.",
+            bullets: [
+              "Once the game exits, resumes from the last .o saved on disk.",
+              "Never interrupts or corrupts active play sessions."
+            ]
+          },
+          folders: {
+            badge: "Disk Layout",
+            title: "Clean 2-Folder Layout on PS5",
+            desc: "Cleanly separates the executable runtime (Folder 1) from compiled game code, dump assets, shaders, and saves (Folder 2).",
+            bullets: [
+              "Folder 1 (/mnt/ext1/homebrew/PPSA…/): universal eboot.bin (20–31 MiB), manifest.json, param.json, 4K BC7 DDS cover.",
+              "Folder 2 (/mnt/ext1/<game>-ps5/): <game>_code.so, game/ (dump), shader_cache/, saves/.",
+              "Reinstalling artwork or updating eboot.bin never touches saves or shader caches."
+            ]
+          },
+          play: {
+            badge: "Ready · 4K 60 FPS",
+            title: "ShadowMount+ Registration & Native Gameplay",
+            desc: "ShadowMount+ registers the title on the PS5 Home screen with its icon and 4K cover. On launch, eboot.bin dynamically loads <game>_code.so.",
+            bullets: [
+              "Includes patched Mesa RADV (0001..0004), Title Heap, AVX2 memcmp, and FMEM/DMEM tuning.",
+              "Full save support (import/export including from emulators).",
+              "Remote API control for screenshots, logs, and automated testing."
+            ]
+          },
+          fastupdate: {
+            badge: "Fast Update · 10–16s",
+            title: "Fast Update: eboot.bin only (10s) or Update .zip (16s)",
+            desc: "Supports two ultra-fast update paths both Online (1-click in the Hub) and Offline (uploading from PC to :7777), with zero full-game rebuild:",
+            bullets: [
+              "eboot.bin only (10s): for runtime, FPS, Mesa RADV, memory, audio, or movie updates where *_code.so and the recipe didn't change. One eboot.bin updates the entire family.",
+              "Update .zip (16s): for updates that also ship a new manifest.json, .ini, or hooks.cpp. Unpacks automatically and incrementally rebuilds ONLY hooks.cpp + relinks *_code.so, reusing 99.8% of cached .o files.",
+              "Zero ARM64 re-lift: your SPIR-V shader cache and saves/ remain 100% intact."
+            ]
+          }
+        }
+      }
+    };
+
+    let currentLang = "es";
+    let currentMode = "all";
+    let currentNode = "repo_pack";
+
+    function getEffectiveTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      if (explicit === "light" || explicit === "dark") return explicit;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+      return "dark";
+    }
+
+    function updateThemeButton() {
+      const t = I18N[currentLang];
+      const theme = getEffectiveTheme();
+      document.getElementById("theme-label").textContent = theme === "light" ? t.themeLight : t.themeDark;
+      const icon = document.getElementById("theme-icon");
+      if (theme === "light") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function toggleTheme() {
+      const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      updateThemeButton();
+    }
+
+    function selectNode(id) {
+      const d = I18N[currentLang].details[id];
+      if (!d) return;
+      currentNode = id;
+      document.getElementById("insp-badge").textContent = d.badge;
+      document.getElementById("insp-title").textContent = d.title;
+      document.getElementById("insp-desc").textContent = d.desc;
+
+      const ul = document.getElementById("insp-bullets");
+      ul.innerHTML = "";
+      d.bullets.forEach(b => {
+        const row = document.createElement("div");
+        row.className = "bullet-item";
+        const arrow = document.createElement("span");
+        arrow.className = "bullet-arrow";
+        arrow.textContent = "→";
+        const txt = document.createElement("span");
+        txt.textContent = b;
+        row.appendChild(arrow);
+        row.appendChild(txt);
+        ul.appendChild(row);
+      });
+
+      document.querySelectorAll(".node-group").forEach(n => {
+        n.classList.toggle("node-selected", n.dataset.id === id);
+      });
+    }
+
+    function setMode(mode, preserveSelection = false) {
+      currentMode = mode;
+      const t = I18N[currentLang];
+      document.getElementById("mode-caption").textContent = t.modeCaptions[mode];
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.querySelectorAll(".node-group").forEach(n => {
+        const modes = (n.dataset.modes || "").split(",");
+        n.classList.toggle("node-dim", mode !== "all" && !modes.includes(mode));
+      });
+      document.querySelectorAll(".edge").forEach(e => {
+        const modes = (e.dataset.modes || "").split(",");
+        const on = mode === "all" || modes.includes(mode);
+        e.classList.toggle("edge-dim", !on);
+        e.classList.toggle("edge-active", on);
+      });
+      if (!preserveSelection) {
+        if (mode === "online") selectNode("online");
+        else if (mode === "offline") selectNode("offline");
+        else if (mode === "fastupdate") selectNode("fastupdate");
+        else selectNode("repo_pack");
+      } else {
+        selectNode(currentNode);
+      }
+    }
+
+    function setLang(lang, persist = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      if (persist) {
+        try { localStorage.setItem("ps5rh_lang", lang); } catch (_) {}
+      }
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      document.getElementById("flow-svg").setAttribute("aria-label", t.svgAria);
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.textContent = t.backToHub;
+
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("ui-title").textContent = t.title;
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.textContent = t.modes[btn.dataset.mode];
+      });
+
+      document.getElementById("m1-label").textContent = t.metrics.m1Label;
+      document.getElementById("m1-sub").textContent = t.metrics.m1Sub;
+      document.getElementById("m2-label").textContent = t.metrics.m2Label;
+      document.getElementById("m2-sub").textContent = t.metrics.m2Sub;
+      document.getElementById("m3-label").textContent = t.metrics.m3Label;
+      document.getElementById("m3-sub").textContent = t.metrics.m3Sub;
+      document.getElementById("m4-label").textContent = t.metrics.m4Label;
+      document.getElementById("m4-sub").textContent = t.metrics.m4Sub;
+
+      document.getElementById("ui-canvas-hint").textContent = t.canvasHint;
+      document.getElementById("ui-insp-label").textContent = t.inspLabel;
+      document.getElementById("ui-table-title").textContent = t.tableTitle;
+      document.getElementById("ui-table-total").textContent = t.tableTotal;
+
+      t.familyMeta.forEach((txt, i) => {
+        document.getElementById("fam-" + i + "-meta").textContent = txt;
+      });
+      t.familyDescriptions.forEach((txt, i) => {
+        const el = document.getElementById("fam-" + i + "-games");
+        if (el) el.textContent = txt;
+      });
+      document.getElementById("ui-table-foot").innerHTML = t.tableFootHtml;
+
+      Object.keys(t.lanes).forEach(id => {
+        document.getElementById(id).textContent = t.lanes[id];
+      });
+
+      document.querySelectorAll("[data-svg]").forEach(el => {
+        const parts = el.dataset.svg.split(".");
+        const nodeKey = parts[0];
+        const idx = Number(parts[1]);
+        if (t.svgNodes[nodeKey] && t.svgNodes[nodeKey][idx] !== undefined) {
+          el.textContent = t.svgNodes[nodeKey][idx];
+        }
+      });
+
+      updateThemeButton();
+      setMode(currentMode, true);
+    }
+
+    document.querySelectorAll(".node-group").forEach(g => {
+      g.addEventListener("click", () => selectNode(g.dataset.id));
+    });
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.addEventListener("click", () => setMode(b.dataset.mode));
+    });
+    document.querySelectorAll(".lang-btn").forEach(b => {
+      b.addEventListener("click", () => setLang(b.dataset.lang));
+    });
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", updateThemeButton);
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isEmbed = urlParams.get("embed") === "1";
+    if (isEmbed) {
+      document.body.classList.add("is-embed");
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.hidden = true;
+      window.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "ps5rh-flow-close" }, window.location.origin);
+        }
+      });
+    }
+    const paramLang = (urlParams.get("lang") || "").toLowerCase();
+    const storedLang = (() => {
+      try { return (localStorage.getItem("ps5rh_lang") || "").toLowerCase(); } catch (_) { return ""; }
+    })();
+    const autoLang = ((navigator.language || "en").toLowerCase().startsWith("es")) ? "es" : "en";
+    const initialLang = (paramLang === "es" || paramLang === "en")
+      ? paramLang
+      : ((storedLang === "es" || storedLang === "en") ? storedLang : autoLang);
+
+    const paramMode = (urlParams.get("mode") || "").toLowerCase();
+    const validModes = ["all", "online", "offline", "fastupdate"];
+    const initialMode = validModes.includes(paramMode) ? paramMode : "all";
+
+    currentMode = initialMode;
+    setLang(initialLang, paramLang === "es" || paramLang === "en");
+    setMode(initialMode, false);
+  </script>
+</body>
+</html>

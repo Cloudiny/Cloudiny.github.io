@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5RecompHub v1.0.0 — Interactive How It Works Guide Portal</title>
+  <meta name="description" content="Interactive Excalidraw architecture, AI Agent API v2 quick-start, and Community DEV Testing to Official Merge PR guide for PS5RecompHub." />
+  <style>
+    :root {
+      --background: #0b0f16;
+      --foreground: #e6edf3;
+      --card: rgba(22, 27, 34, 0.86);
+      --border: #2a3340;
+      --primary: #58a6ff;
+      --primary-foreground: #071320;
+      --secondary: #1e2631;
+      --secondary-foreground: #dbe4ef;
+      --muted-foreground: #8b98a9;
+      --tab-user: #58a6ff;
+      --tab-agent: #a371f7;
+      --tab-dev: #3fb950;
+      --ambient-a: rgba(88, 166, 255, 0.18);
+      --ambient-b: rgba(57, 208, 216, 0.11);
+      --shadow-sm: 0 8px 30px rgba(0, 0, 0, 0.38);
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --background: #f1f5f9;
+        --foreground: #0f172a;
+        --card: rgba(255, 255, 255, 0.92);
+        --border: #cbd5e1;
+        --primary: #0284c7;
+        --primary-foreground: #ffffff;
+        --secondary: #e2e8f0;
+        --secondary-foreground: #1e293b;
+        --muted-foreground: #475569;
+        --tab-user: #0284c7;
+        --tab-agent: #7c3aed;
+        --tab-dev: #16a34a;
+        --ambient-a: rgba(2, 132, 199, 0.12);
+        --ambient-b: rgba(13, 148, 136, 0.08);
+        --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.08);
+        color-scheme: light;
+      }
+    }
+
+    :root[data-theme="light"] {
+      --background: #f1f5f9;
+      --foreground: #0f172a;
+      --card: rgba(255, 255, 255, 0.92);
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #475569;
+      --tab-user: #0284c7;
+      --tab-agent: #7c3aed;
+      --tab-dev: #16a34a;
+      --ambient-a: rgba(2, 132, 199, 0.12);
+      --ambient-b: rgba(13, 148, 136, 0.08);
+      --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--background);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 18% 0%, var(--ambient-a), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 84% 8%, var(--ambient-b), transparent 65%);
+      background-attachment: fixed;
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      transition: background-color 0.25s ease;
+    }
+
+    .sketch-font {
+      font-family: "Virgil", "Comic Sans MS", "Segoe Print", "Bradley Hand", ui-rounded, system-ui, sans-serif;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .portal-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 16px;
+      gap: 12px;
+      max-width: 1760px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .portal-shell {
+        padding: 16px 22px 20px;
+        gap: 14px;
+      }
+    }
+
+    body.is-embed .portal-shell {
+      padding: 10px 12px 12px;
+      gap: 10px;
+    }
+
+    body.is-embed #back-to-hub-link {
+      display: none;
+    }
+
+    .portal-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-top-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-hub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--secondary);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-hub-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .version-pill {
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .portal-subtitle {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .portal-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 768px) {
+      .portal-title {
+        font-size: 23px;
+      }
+    }
+
+    .utility-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn, .theme-btn, .popout-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .lang-btn:hover, .theme-btn:hover, .popout-link:hover {
+      color: var(--foreground);
+      background: var(--secondary);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .lang-sep {
+      color: var(--border);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* 3-Flow Tab Bar */
+    .flow-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 820px) {
+      .flow-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .flow-tab-btn {
+      appearance: none;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
+    }
+
+    .flow-tab-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .flow-tab-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--ambient-a), transparent 72%), var(--background);
+      box-shadow: 0 0 0 1px var(--primary), 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .tab-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .dot-user { color: var(--tab-user); background: var(--tab-user); }
+    .dot-agent { color: var(--tab-agent); background: var(--tab-agent); }
+    .dot-dev { color: var(--tab-dev); background: var(--tab-dev); }
+
+    .tab-texts {
+      min-width: 0;
+    }
+
+    .tab-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .tab-desc {
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .tab-tag {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+    }
+
+    .flow-tab-btn.active .tab-tag {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: transparent;
+    }
+
+    /* Stage Frame */
+    .stage-card {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      min-height: 760px;
+    }
+
+    .stage-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      background: var(--card);
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 2px solid var(--border);
+      border-top-color: var(--primary);
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .flow-frame {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 760px;
+      height: 820px;
+      border: none;
+      display: block;
+      background: transparent;
+    }
+
+    .portal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 4px 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .foot-pill {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 767px) {
+      .portal-shell {
+        padding: 8px 10px 12px;
+      }
+
+      .portal-header {
+        padding: 12px;
+      }
+
+      .lang-btn, .theme-btn, .popout-link {
+        min-height: 36px;
+        padding: 7px 11px;
+      }
+
+      .flow-tab-btn {
+        min-height: 54px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <header class="portal-header">
+      <div class="header-top-row">
+        <div class="brand-cluster">
+          <div class="brand-row">
+            <a id="back-to-hub-link" class="back-hub-link" href="/">&larr; Back to Hub</a>
+            <span class="version-pill">PS5RecompHub v1.0.0</span>
+            <span id="ui-subtitle" class="portal-subtitle">Public Interactive Guide Portal · Static &amp; Offline Ready</span>
+          </div>
+          <h1 id="ui-title" class="portal-title sketch-font">Interactive How It Works — Architecture, AI Agent Autopilot &amp; DEV Merge PR</h1>
+        </div>
+
+        <div class="utility-cluster">
+          <div class="pill-bar">
+            <a id="open-standalone-link" class="popout-link" href="./architecture-flow.html" target="_blank" rel="noopener noreferrer">
+              <span id="ui-open-standalone">Open Standalone ↗</span>
+            </a>
+          </div>
+          <div class="pill-bar">
+            <div role="group" aria-label="Language switcher" style="display:flex;align-items:center;gap:2px;">
+              <button data-lang="es" class="lang-btn" type="button">ES</button>
+              <span class="lang-sep">|</span>
+              <button data-lang="en" class="lang-btn active" type="button">EN</button>
+            </div>
+            <span class="lang-sep">|</span>
+            <button id="theme-toggle" class="theme-btn" type="button" title="Toggle theme">
+              <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span id="theme-label">Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Interactive Flow Tabs -->
+      <nav class="flow-tabs" aria-label="Interactive flow guides">
+        <button class="flow-tab-btn active" data-flow="user" type="button">
+          <span class="tab-main">
+            <span class="tab-dot dot-user" aria-hidden="true"></span>
+            <span class="tab-texts">
+              <div id="tab-user-title" class="tab-title">1. End-User Architecture &amp; PS5 Build</div>
+              <div id="tab-user-desc" class="tab-desc">From .ELF &amp; legal dump to native 4K60 gameplay &amp; Fast Update</div>
+            </span>
+          </span>
+          <span id="tab-user-tag" class="tab-tag mono">USER</span>
+        </button>
+
+        <button class="flow-tab-btn" data-flow="agent" type="button">
+          <span class="tab-main">
+            <span class="tab-dot dot-agent" aria-hidden="true"></span>
+            <span class="tab-texts">
+              <div id="tab-agent-title" class="tab-title">2. AI Agent Autopilot Quick-Start</div>
+              <div id="tab-agent-desc" class="tab-desc">1-call discovery, SHA-256 hot-swap, test-run &amp; 423 Human Guard</div>
+            </span>
+          </span>
+          <span id="tab-agent-tag" class="tab-tag mono">AGENT API</span>
+        </button>
+
+        <button class="flow-tab-btn" data-flow="dev" type="button">
+          <span class="tab-main">
+            <span class="tab-dot dot-dev" aria-hidden="true"></span>
+            <span class="tab-texts">
+              <div id="tab-dev-title" class="tab-title">3. Community DEV Testing &amp; Official Merge PR</div>
+              <div id="tab-dev-desc" class="tab-desc">7-session history, privacy scrub, Proof .zip &amp; catalog merge</div>
+            </span>
+          </span>
+          <span id="tab-dev-tag" class="tab-tag mono">DEV → PR</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="stage-card">
+      <div id="stage-loading" class="stage-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="ui-loading-text">Loading interactive diagram…</span>
+      </div>
+      <iframe
+        id="flow-frame"
+        class="flow-frame"
+        title="Interactive PS5RecompHub Flow Diagram"
+        loading="eager"
+      ></iframe>
+    </main>
+
+    <footer class="portal-footer">
+      <span>PS5RecompHub · Developed by Cloudiny</span>
+      <div class="footer-badges">
+        <span id="foot-static" class="foot-pill">100% Static · Zero Backend Calls</span>
+        <span id="foot-bilingual" class="foot-pill">Bilingual EN / ES</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const FLOW_CATALOG = {
+      user: {
+        file: "./architecture-flow.html",
+        accentDark: "#58a6ff",
+        accentLight: "#0284c7",
+        ambientDarkA: "rgba(88, 166, 255, 0.18)",
+        ambientDarkB: "rgba(57, 208, 216, 0.11)",
+        ambientLightA: "rgba(2, 132, 199, 0.12)",
+        ambientLightB: "rgba(13, 148, 136, 0.08)"
+      },
+      agent: {
+        file: "./agent-quickstart-flow.html",
+        accentDark: "#a371f7",
+        accentLight: "#7c3aed",
+        ambientDarkA: "rgba(163, 113, 247, 0.20)",
+        ambientDarkB: "rgba(88, 166, 255, 0.11)",
+        ambientLightA: "rgba(124, 58, 237, 0.12)",
+        ambientLightB: "rgba(2, 132, 199, 0.08)"
+      },
+      dev: {
+        file: "./dev-pr-merge-flow.html",
+        accentDark: "#3fb950",
+        accentLight: "#16a34a",
+        ambientDarkA: "rgba(63, 185, 80, 0.18)",
+        ambientDarkB: "rgba(57, 208, 216, 0.11)",
+        ambientLightA: "rgba(22, 163, 74, 0.11)",
+        ambientLightB: "rgba(13, 148, 136, 0.08)"
+      }
+    };
+
+    const I18N = {
+      en: {
+        docTitle: "PS5RecompHub v1.0.0 — Interactive How It Works Guide Portal",
+        backToHub: "← Back to Hub",
+        subtitle: "Public Interactive Guide Portal · Static & Offline Ready",
+        title: "Interactive How It Works — Architecture, AI Agent Autopilot & DEV Merge PR",
+        openStandalone: "Open Standalone ↗",
+        themeDark: "Dark",
+        themeLight: "Light",
+        loading: "Loading interactive diagram…",
+        footStatic: "100% Static · Zero Backend Calls",
+        footBilingual: "Bilingual EN / ES",
+        tabs: {
+          user: {
+            title: "1. End-User Architecture & PS5 Build",
+            desc: "From .ELF & legal dump to native 4K60 gameplay & Fast Update",
+            tag: "USER"
+          },
+          agent: {
+            title: "2. AI Agent Autopilot Quick-Start",
+            desc: "1-call discovery, SHA-256 hot-swap, test-run & 423 Human Guard",
+            tag: "AGENT API"
+          },
+          dev: {
+            title: "3. Community DEV Testing & Official Merge PR",
+            desc: "7-session history, privacy scrub, Proof .zip & catalog merge",
+            tag: "DEV → PR"
+          }
+        }
+      },
+      es: {
+        docTitle: "PS5RecompHub v1.0.0 — Portal Interactivo Cómo Funciona",
+        backToHub: "← Volver al Hub",
+        subtitle: "Portal Interactivo Público · 100% Estático y Apto Offline",
+        title: "Cómo Funciona — Arquitectura, Agente IA Autopilot y Merge PR de Comunidad",
+        openStandalone: "Abrir Independiente ↗",
+        themeDark: "Oscuro",
+        themeLight: "Claro",
+        loading: "Cargando diagrama interactivo…",
+        footStatic: "100% Estático · Cero Llamadas Backend",
+        footBilingual: "Bilingüe ES / EN",
+        tabs: {
+          user: {
+            title: "1. Arquitectura Usuario Final y Build en PS5",
+            desc: "Del .ELF y dump legal al juego nativo 4K60 y Fast Update",
+            tag: "USUARIO"
+          },
+          agent: {
+            title: "2. Quick-Start Agente IA Autopilot",
+            desc: "Descubrimiento en 1 llamada, hot-swap SHA-256, test-run y guardia 423",
+            tag: "API AGENTE"
+          },
+          dev: {
+            title: "3. Testing DEV y Merge PR Oficial",
+            desc: "Historial 7 sesiones, redacción privada, Proof .zip y catálogo",
+            tag: "DEV → PR"
+          }
+        }
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isEmbed = urlParams.get("embed") === "1";
+
+    let currentLang = "en";
+    let currentFlow = "user";
+    let initialModeOverride = urlParams.get("mode") || "";
+    let customAccentOverride = "";
+    let resizeObserver = null;
+
+    function normalizeFlow(raw) {
+      const v = String(raw || "").trim().toLowerCase();
+      if (v === "agent" || v === "quickstart") return "agent";
+      if (v === "dev" || v === "pr" || v === "merge") return "dev";
+      return "user";
+    }
+
+    function sanitizeHexColor(raw) {
+      const s = String(raw || "").trim().replace(/^#/, "");
+      if (/^[0-9a-fA-F]{3}$/.test(s) || /^[0-9a-fA-F]{6}$/.test(s)) {
+        return "#" + s.toLowerCase();
+      }
+      return "";
+    }
+
+    function hexToRgba(hex, alpha) {
+      let h = hex.replace("#", "");
+      if (h.length === 3) {
+        h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      }
+      const n = parseInt(h, 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+    }
+
+    function getEffectiveTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      if (explicit === "light" || explicit === "dark") return explicit;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+      return "dark";
+    }
+
+    function applyFlowAccent() {
+      const spec = FLOW_CATALOG[currentFlow];
+      const theme = getEffectiveTheme();
+      const root = document.documentElement;
+      const accent = customAccentOverride || (theme === "light" ? spec.accentLight : spec.accentDark);
+      root.style.setProperty("--primary", accent);
+      if (customAccentOverride) {
+        root.style.setProperty("--ambient-a", hexToRgba(accent, theme === "light" ? 0.12 : 0.20));
+        root.style.setProperty("--ambient-b", theme === "light" ? spec.ambientLightB : spec.ambientDarkB);
+      } else {
+        root.style.setProperty("--ambient-a", theme === "light" ? spec.ambientLightA : spec.ambientDarkA);
+        root.style.setProperty("--ambient-b", theme === "light" ? spec.ambientLightB : spec.ambientDarkB);
+      }
+      let h = accent.replace("#", "");
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      const n = parseInt(h, 16);
+      const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      root.style.setProperty("--primary-foreground", lum > 0.62 ? "#071320" : "#ffffff");
+    }
+
+    function updateThemeButton() {
+      const t = I18N[currentLang];
+      const theme = getEffectiveTheme();
+      document.getElementById("theme-label").textContent = theme === "light" ? t.themeLight : t.themeDark;
+      const icon = document.getElementById("theme-icon");
+      if (theme === "light") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function buildFlowUrl(flowKey, embedFlag) {
+      const spec = FLOW_CATALOG[flowKey];
+      const theme = getEffectiveTheme();
+      const accent = customAccentOverride || (theme === "light" ? spec.accentLight : spec.accentDark);
+      const q = new URLSearchParams();
+      if (embedFlag) q.set("embed", "1");
+      q.set("lang", currentLang);
+      q.set("theme", theme);
+      q.set("accent", accent);
+      if (initialModeOverride && flowKey === currentFlow) {
+        q.set("mode", initialModeOverride);
+      }
+      return `${spec.file}?${q.toString()}`;
+    }
+
+    function updateStandaloneLink() {
+      const a = document.getElementById("open-standalone-link");
+      if (a) a.setAttribute("href", buildFlowUrl(currentFlow, false));
+    }
+
+    function syncIframeHeight() {
+      const frame = document.getElementById("flow-frame");
+      if (!frame) return;
+      try {
+        const doc = frame.contentDocument || frame.contentWindow?.document;
+        if (!doc || !doc.body) return;
+        const h = Math.max(doc.documentElement.scrollHeight || 0, doc.body.scrollHeight || 0, 760);
+        frame.style.height = h + "px";
+      } catch (_) {
+        frame.style.height = "880px";
+      }
+    }
+
+    function syncStateToActiveIframe(forceReloadOnError = true) {
+      const frame = document.getElementById("flow-frame");
+      if (!frame) return;
+      const theme = getEffectiveTheme();
+      const spec = FLOW_CATALOG[currentFlow];
+      const accent = customAccentOverride || (theme === "light" ? spec.accentLight : spec.accentDark);
+
+      try {
+        const win = frame.contentWindow;
+        if (win) {
+          win.postMessage({
+            type: "ps5rh-sync-state",
+            lang: currentLang,
+            theme,
+            accent
+          }, "*");
+          if (typeof win.setLang === "function") {
+            win.setLang(currentLang, true);
+          }
+          if (win.document && win.document.documentElement) {
+            win.document.documentElement.dataset.theme = theme;
+          }
+          if (typeof win.updateThemeButton === "function") {
+            win.updateThemeButton();
+          }
+          syncIframeHeight();
+          return;
+        }
+      } catch (_) {
+        if (forceReloadOnError) {
+          const loading = document.getElementById("stage-loading");
+          if (loading) loading.classList.remove("hidden");
+          frame.setAttribute("src", buildFlowUrl(currentFlow, true));
+        }
+      }
+    }
+
+    function updateUrlQuery() {
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("flow", currentFlow);
+        nextUrl.searchParams.set("lang", currentLang);
+        window.history.replaceState(null, "", nextUrl.toString());
+      } catch (_) {}
+    }
+
+    function setFlow(flowKey, updateHistory = true) {
+      const norm = normalizeFlow(flowKey);
+      currentFlow = norm;
+
+      document.querySelectorAll(".flow-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.flow === norm);
+      });
+
+      applyFlowAccent();
+      updateStandaloneLink();
+
+      const frame = document.getElementById("flow-frame");
+      const loading = document.getElementById("stage-loading");
+      const targetUrl = buildFlowUrl(norm, true);
+      if (frame && frame.getAttribute("src") !== targetUrl) {
+        if (loading) loading.classList.remove("hidden");
+        frame.setAttribute("src", targetUrl);
+      }
+
+      if (updateHistory) {
+        updateUrlQuery();
+      }
+    }
+
+    function setLang(lang, persist = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      if (persist) {
+        try { localStorage.setItem("ps5rh_lang", lang); } catch (_) {}
+      }
+
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.textContent = t.backToHub;
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("ui-open-standalone").textContent = t.openStandalone;
+      document.getElementById("ui-loading-text").textContent = t.loading;
+      document.getElementById("foot-static").textContent = t.footStatic;
+      document.getElementById("foot-bilingual").textContent = t.footBilingual;
+
+      ["user", "agent", "dev"].forEach(k => {
+        document.getElementById(`tab-${k}-title`).textContent = t.tabs[k].title;
+        document.getElementById(`tab-${k}-desc`).textContent = t.tabs[k].desc;
+        document.getElementById(`tab-${k}-tag`).textContent = t.tabs[k].tag;
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      updateThemeButton();
+      updateStandaloneLink();
+      syncStateToActiveIframe(true);
+      updateUrlQuery();
+    }
+
+    function setTheme(theme) {
+      if (theme !== "dark" && theme !== "light") return;
+      document.documentElement.dataset.theme = theme;
+      applyFlowAccent();
+      updateThemeButton();
+      updateStandaloneLink();
+      syncStateToActiveIframe(true);
+    }
+
+    function toggleTheme() {
+      setTheme(getEffectiveTheme() === "dark" ? "light" : "dark");
+    }
+
+    // Event bindings
+    document.querySelectorAll(".flow-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        initialModeOverride = "";
+        setFlow(btn.dataset.flow, true);
+      });
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang, true));
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+        applyFlowAccent();
+        updateThemeButton();
+        syncStateToActiveIframe(false);
+      });
+    }
+
+    const flowFrame = document.getElementById("flow-frame");
+    flowFrame.addEventListener("load", () => {
+      const loading = document.getElementById("stage-loading");
+      if (loading) loading.classList.add("hidden");
+      syncStateToActiveIframe(false);
+      syncIframeHeight();
+      try {
+        if (resizeObserver) {
+          resizeObserver.disconnect();
+          resizeObserver = null;
+        }
+        const doc = flowFrame.contentDocument || flowFrame.contentWindow?.document;
+        if (doc && doc.body && typeof ResizeObserver !== "undefined") {
+          resizeObserver = new ResizeObserver(() => syncIframeHeight());
+          resizeObserver.observe(doc.body);
+        }
+      } catch (_) {}
+    });
+
+    window.addEventListener("resize", syncIframeHeight);
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === "ps5rh_lang" && (ev.newValue === "en" || ev.newValue === "es") && ev.newValue !== currentLang) {
+        setLang(ev.newValue, false);
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (window.location.origin !== "null" && ev.origin !== window.location.origin) return;
+      if (!ev.data || typeof ev.data !== "object") return;
+      if (
+        isEmbed &&
+        (ev.data.type === "ps5rh-flow-close" ||
+          ev.data.type === "ps5rh-agent-quickstart-close" ||
+          ev.data.type === "ps5rh-dev-pr-close") &&
+        window.parent &&
+        window.parent !== window
+      ) {
+        window.parent.postMessage({ type: "ps5rh-how-it-works-close" }, window.location.origin);
+      }
+    });
+
+    if (isEmbed) {
+      document.body.classList.add("is-embed");
+      const backLink = document.getElementById("back-to-hub-link");
+      if (backLink) backLink.hidden = true;
+      window.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape" && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "ps5rh-how-it-works-close" }, window.location.origin);
+        }
+      });
+    }
+
+    // Initialization from query params & browser preference
+    const paramTheme = (urlParams.get("theme") || "").toLowerCase();
+    if (paramTheme === "dark" || paramTheme === "light") {
+      document.documentElement.dataset.theme = paramTheme;
+    }
+
+    customAccentOverride = sanitizeHexColor(urlParams.get("accent"));
+
+    const paramLang = (urlParams.get("lang") || "").toLowerCase();
+    const storedLang = (() => {
+      try { return (localStorage.getItem("ps5rh_lang") || "").toLowerCase(); } catch (_) { return ""; }
+    })();
+    const autoLang = ((navigator.language || "en").toLowerCase().startsWith("es")) ? "es" : "en";
+    const initialLang = (paramLang === "es" || paramLang === "en")
+      ? paramLang
+      : ((storedLang === "es" || storedLang === "en") ? storedLang : autoLang);
+
+    const initialFlow = normalizeFlow(urlParams.get("flow") || "user");
+
+    currentFlow = initialFlow;
+    setLang(initialLang, paramLang === "es" || paramLang === "en");
+    setFlow(initialFlow, false);
+  </script>
+</body>
+</html>

@@ -47,6 +47,12 @@ ALLOWED_KEYS = frozenset(
         "highlights_es",
         "summary_en",
         "summary_es",
+        "source_platform",
+        "eboot_source",
+        "universal_eboot",
+        "universal_eboot_min_version",
+        "custom_eboot_url",
+        "custom_eboot_sha256",
     }
 )
 
@@ -91,6 +97,8 @@ VALID_FRAMEGEN = frozenset({"off", "fsr3"})
 VALID_HUD_POS = frozenset({"top_right", "top_center", "top_left", "bottom_left", "bottom_right"})
 VALID_STATUS = frozenset({"playable", "wip"})
 VALID_BADGES = frozenset({"60fps", "framegen", "mods", "ffpkg", "builders"})
+VALID_SOURCE_PLATFORMS = frozenset({"SW", "SW2"})
+VALID_EBOOT_SOURCES = frozenset({"universal", "custom"})
 
 # OSI-approved open-source SPDX identifiers accepted for community ports.
 ALLOWED_LICENSES = frozenset(
@@ -268,6 +276,29 @@ def validate_entry_static(
     yt = str(entry.get("youtube_id") or "").strip()
     if yt and not YT_ID_RE.fullmatch(yt):
         errors.append(f"{prefix}: invalid youtube_id {yt!r}")
+
+    if "source_platform" in entry and entry["source_platform"] not in VALID_SOURCE_PLATFORMS:
+        errors.append(f"{prefix}: source_platform must be one of {sorted(VALID_SOURCE_PLATFORMS)}")
+    if "eboot_source" in entry and entry["eboot_source"] not in VALID_EBOOT_SOURCES:
+        errors.append(f"{prefix}: eboot_source must be one of {sorted(VALID_EBOOT_SOURCES)}")
+    if "universal_eboot" in entry:
+        ue = entry["universal_eboot"]
+        if not isinstance(ue, str) or not ue.strip():
+            errors.append(f"{prefix}: universal_eboot must be a non-empty string")
+    if "universal_eboot_min_version" in entry:
+        uev = entry["universal_eboot_min_version"]
+        if not isinstance(uev, str) or not uev.strip():
+            errors.append(f"{prefix}: universal_eboot_min_version must be a non-empty string")
+    if "custom_eboot_url" in entry and entry["custom_eboot_url"] is not None:
+        ceu = str(entry["custom_eboot_url"]).strip()
+        if ceu:
+            if not ceu.startswith("https://"):
+                errors.append(f"{prefix}: custom_eboot_url must be an https:// URL")
+            _scan_text_for_banned(ceu, f"{prefix} ({pid})", errors)
+    if "custom_eboot_sha256" in entry and entry["custom_eboot_sha256"] is not None:
+        ces = str(entry["custom_eboot_sha256"]).strip()
+        if ces and not SHA256_RE.fullmatch(ces):
+            errors.append(f"{prefix}: custom_eboot_sha256 must be a 64-char lowercase hex SHA-256 digest")
 
     # Mandatory headless contract defaults
     if entry["has_gui"] is not False:

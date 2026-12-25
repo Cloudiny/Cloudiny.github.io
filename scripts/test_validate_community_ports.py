@@ -139,6 +139,59 @@ class ValidateCommunityPortsTests(unittest.TestCase):
         self.assertTrue(any("*-linux-x64.AppImage" in e for e in dirty_errs))
         self.assertTrue(any("banned anti-DMCA" in e for e in dirty_errs))
 
+    def test_accepts_universal_eboot_contract_keys(self) -> None:
+        valid_sha = "0123456789abcdef" * 4
+        universal_entry = _valid_entry(
+            source_platform="SW2",
+            eboot_source="universal",
+            universal_eboot="ps5recomphub_nxrt",
+            universal_eboot_min_version="1.0.0",
+        )
+        custom_entry = _valid_entry(
+            id="mariotennis2",
+            title_id="PPSA99502",
+            repo="NikoruDev/mtf2-ps5-recomp",
+            data_slug="mtf2-ps5",
+            source_platform="SW",
+            eboot_source="custom",
+            universal_eboot="custom",
+            universal_eboot_min_version="1.0.0",
+            custom_eboot_url="https://github.com/NikoruDev/mtf2-ps5-recomp/releases/download/v1.0.0/universal-eboot.bin",
+            custom_eboot_sha256=valid_sha,
+        )
+        custom_bundled_entry = _valid_entry(
+            id="mariotennis3",
+            title_id="PPSA99503",
+            repo="NikoruDev/mtf3-ps5-recomp",
+            data_slug="mtf3-ps5",
+            source_platform="SW2",
+            eboot_source="custom",
+            universal_eboot="custom",
+            universal_eboot_min_version="1.0.0",
+            custom_eboot_url="",
+            custom_eboot_sha256="",
+        )
+        self.assertEqual(self._run_static([universal_entry, custom_entry, custom_bundled_entry]), [])
+
+    def test_rejects_invalid_universal_eboot_contract_values(self) -> None:
+        bad_platform = _valid_entry(source_platform="PS4")
+        errs_plat = self._run_static([bad_platform])
+        self.assertTrue(any("source_platform must be one of" in e for e in errs_plat), errs_plat)
+
+        bad_source = _valid_entry(eboot_source="local")
+        errs_src = self._run_static([bad_source])
+        self.assertTrue(any("eboot_source must be one of" in e for e in errs_src), errs_src)
+
+        bad_custom = _valid_entry(
+            eboot_source="custom",
+            universal_eboot="custom",
+            custom_eboot_url="http://insecure.invalid/eboot.bin",
+            custom_eboot_sha256="not-a-sha256",
+        )
+        errs_custom = self._run_static([bad_custom])
+        self.assertTrue(any("custom_eboot_url must be an https://" in e for e in errs_custom), errs_custom)
+        self.assertTrue(any("custom_eboot_sha256 must be a 64-char" in e for e in errs_custom), errs_custom)
+
 
 if __name__ == "__main__":
     unittest.main()
