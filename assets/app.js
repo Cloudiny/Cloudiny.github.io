@@ -19,7 +19,7 @@ const I18N = {
     hero_sub:
       "Open-source static recompilation ports powered by the universal PS5RecompHub (Windows 10/11 & Linux) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
     cta_explore: "Explore All Ports",
-    cta_how_interactive: "How It Works (Interactive)",
+    cta_how_interactive: "How It Works (v1.0.0+ Preview)",
     cta_youtube: "▶ Watch PS5 Footage on YouTube",
     cta_github: "Follow @Cloudiny on GitHub",
     stat_ports: "Native PS5 Ports",
@@ -48,6 +48,29 @@ const I18N = {
     step3_t: "Deploy to PS5 in One Click",
     step3_d:
       "Pack a verified ShadowMountPlus .ffpkg (UFS2) or deploy loose folders straight to your PS5 over passive FTP and play immediately.",
+    flows_eyebrow: "CLEAN-ROOM ARCHITECTURE · EXCALIDRAW PORTAL",
+    flows_preview_badge: "PS5RecompHub v1.0.0+ · Preview",
+    flows_title: "Interactive Architecture & Flows",
+    flows_preview_note: "Applies to PS5RecompHub v1.0.0+ (Coming Soon)",
+    flows_btn_runtimes: "7 Universal Runtimes JSON ↗",
+    flows_btn_contrib: "Port Contract Guide (CONTRIBUTING_PORTS.md) ↗",
+    analogy_1: "Game Dump = Ingredients (Local Only)",
+    analogy_2: "PS5RecompHub = Utensils",
+    analogy_3: "AI Agent = Chef",
+    analogy_4: "JSON & Dump-Free eboot.bin = Recipe",
+    flow1_badge: "FLOW 01 · ON-PS5 PIPELINE",
+    flow1_t: "Cold Build & Fast Update (On-PS5 Pipeline)",
+    flow1_d:
+      "ARM64 Lift → Clang 18 → ld.lld <slug>_code.so → SPIR-V shaders, plus 2–4s Fast Update hot-swap and 0 game code inside eboot.bin.",
+    flow2_badge: "FLOW 02 · AUTOPILOT API v2",
+    flow2_t: "AI Agent API v2 Autopilot Flow",
+    flow2_d:
+      "1-Call discovery & OpenAPI 3.0.3, atomic SHA-256 hot-swap, autopilot test-run loop, surgical FS 403 vault & 423 Human-Playing Guard.",
+    flow3_badge: "FLOW 03 · CLEAN-ROOM PR",
+    flow3_t: "DEV Hardware-Verified PR & Universal Eboots",
+    flow3_d:
+      "7 Universal Runtimes Registry, strict contract validator, ShadowMount+ Title ID collision guard & 5–7 session Proof .zip.",
+    flow_open_cta: "Open Interactive Flow →",
     legal_h: "Legal & Preservation Notice:",
     legal_b:
       "No game binaries, ROMs, RomFS assets, decryption keys, or proprietary firmware are hosted or distributed in any Cloudiny repository or PS5RecompHub release. You must legally own and dump your own copy of each game.",
@@ -87,7 +110,7 @@ const I18N = {
     hero_sub:
       "Ports open-source de recompilación estática impulsados por el PS5RecompHub universal (Windows 10/11 y Linux) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
     cta_explore: "Ver Todos los Ports",
-    cta_how_interactive: "Cómo Funciona (Interactivo)",
+    cta_how_interactive: "Cómo Funciona (v1.0.0+ Preview)",
     cta_youtube: "▶ Ver Gameplay PS5 en YouTube",
     cta_github: "Seguir a @Cloudiny en GitHub",
     stat_ports: "Ports Nativos PS5",
@@ -116,6 +139,29 @@ const I18N = {
     step3_t: "Despliega a tu PS5 en un Clic",
     step3_d:
       "Empaqueta un archivo único ShadowMountPlus .ffpkg (UFS2) verificado o sube las carpetas por FTP pasivo a tu PS5 y juega de inmediato.",
+    flows_eyebrow: "ARQUITECTURA CLEAN-ROOM · PORTAL EXCALIDRAW",
+    flows_preview_badge: "PS5RecompHub v1.0.0+ · Preview",
+    flows_title: "Arquitectura y Flujos Interactivos",
+    flows_preview_note: "Aplica a partir de PS5RecompHub v1.0.0+ (Próximamente)",
+    flows_btn_runtimes: "7 Runtimes Universales JSON ↗",
+    flows_btn_contrib: "Guía del Contrato (CONTRIBUTING_PORTS.md) ↗",
+    analogy_1: "Dump del Juego = Ingredientes (Solo Local)",
+    analogy_2: "PS5RecompHub = Utensilios",
+    analogy_3: "Agente IA = Chef",
+    analogy_4: "JSON y eboot.bin sin Dump = Receta",
+    flow1_badge: "FLUJO 01 · PIPELINE EN PS5",
+    flow1_t: "Cold Build y Fast Update (Pipeline PS5)",
+    flow1_d:
+      "Lift ARM64 → Clang 18 → ld.lld <slug>_code.so → shaders SPIR-V, más hot-swap Fast Update de 2–4s y 0 código del juego en eboot.bin.",
+    flow2_badge: "FLUJO 02 · API AUTOPILOT v2",
+    flow2_t: "Flujo Autopilot para Agente IA v2",
+    flow2_d:
+      "Descubrimiento en 1 llamada y OpenAPI 3.0.3, hot-swap atómico SHA-256, bucle test-run autopilot, FS 403 protegido y guardia 423.",
+    flow3_badge: "FLUJO 03 · PR CLEAN-ROOM",
+    flow3_t: "DEV PR Verificado en Hardware y Eboots Universales",
+    flow3_d:
+      "Registro de 7 Runtimes Universales, validador estricto de contrato, guardia ShadowMount+ de Title ID y Proof .zip de 5–7 sesiones.",
+    flow_open_cta: "Abrir Diagrama Interactivo →",
     legal_h: "Aviso Legal y de Preservación:",
     legal_b:
       "Ningún repositorio o release de PS5RecompHub de Cloudiny incluye binarios de juegos, ROMs, RomFS, llaves de descifrado ni firmware propietario. Debes poseer y extraer tu propia copia legal de cada juego.",

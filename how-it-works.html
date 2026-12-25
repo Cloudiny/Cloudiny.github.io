@@ -503,8 +503,8 @@
         <div class="brand-cluster">
           <div class="brand-row">
             <a id="back-to-hub-link" class="back-hub-link" href="/">&larr; Back to Hub</a>
-            <span class="version-pill">PS5RecompHub v1.0.0</span>
-            <span id="ui-subtitle" class="portal-subtitle">Public Interactive Guide Portal · Static &amp; Offline Ready</span>
+            <span class="version-pill">PS5RecompHub v1.0.0+</span>
+            <span id="ui-subtitle" class="portal-subtitle">Applies to PS5RecompHub v1.0.0 and later · Public Interactive Guide Portal · Static &amp; Offline Ready</span>
           </div>
           <h1 id="ui-title" class="portal-title sketch-font">Interactive How It Works — Architecture, AI Agent Autopilot &amp; DEV Merge PR</h1>
         </div>
@@ -631,9 +631,9 @@
 
     const I18N = {
       en: {
-        docTitle: "PS5RecompHub v1.0.0 — Interactive How It Works Guide Portal",
+        docTitle: "PS5RecompHub v1.0.0+ — Interactive How It Works Guide Portal",
         backToHub: "← Back to Hub",
-        subtitle: "Public Interactive Guide Portal · Static & Offline Ready",
+        subtitle: "Applies to PS5RecompHub v1.0.0 and later · Public Interactive Guide Portal · Static & Offline Ready",
         title: "Interactive How It Works — Architecture, AI Agent Autopilot & DEV Merge PR",
         openStandalone: "Open Standalone ↗",
         themeDark: "Dark",
@@ -666,9 +666,9 @@
         }
       },
       es: {
-        docTitle: "PS5RecompHub v1.0.0 — Portal Interactivo Cómo Funciona",
+        docTitle: "PS5RecompHub v1.0.0+ — Portal Interactivo Cómo Funciona",
         backToHub: "← Volver al Hub",
-        subtitle: "Portal Interactivo Público · 100% Estático y Apto Offline",
+        subtitle: "Aplica a partir de PS5RecompHub v1.0.0 en adelante · Portal Interactivo Público · 100% Estático y Apto Offline",
         title: "Cómo Funciona — Arquitectura, Agente IA Autopilot y Merge PR de Comunidad",
         openStandalone: "Abrir Independiente ↗",
         themeDark: "Oscuro",
@@ -711,11 +711,33 @@
     let customAccentOverride = "";
     let resizeObserver = null;
 
+    const FLOW_HASH_MAP = {
+      user: "#users",
+      agent: "#agent",
+      dev: "#dev"
+    };
+
+    const HASH_ALIAS_MAP = {
+      user: "user",
+      users: "user",
+      "cold-build": "user",
+      "fast-update": "user",
+      agent: "agent",
+      quickstart: "agent",
+      autopilot: "agent",
+      dev: "dev",
+      pr: "dev",
+      merge: "dev"
+    };
+
     function normalizeFlow(raw) {
-      const v = String(raw || "").trim().toLowerCase();
-      if (v === "agent" || v === "quickstart") return "agent";
-      if (v === "dev" || v === "pr" || v === "merge") return "dev";
-      return "user";
+      const v = String(raw || "").trim().replace(/^#/, "").toLowerCase();
+      return HASH_ALIAS_MAP[v] || "user";
+    }
+
+    function flowFromHash(hashStr) {
+      const v = String(hashStr || "").trim().replace(/^#/, "").toLowerCase();
+      return HASH_ALIAS_MAP[v] || "";
     }
 
     function sanitizeHexColor(raw) {
@@ -846,11 +868,14 @@
       }
     }
 
-    function updateUrlQuery() {
+    function updateUrlQuery(updateHash = true) {
       try {
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.set("flow", currentFlow);
         nextUrl.searchParams.set("lang", currentLang);
+        if (updateHash) {
+          nextUrl.hash = FLOW_HASH_MAP[currentFlow] || "#users";
+        }
         window.history.replaceState(null, "", nextUrl.toString());
       } catch (_) {}
     }
@@ -875,7 +900,7 @@
       }
 
       if (updateHistory) {
-        updateUrlQuery();
+        updateUrlQuery(true);
       }
     }
 
@@ -918,7 +943,7 @@
       updateThemeButton();
       updateStandaloneLink();
       syncStateToActiveIframe(true);
-      updateUrlQuery();
+      updateUrlQuery(false);
     }
 
     function setTheme(theme) {
@@ -1026,7 +1051,16 @@
       ? paramLang
       : ((storedLang === "es" || storedLang === "en") ? storedLang : autoLang);
 
-    const initialFlow = normalizeFlow(urlParams.get("flow") || "user");
+    const hashFlow = flowFromHash(window.location.hash);
+    const initialFlow = hashFlow || normalizeFlow(urlParams.get("flow") || "user");
+
+    window.addEventListener("hashchange", () => {
+      const nextFromHash = flowFromHash(window.location.hash);
+      if (nextFromHash && nextFromHash !== currentFlow) {
+        initialModeOverride = "";
+        setFlow(nextFromHash, false);
+      }
+    });
 
     currentFlow = initialFlow;
     setLang(initialLang, paramLang === "es" || paramLang === "en");

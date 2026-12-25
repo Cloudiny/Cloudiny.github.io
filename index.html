@@ -78,7 +78,7 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#ports" data-i18n="cta_explore">Explore All Ports</a>
-          <a class="btn btn-gold" href="./how-it-works.html" data-i18n="cta_how_interactive">How It Works (Interactive)</a>
+          <a class="btn btn-gold" href="./how-it-works.html" data-i18n="cta_how_interactive">How It Works (v1.0.0+ Preview)</a>
           <a class="btn btn-ghost" href="https://www.youtube.com/@Cloudiny-recomps" target="_blank" rel="noopener noreferrer" data-i18n="cta_youtube">▶ Watch PS5 Footage on YouTube</a>
           <a class="btn btn-ghost" href="https://github.com/Cloudiny" target="_blank" rel="noopener noreferrer" data-i18n="cta_github">Follow @Cloudiny on GitHub</a>
         </div>
@@ -197,6 +197,62 @@
             <h3 data-i18n="step3_t">Deploy to PS5 in One Click</h3>
             <p data-i18n="step3_d">Pack a verified ShadowMountPlus .ffpkg (UFS2) or deploy loose folders straight to your PS5 over passive FTP and play immediately.</p>
           </article>
+        </div>
+
+        <div class="flows-showcase" id="interactive-flows">
+          <div class="flows-showcase-head">
+            <div>
+              <div class="flows-eyebrow-row">
+                <p class="eyebrow" data-i18n="flows_eyebrow">CLEAN-ROOM ARCHITECTURE · EXCALIDRAW PORTAL</p>
+                <span class="flows-preview-badge" data-i18n="flows_preview_badge">PS5RecompHub v1.0.0+ · Preview</span>
+              </div>
+              <h3 class="flows-showcase-title" data-i18n="flows_title">Interactive Architecture &amp; Flows</h3>
+              <p class="flows-preview-note" data-i18n="flows_preview_note">Applies to PS5RecompHub v1.0.0+ (Coming Soon)</p>
+            </div>
+            <div class="flows-showcase-links">
+              <a class="btn btn-ghost flows-ref-btn" href="./data/universal_eboots.json" target="_blank" rel="noopener noreferrer" data-i18n="flows_btn_runtimes">7 Universal Runtimes JSON ↗</a>
+              <a class="btn btn-ghost flows-ref-btn" href="https://github.com/Cloudiny/Cloudiny.github.io/blob/main/CONTRIBUTING_PORTS.md" target="_blank" rel="noopener noreferrer" data-i18n="flows_btn_contrib">Port Contract Guide (CONTRIBUTING_PORTS.md) ↗</a>
+            </div>
+          </div>
+
+          <div class="kitchen-analogy-strip" role="note" aria-label="Clean-Room Kitchen Analogy">
+            <span class="kitchen-pill is-ingredients"><span class="kitchen-dot" aria-hidden="true"></span><span data-i18n="analogy_1">Game Dump = Ingredients (Local Only)</span></span>
+            <span class="kitchen-pill is-utensils"><span class="kitchen-dot" aria-hidden="true"></span><span data-i18n="analogy_2">PS5RecompHub = Utensils</span></span>
+            <span class="kitchen-pill is-chef"><span class="kitchen-dot" aria-hidden="true"></span><span data-i18n="analogy_3">AI Agent = Chef</span></span>
+            <span class="kitchen-pill is-recipe"><span class="kitchen-dot" aria-hidden="true"></span><span data-i18n="analogy_4">JSON &amp; Dump-Free eboot.bin = Recipe</span></span>
+          </div>
+
+          <div class="flows-showcase-grid">
+            <a class="flow-showcase-card is-user" href="./how-it-works.html#users">
+              <div class="flow-card-top">
+                <span class="flow-card-badge" data-i18n="flow1_badge">FLOW 01 · ON-PS5 PIPELINE</span>
+                <span class="flow-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h4 data-i18n="flow1_t">Cold Build &amp; Fast Update (On-PS5 Pipeline)</h4>
+              <p data-i18n="flow1_d">ARM64 Lift → Clang 18 → ld.lld &lt;slug&gt;_code.so → SPIR-V shaders, plus 2–4s Fast Update hot-swap and 0 game code inside eboot.bin.</p>
+              <span class="flow-card-cta" data-i18n="flow_open_cta">Open Interactive Flow →</span>
+            </a>
+
+            <a class="flow-showcase-card is-agent" href="./how-it-works.html#agent">
+              <div class="flow-card-top">
+                <span class="flow-card-badge" data-i18n="flow2_badge">FLOW 02 · AUTOPILOT API v2</span>
+                <span class="flow-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h4 data-i18n="flow2_t">AI Agent API v2 Autopilot Flow</h4>
+              <p data-i18n="flow2_d">1-Call discovery &amp; OpenAPI 3.0.3, atomic SHA-256 hot-swap, autopilot test-run loop, surgical FS 403 vault &amp; 423 Human-Playing Guard.</p>
+              <span class="flow-card-cta" data-i18n="flow_open_cta">Open Interactive Flow →</span>
+            </a>
+
+            <a class="flow-showcase-card is-dev" href="./how-it-works.html#dev">
+              <div class="flow-card-top">
+                <span class="flow-card-badge" data-i18n="flow3_badge">FLOW 03 · CLEAN-ROOM PR</span>
+                <span class="flow-card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h4 data-i18n="flow3_t">DEV Hardware-Verified PR &amp; Universal Eboots</h4>
+              <p data-i18n="flow3_d">7 Universal Runtimes Registry, strict contract validator, ShadowMount+ Title ID collision guard &amp; 5–7 session Proof .zip.</p>
+              <span class="flow-card-cta" data-i18n="flow_open_cta">Open Interactive Flow →</span>
+            </a>
+          </div>
         </div>
 
         <div class="legal-box">
