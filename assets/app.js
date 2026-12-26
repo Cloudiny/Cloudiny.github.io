@@ -3,21 +3,21 @@ const I18N = {
     nav_hub: "Desktop Hub",
     nav_ports: "Ports",
     nav_how: "How It Works",
-    hub_eyebrow: "UNIVERSAL DESKTOP LAUNCHER · WINDOWS 10/11 & LINUX",
+    hub_eyebrow: "UNIVERSAL ON-CONSOLE LAUNCHER · PS5 NATIVE (NO PC REQUIRED)",
     hub_desc:
-      "One unified frameless 5-card 3D Carousel & Grid workspace for every Cloudiny PS5 Static Recompilation — complete with contract-driven auto-configured builds, smart Fast Update guidance, 1-click PS5 FTP deploy, PC Switch emulator save auto-import (Eden, Ryujinx, Citron, Yuzu & more) with real PS5 usernames, GameBanana Mods, Environment Doctor, and 1-click in-app self-updates. On Windows 10/11, install the shared offline WSL2 + ps5-kit bundle once (future updates apply as a ~450 KB patch); on Linux, run natively (~1.3 MB AppImage).",
-    hub_pill_win: "Windows 10/11 · Shared WSL2 + ps5-kit",
-    hub_pill_lin: "Linux Native · 1.3 MB AppImage",
-    hub_pill_sync: "Fast Updates · Emulator Save Import · 1-Click Self-Update",
-    hub_dl_win: "⬇ Windows 10/11 Hub (.zip)",
-    hub_dl_lin: "⬇ Linux Hub (.AppImage)",
+      "One unified frameless 5-card 3D Carousel & Grid workspace running 100% natively on PlayStation 5 — featuring on-console ARM64 lifting & Clang 18 compilation, Fast Update eboot.bin hot-swap in seconds (saves & RomFS untouched), universal dump-free eboot.bin runtimes, GameBanana Mods, per-user PS5 saves, and 1-click self-updates.",
+    hub_pill_onps5: "100% On-Console PS5 Build (No PC)",
+    hub_pill_fast: "Fast Update eboot.bin Hot-Swap",
+    hub_pill_sync: "Universal Runtimes · GameBanana Mods · Save Manager",
+    hub_dl_guide: "Interactive Architecture Guide →",
+    hub_dl_runtimes: "7 Universal Runtimes JSON ↗",
     hub_repo: "GitHub / Releases ↗",
-    hub_shot_badge: "3D Collector Carousel · Windows 10/11 & Linux",
+    hub_shot_badge: "3D Collector Carousel · Native PS5 Hardware",
     hero_eyebrow: "NATIVE X86_64-SIE-PS5 · MESA RADV VULKAN 1.4 · ZERO EMULATION",
     hero_title_1: "Native PlayStation 5",
     hero_title_2: "Static Recompilations",
     hero_sub:
-      "Open-source static recompilation ports powered by the universal PS5RecompHub (Windows 10/11 & Linux) engineered for real PlayStation 5 hardware — featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and all-in-one ShadowMountPlus .ffpkg packaging.",
+      "Open-source static recompilation ports powered by PS5RecompHub v1.0.0 — 100% on-console PS5 builds engineered for real PlayStation 5 hardware, featuring offline SPIR-V shader caches, native Control Decks, DualSense prompts, and Fast Update eboot.bin hot-swap.",
     cta_explore: "Explore All Ports",
     cta_how_interactive: "How It Works (v1.0.0+ Preview)",
     cta_youtube: "▶ Watch PS5 Footage on YouTube",
@@ -25,7 +25,7 @@ const I18N = {
     stat_ports: "Native PS5 Ports",
     stat_stars: "GitHub Stars",
     stat_res: "HDMI Vulkan Output",
-    stat_pkg: "All-in-One UFS2",
+    stat_pkg: "On-PS5 RecompHub",
     cat_eyebrow: "COMPATIBILITY & RELEASES",
     cat_title: "PS5 Port Catalog",
     search_ph: "Search title, PPSA, or author...",
@@ -36,18 +36,18 @@ const I18N = {
     f_60fps: "60 FPS Native",
     f_fg: "FrameGen / 120Hz",
     f_mods: "GameBanana Mods",
-    f_ffpkg: "All-in-One .ffpkg",
+    f_lsfg: "⚡ LSFG Supported",
     how_eyebrow: "ZERO COPYRIGHTED ASSETS · USER-OWNED DUMPS ONLY",
-    how_title: "How PS5RecompHub Works",
-    step1_t: "Download PS5RecompHub",
+    how_title: "How PS5RecompHub v1.0.0 Works",
+    step1_t: "Launch PS5RecompHub on PS5",
     step1_d:
-      "Grab the universal PS5RecompHub for Windows 10/11 (.zip with shared WSL2 + ps5-kit) or Linux (.AppImage). It downloads and runs each port's headless engine automatically with zero manual toolchain setup.",
+      "Open PS5RecompHub v1.0.0 directly on your PlayStation 5 — 100% on-console PS5 build with zero PC, zero external builder, and zero manual toolchain setup.",
     step2_t: "Point to Your Legal Dump",
     step2_d:
-      "Select your decrypted game folder or .nup/.nx container. PS5RecompHub lifts the binary to native x86_64-sie-ps5, pre-compiles offline SPIR-V shaders, and optionally stages DualSense prompts & GameBanana mods.",
-    step3_t: "Deploy to PS5 in One Click",
+      "Select your decrypted game folder or .nup/.nx container on console. PS5RecompHub lifts ARM64 code to native x86_64-sie-ps5 via Clang 18 + ld.lld and pre-compiles offline SPIR-V shaders.",
+    step3_t: "Play & Fast Update in Seconds",
     step3_d:
-      "Pack a verified ShadowMountPlus .ffpkg (UFS2) or deploy loose folders straight to your PS5 over passive FTP and play immediately.",
+      "Boot straight into native gameplay with DualSense prompts and GameBanana mods, and apply updates via Fast Update eboot.bin hot-swap in seconds (saves & RomFS untouched).",
     flows_eyebrow: "CLEAN-ROOM ARCHITECTURE · EXCALIDRAW PORTAL",
     flows_preview_badge: "PS5RecompHub v1.0.0+ · Preview",
     flows_title: "Interactive Architecture & Flows",
@@ -96,21 +96,21 @@ const I18N = {
     nav_hub: "Desktop Hub",
     nav_ports: "Ports",
     nav_how: "Cómo Funciona",
-    hub_eyebrow: "HUB UNIVERSAL DE ESCRITORIO · WINDOWS 10/11 Y LINUX",
+    hub_eyebrow: "LANZADOR UNIVERSAL EN CONSOLA · PS5 NATIVO (SIN PC)",
     hub_desc:
-      "Un solo espacio unificado con Carrusel 3D de 5 tarjetas y Cuadrícula para todas las recompilaciones estáticas de PS5 de Cloudiny — con builds autoconfigurados por contrato, guía inteligente de Fast Updates, deploy FTP a PS5 en 1 clic, importación automática de saves de emuladores PC (Eden, Ryujinx, Citron, Yuzu y más) con nombres reales de usuario PS5, Mods de GameBanana, Environment Doctor y auto-update en 1 clic. En Windows 10/11 instala el paquete offline WSL2 + ps5-kit una sola vez (updates futuros pesan ~450 KB); en Linux corre nativo (~1.3 MB AppImage).",
-    hub_pill_win: "Windows 10/11 · WSL2 + ps5-kit Compartido",
-    hub_pill_lin: "Linux Nativo · 1.3 MB AppImage",
-    hub_pill_sync: "Fast Updates · Importador de Saves · Auto-Update en 1 Clic",
-    hub_dl_win: "⬇ Hub Windows 10/11 (.zip)",
-    hub_dl_lin: "⬇ Hub Linux (.AppImage)",
+      "Un espacio unificado con Carrusel 3D de 5 tarjetas y Cuadrícula ejecutándose 100% nativo en PlayStation 5 — con lifting ARM64 y compilación Clang 18 en consola, Fast Update de eboot.bin en segundos (saves y RomFS intactos), runtimes universales sin dump, Mods de GameBanana, saves por usuario PS5 y auto-update en 1 clic.",
+    hub_pill_onps5: "Compilación 100% en PS5 (Sin PC)",
+    hub_pill_fast: "Fast Update Hot-Swap de eboot.bin",
+    hub_pill_sync: "Runtimes Universales · Mods GameBanana · Gestor de Saves",
+    hub_dl_guide: "Guía Interactiva de Arquitectura →",
+    hub_dl_runtimes: "7 Runtimes Universales JSON ↗",
     hub_repo: "GitHub / Releases ↗",
-    hub_shot_badge: "Carrusel 3D · Windows 10/11 y Linux",
+    hub_shot_badge: "Carrusel 3D · Hardware PS5 Nativo",
     hero_eyebrow: "X86_64-SIE-PS5 NATIVO · MESA RADV VULKAN 1.4 · CERO EMULACIÓN",
     hero_title_1: "Recompilaciones Estáticas",
     hero_title_2: "Nativas para PlayStation 5",
     hero_sub:
-      "Ports open-source de recompilación estática impulsados por el PS5RecompHub universal (Windows 10/11 y Linux) diseñados para hardware real de PlayStation 5 — con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y empaquetado ShadowMountPlus .ffpkg.",
+      "Ports open-source de recompilación estática impulsados por PS5RecompHub v1.0.0 — compilación 100% en consola PS5 para hardware real de PlayStation 5, con caché de shaders SPIR-V offline, Control Deck nativo, botones DualSense y Fast Update de eboot.bin.",
     cta_explore: "Ver Todos los Ports",
     cta_how_interactive: "Cómo Funciona (v1.0.0+ Preview)",
     cta_youtube: "▶ Ver Gameplay PS5 en YouTube",
@@ -118,7 +118,7 @@ const I18N = {
     stat_ports: "Ports Nativos PS5",
     stat_stars: "Estrellas en GitHub",
     stat_res: "Salida HDMI Vulkan",
-    stat_pkg: "Todo-en-Uno UFS2",
+    stat_pkg: "RecompHub en PS5",
     cat_eyebrow: "COMPATIBILIDAD Y DESCARGAS",
     cat_title: "Catálogo de Ports PS5",
     search_ph: "Buscar juego, PPSA o autor...",
@@ -129,18 +129,18 @@ const I18N = {
     f_60fps: "60 FPS Nativo",
     f_fg: "FrameGen / 120Hz",
     f_mods: "Mods GameBanana",
-    f_ffpkg: "Todo-en-Uno .ffpkg",
+    f_lsfg: "⚡ LSFG Soportado",
     how_eyebrow: "CERO ARCHIVOS CON COPYRIGHT · SOLO DUMPS PROPIOS",
-    how_title: "Cómo Funciona PS5RecompHub",
-    step1_t: "Descarga PS5RecompHub",
+    how_title: "Cómo Funciona PS5RecompHub v1.0.0",
+    step1_t: "Abre PS5RecompHub en tu PS5",
     step1_d:
-      "Baja el PS5RecompHub universal para Windows 10/11 (.zip con WSL2 + ps5-kit compartido) o Linux (.AppImage). Descarga y ejecuta automáticamente el motor headless de cada port sin configurar compiladores.",
+      "Inicia PS5RecompHub v1.0.0 directamente en tu PlayStation 5 — compilación 100% en consola sin PC, sin compiladores externos ni configuración manual.",
     step2_t: "Selecciona tu Dump Legal",
     step2_d:
-      "Apunta a tu carpeta descifrada o contenedor .nup/.nx del juego. PS5RecompHub compila el binario nativo x86_64-sie-ps5, precompila los shaders SPIR-V offline y prepara botones DualSense y mods de GameBanana.",
-    step3_t: "Despliega a tu PS5 en un Clic",
+      "Apunta a tu carpeta descifrada o contenedor .nup/.nx en consola. PS5RecompHub levanta el código ARM64 a x86_64-sie-ps5 nativo con Clang 18 + ld.lld y precompila shaders SPIR-V offline.",
+    step3_t: "Juega y Haz Fast Update en Segundos",
     step3_d:
-      "Empaqueta un archivo único ShadowMountPlus .ffpkg (UFS2) verificado o sube las carpetas por FTP pasivo a tu PS5 y juega de inmediato.",
+      "Arranca al instante con botones DualSense y mods GameBanana, y aplica mejoras mediante Fast Update de eboot.bin en segundos (sin tocar saves ni RomFS).",
     flows_eyebrow: "ARQUITECTURA CLEAN-ROOM · PORTAL EXCALIDRAW",
     flows_preview_badge: "PS5RecompHub v1.0.0+ · Preview",
     flows_title: "Arquitectura y Flujos Interactivos",
@@ -296,10 +296,12 @@ function renderPorts() {
   const filtered = state.ports.filter((p) => {
     if (state.filter === "official" && p.tier === "community") return false;
     if (state.filter === "community" && p.tier !== "community") return false;
+    if (state.filter === "lsfg" && !LSFG_SUPPORTED_PORTS.has(String(p.id || "").toLowerCase())) return false;
     if (
       state.filter !== "all" &&
       state.filter !== "official" &&
       state.filter !== "community" &&
+      state.filter !== "lsfg" &&
       !(p.badges || []).includes(state.filter)
     ) {
       return false;
@@ -399,7 +401,6 @@ function renderPorts() {
               <span class="spec-chip">${escapeHtml(p.fps)}</span>
               ${LSFG_SUPPORTED_PORTS.has(String(p.id || "").toLowerCase()) ? `<span class="spec-chip spec-chip-lsfg" title="${escapeHtml(t("lsfg_tip"))}">⚡ ${escapeHtml(t("lsfg_badge"))}</span>` : ""}
               ${(p.badges || []).includes("mods") ? `<span class="spec-chip">GameBanana Mods</span>` : ""}
-              ${(p.badges || []).includes("ffpkg") ? `<span class="spec-chip">.ffpkg UFS2</span>` : ""}
             </div>
             <p class="card-summary">${escapeHtml(summary)}</p>
             <ul class="card-list">
@@ -532,7 +533,7 @@ async function init() {
     renderPorts();
   });
 
-  const res = await fetch("data/ports.json?v=10", { cache: "no-cache" });
+  const res = await fetch("data/ports.json?v=11", { cache: "no-cache" });
   const officialRaw = await res.json();
   const official = (Array.isArray(officialRaw) ? officialRaw : []).map((p) => ({
     ...p,
