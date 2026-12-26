@@ -88,7 +88,9 @@ const I18N = {
     empty_community_msg: "No community ports published yet — submit yours via Pull Request!",
     origin_official: "Official · by Cloudiny",
     origin_community: "Community · by @{author}",
-    origin_community_note: "Third-party maintained"
+    origin_community_note: "Third-party maintained",
+    lsfg_badge: "LSFG Supported",
+    lsfg_tip: "Lossless Scaling Frame Generation (Adaptive 60 Hz)"
   },
   es: {
     nav_hub: "Desktop Hub",
@@ -179,9 +181,22 @@ const I18N = {
     empty_community_msg: "Aún no hay ports comunitarios publicados — ¡envía el tuyo por Pull Request!",
     origin_official: "Oficial · por Cloudiny",
     origin_community: "Comunidad · por @{author}",
-    origin_community_note: "Mantenido por terceros"
+    origin_community_note: "Mantenido por terceros",
+    lsfg_badge: "LSFG Soportado",
+    lsfg_tip: "Lossless Scaling Frame Generation (60 Hz Adaptativo)"
   }
 };
+
+const LSFG_SUPPORTED_PORTS = new Set([
+  "dkb",
+  "totk",
+  "hwai",
+  "fefw",
+  "xc3n2",
+  "m4b",
+  "bayo2",
+  "orbitals"
+]);
 
 const IS_CODEBERG_HOST =
   typeof window !== "undefined" &&
@@ -290,7 +305,8 @@ function renderPorts() {
       return false;
     }
     if (!q) return true;
-    const hay = `${p.name} ${p.title_id} ${p.series} ${p.author || "Cloudiny"} ${p.resolution} ${p.fps} ${p.summary_en || ""} ${p.summary_es || ""}`.toLowerCase();
+    const lsfgTag = LSFG_SUPPORTED_PORTS.has(String(p.id || "").toLowerCase()) ? " lsfg lossless" : "";
+    const hay = `${p.name} ${p.title_id} ${p.series} ${p.author || "Cloudiny"} ${p.resolution} ${p.fps} ${p.summary_en || ""} ${p.summary_es || ""}${lsfgTag}`.toLowerCase();
     return hay.includes(q);
   });
 
@@ -381,6 +397,7 @@ function renderPorts() {
             <div class="spec-row">
               <span class="spec-chip">${escapeHtml(p.resolution)}</span>
               <span class="spec-chip">${escapeHtml(p.fps)}</span>
+              ${LSFG_SUPPORTED_PORTS.has(String(p.id || "").toLowerCase()) ? `<span class="spec-chip spec-chip-lsfg" title="${escapeHtml(t("lsfg_tip"))}">⚡ ${escapeHtml(t("lsfg_badge"))}</span>` : ""}
               ${(p.badges || []).includes("mods") ? `<span class="spec-chip">GameBanana Mods</span>` : ""}
               ${(p.badges || []).includes("ffpkg") ? `<span class="spec-chip">.ffpkg UFS2</span>` : ""}
             </div>
@@ -515,7 +532,7 @@ async function init() {
     renderPorts();
   });
 
-  const res = await fetch("data/ports.json?v=9", { cache: "no-cache" });
+  const res = await fetch("data/ports.json?v=10", { cache: "no-cache" });
   const officialRaw = await res.json();
   const official = (Array.isArray(officialRaw) ? officialRaw : []).map((p) => ({
     ...p,

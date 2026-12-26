@@ -328,6 +328,14 @@ body {
   border: 1px solid rgba(75, 168, 255, 0.3);
   color: #cfe4ff;
 }
+.spec-chip-lsfg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(16, 185, 129, 0.18));
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #a5f3fc;
+}
 .card-summary { font-size: 13.5px; color: var(--muted); }
 .card-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #c7d9f2; }
 .card-list li { padding-left: 16px; position: relative; }

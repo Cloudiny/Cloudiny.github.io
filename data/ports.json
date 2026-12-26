@@ -551,9 +551,9 @@
     "supports_fps_hud": true,
     "supports_hud_position": true,
     "status": "playable",
-    "resolution": "1440p / 4K FSR3",
-    "fps": "60 FPS Native",
-    "youtube_id": "MXZA_J6WX7M",
+    "resolution": "4K Native / FSR",
+    "fps": "60 FPS (LSFG Adaptive 60 Hz)",
+    "youtube_id": "FezQ-BIBi0M",
     "accent": "#eab308",
     "accent2": "#22c55e",
     "badges": [
@@ -563,21 +563,21 @@
       "builders"
     ],
     "highlights_en": [
-      "PS5 Fat/Slim verified: 1440p FSR 3.1 Quality @ locked 60 FPS (59.9 avg, Frame Gen OFF)",
-      "4K (3840x2160) FSR 3.1 Quality @ 45–60 FPS (~55 avg) native + optional 2x FrameGen",
+      "PS5 Fat/Slim verified: 4K Native / FSR @ 60 FPS (LSFG Adaptive 60 Hz) & 1440p locked 60 FPS",
+      "4K (3840x2160) FSR 3.1 Quality @ 45–60 FPS (~55 avg) native + Lossless Scaling Adaptive 60 Hz",
       "Zen 2 CCX-pinned 4-thread RADV replay, AVX2 memcmp, RDTSC clock & piecewise-DM heap guard",
       "Zero-stall shader cache, DualSense prompts, per-user PS5 saves & ShadowMountPlus .ffpkg",
       "Headless Linux AppImage + universal PS5RecompHub with Fast Update (--eboot-only)"
     ],
     "highlights_es": [
-      "Verificado en PS5 Fat/Slim: 1440p FSR 3.1 Quality a 60 FPS clavados (59.9 avg, sin FrameGen)",
-      "4K (3840x2160) FSR 3.1 Quality a 45–60 FPS (~55 avg) nativos + FrameGen 2x opcional",
+      "Verificado en PS5 Fat/Slim: 4K Nativo / FSR a 60 FPS (LSFG Adaptive 60 Hz) y 1440p a 60 FPS clavados",
+      "4K (3840x2160) FSR 3.1 Quality a 45–60 FPS (~55 avg) nativos + Lossless Scaling Adaptive 60 Hz",
       "Replay RADV 4 hilos con afinidad Zen 2 CCX, memcmp AVX2, reloj RDTSC y heap guard DM",
       "Shaders sin tirones, botones DualSense, saves aislados por usuario PS5 y .ffpkg",
       "AppImage Linux headless + PS5RecompHub universal con Fast Update (--eboot-only)"
     ],
-    "summary_en": "Flagship PS5 Fat/Slim static recompilation of Donkey Kong Bananza running at locked 60 FPS in 1440p FSR 3.1 Quality (Frame Gen OFF) and ~55 FPS native in 4K FSR 3.1 Quality.",
-    "summary_es": "Port insignia de recompilación estática de Donkey Kong Bananza en PS5 Fat/Slim a 60 FPS clavados en 1440p FSR 3.1 Quality (sin FrameGen) y ~55 FPS nativos en 4K FSR 3.1 Quality.",
+    "summary_en": "Flagship PS5 Fat/Slim static recompilation of Donkey Kong Bananza running at 4K Native / FSR @ 60 FPS (LSFG Adaptive 60 Hz) and locked 60 FPS in 1440p FSR 3.1 Quality.",
+    "summary_es": "Port insignia de recompilación estática de Donkey Kong Bananza en PS5 Fat/Slim a 4K Nativo / FSR y 60 FPS (LSFG Adaptive 60 Hz), y 60 FPS clavados en 1440p FSR 3.1 Quality.",
     "source_platform": "SW2",
     "eboot_source": "universal",
     "universal_eboot": "ps5recomphub_las",
@@ -604,8 +604,9 @@
     "supports_fps_hud": true,
     "supports_hud_position": true,
     "status": "playable",
-    "resolution": "1440p / 4K Native",
-    "fps": "60 FPS Native",
+    "resolution": "4K Native / FSR",
+    "fps": "60 FPS (LSFG Adaptive 60 Hz)",
+    "youtube_id": "7oidBkCIk_M",
     "accent": "#10b981",
     "accent2": "#fbbf24",
     "badges": [
@@ -615,21 +616,21 @@
       "builders"
     ],
     "highlights_en": [
-      "True 4K Native (3840x2160) & 1440p @ locked 60 FPS on PS5 (no FrameGen required)",
+      "4K Native / FSR (3840x2160) & 1440p @ 60 FPS (LSFG Adaptive 60 Hz) on PS5",
       "Minimalist PS5 menu + Zonai 5-direction FPS HUD (L3+R3 4-state cycle) & auto PS5 language",
       "38 custom PS5 Trophies & full DualSense gyro/rumble integration",
       "Built-in GameBanana Mod Browser & native unencrypted .nup/.nx container support",
       "Headless Linux AppImage + universal PS5RecompHub with Fast Update (--eboot-only)"
     ],
     "highlights_es": [
-      "4K Nativo real (3840x2160) y 1440p a 60 FPS clavados en PS5 (sin FrameGen)",
+      "4K Nativo / FSR (3840x2160) y 1440p a 60 FPS (LSFG Adaptive 60 Hz) en PS5",
       "Menú PS5 minimalista + HUD Zonai en 5 direcciones (ciclo L3+R3) e idioma automático PS5",
       "38 trofeos personalizados de PS5 e integración completa DualSense (giroscopio y vibración)",
       "Explorador de Mods GameBanana y soporte nativo para contenedores .nup / .nx desencriptados",
       "AppImage Linux headless + PS5RecompHub universal con Fast Update (--eboot-only)"
     ],
-    "summary_en": "Flagship native PS5 static recompilation of Tears of the Kingdom running at true 4K Native / 1440p @ 60 FPS with Zonai 5-direction HUD, 38 PS5 trophies, and GameBanana mods.",
-    "summary_es": "Port insignia nativo para PS5 de Tears of the Kingdom a 4K Nativo / 1440p y 60 FPS clavados, con HUD Zonai en 5 direcciones, 38 trofeos de PS5 y mods de GameBanana.",
+    "summary_en": "Flagship native PS5 static recompilation of Tears of the Kingdom running at 4K Native / FSR @ 60 FPS (LSFG Adaptive 60 Hz) with Zonai 5-direction HUD, 38 PS5 trophies, and GameBanana mods.",
+    "summary_es": "Port insignia nativo para PS5 de Tears of the Kingdom a 4K Nativo / FSR y 60 FPS (LSFG Adaptive 60 Hz), con HUD Zonai en 5 direcciones, 38 trofeos de PS5 y mods de GameBanana.",
     "source_platform": "SW",
     "eboot_source": "universal",
     "universal_eboot": "ps5recomphub_las",
