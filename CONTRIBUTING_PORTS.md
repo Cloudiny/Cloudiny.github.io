@@ -25,13 +25,13 @@ Every Pull Request is automatically checked by CI (`validate-ports.yml`) against
    - If you also mirror your releases on Codeberg, set `"fallback_repo": "owner/repo"` (which is also audited by the same anti-DMCA & SHA-256 validator) so `PS5RecompHub` can fall back automatically if GitHub is unreachable.
 7. **Bundled Hub Software & New Dependencies:**
    - `PS5RecompHub` bundles `clang-20`/`lld-20`, `gcc-13`/`g++-13`, `make`, `ninja`, `ps5-kit-v1`, `glslang-tools`, `libvulkan-dev`, `libopus-dev`, `glslang-dev`, `libshaderc-dev`, `libvulkan-memory-allocator-dev`, `.NET 10.0` (`dotnet`), `zstd`, `p7zip-full`, and Python 3.12 (`capstone`, `lz4`, `numpy`, `Pillow`).
-   - **If your port requires ANY new dependency or tool not included in the Hub**, you **MUST** open an issue on [`Cloudiny/ps5-recomp-windows`](https://github.com/Cloudiny/ps5-recomp-windows/issues) first so it can be reviewed and added to the shared runtime before your PR is merged.
+   - **If your port requires ANY new dependency or tool not included in the Hub**, you **MUST** open an issue on [`Cloudiny/ps5-recomp-windows`](https://github.com/Cloudiny/ps5-recomp-windows/issues) first so it can be reviewed and added to the Hub toolchain before your PR is merged.
 
 ---
 
-## PS5RecompHub v1.0.0 Expanded Port & Universal `eboot.bin` Contract
+## PS5RecompHub v1.0.0 Expanded Port & Clean `eboot.bin` Contract
 
-Starting with **PS5RecompHub v1.0.0** (both Desktop Hub and native PS5 `RecompHubNative`), every port repository (`port_config.json`) and catalog entry declares its exact author, media proof, scaling contract, RomFS layout, and universal `eboot.bin` runtime so the web catalog, desktop Hub, and native PS5 Hub enforce one consistent contract:
+Starting with **PS5RecompHub v1.0.0** (both Desktop Hub and native PS5 `RecompHubNative`), every port repository (`port_config.json`) and catalog entry declares its exact author, media proof, scaling contract, RomFS layout, and dedicated clean `eboot.bin` runtime profile (`~20–33 MiB`, 0 game bytes, custom per-game PS5 menu & LSFG, Ed25519-signed) so the web catalog, desktop Hub, and native PS5 Hub enforce one consistent contract:
 
 | Field | Required | Values / Format | Description |
 |---|---|---|---|
@@ -39,10 +39,10 @@ Starting with **PS5RecompHub v1.0.0** (both Desktop Hub and native PS5 `RecompHu
 | `repo` | **Yes** | `"owner/repo"` | Public GitHub repository (cannot be under `Cloudiny/` for community ports). |
 | `youtube_id` | **Playable: Yes** | 11-char `[A-Za-z0-9_-]{11}` | Real PS5 gameplay video ID. Required for `"status": "playable"` community ports; format-checked whenever provided. |
 | `source_platform` | **Yes** | `"SW"` or `"SW2"` | Source console generation (`"SW"` = Switch 1, `"SW2"` = Switch 2). |
-| `eboot_source` | **Yes** | `"universal"` or `"custom"` | `"universal"` selects a shared dump-free PS5RecompHub universal `eboot.bin` runtime; `"custom"` indicates the port provides its own custom or merged universal `eboot.bin`. |
-| `universal_eboot` | **Yes** | `"ps5recomphub_*"` or `"custom"` | Exact neutral universal runtime ID from `data/universal_eboots.json` when `eboot_source` is `"universal"`, or `"custom"` when `eboot_source` is `"custom"`. |
-| `universal_eboot_min_version` | Optional | `"1.0.0"` | Minimum compatible PS5RecompHub Universal `eboot.bin` contract version (`X.Y.Z`). |
-| `custom_eboot_url` | **Yes (`custom`)** | `"https://..."` | Direct HTTPS release asset URL for a dump-free custom/merged universal `eboot.bin`. |
+| `eboot_source` | **Yes** | `"universal"` or `"custom"` | `"universal"` selects a clean dump-free PS5RecompHub runtime profile from `data/universal_eboots.json`; `"custom"` indicates the port ships its own dedicated clean `eboot.bin` (`~20–33 MiB`, 0 game bytes, custom PS5 menu & LSFG, Ed25519-signed). |
+| `universal_eboot` | **Yes** | `"ps5recomphub_*"` or `"custom"` | Exact clean runtime profile ID from `data/universal_eboots.json` when `eboot_source` is `"universal"`, or `"custom"` when `eboot_source` is `"custom"`. |
+| `universal_eboot_min_version` | Optional | `"1.0.0"` | Minimum compatible PS5RecompHub clean `eboot.bin` contract version (`X.Y.Z`). |
+| `custom_eboot_url` | **Yes (`custom`)** | `"https://..."` | Direct HTTPS release asset URL for a dedicated clean dump-free `eboot.bin` (0 game bytes, Ed25519-signed). |
 | `custom_eboot_sha256` | **Yes (`custom`)** | `"<64-char hex>"` | Lowercase 64-char SHA-256 checksum matching `custom_eboot_url`. |
 | `default_res` | **Yes** | `"1280x720"`, `"1920x1080"`, `"2560x1440"`, `"3840x2160"` | Output display resolution on PS5 HDMI. |
 | `default_render_res` | **Yes** | `"WxH"` (e.g. `"2560x1440"`) | Internal render target resolution before upscaling. Must equal `default_res` when `default_upscaler` is `"native"`/`"none"`, and must be strictly lower than `default_res` when using an active upscaler (`"fsr1"`, `"fsr"`, `"taau"`, etc.). |
@@ -50,9 +50,9 @@ Starting with **PS5RecompHub v1.0.0** (both Desktop Hub and native PS5 `RecompHu
 | `scaling_mode` | **Yes** | `"native_4k"`, `"native_1440p"`, `"native_1080p"`, `"fsr_1440p_to_4k"`, `"fsr_1080p_to_4k"`, `"fsr_1080p_to_1440p"`, `"taau_1440p_to_4k"`, `"taau_1080p_to_4k"`, `"custom"` | Canonical scaling contract validated against `default_res`, `default_render_res`, and `default_upscaler`. |
 | `romfs_mode` | **Yes** | `"loose"` or `"nup"` | Expected decrypted RomFS layout (`"loose"` directories or `".nup"`/`.nx` container). Must be in the selected runtime's `romfs_modes_supported`. |
 
-### Why Not All Universal `eboot.bin` Runtimes Work the Same
+### Why Clean Per-Port `eboot.bin` Profiles Differ
 
-Each `ps5recomphub_*` binary is compiled from a specific static runtime codebase (`C++20` or `C11`), ABI descriptor struct, media codec set, service table, and memory budget — **with zero lifted game symbols and 0 `PT_TLS`**. Choosing the wrong runtime causes missing services (`chat:u`, `hwopus`), unsupported upscalers (`taau`), missing FrameGen (`FG2X`), or rejected `.nup` RomFS loading.
+Each `ps5recomphub_*` binary is compiled from a specific static runtime codebase (`C++20` or `C11`), ABI descriptor struct, media codec set, service table, and memory budget — **with zero lifted game symbols, 0 game bytes, and 0 `PT_TLS`**. Choosing the wrong runtime profile causes missing services (`chat:u`, `hwopus`), unsupported upscalers (`taau`), missing FrameGen (`FG2X`), or rejected `.nup` RomFS loading.
 
 The authoritative machine-readable registry lives in [`data/universal_eboots.json`](data/universal_eboots.json):
 
@@ -66,9 +66,9 @@ The authoritative machine-readable registry lives in [`data/universal_eboots.jso
 | `ps5recomphub_bayo2` | `ps5recomphub-runtime-bayo2.eboot.bin` (`1.0.0`) | `19.8 MiB` | `Bayo2GameDescriptorV1` / `C11` | Mesa RADV Vulkan + Native 4K / FSR1 (`native`, `none`, `fsr`, `fsr1`) | `false` | `host` / `AudioOut 48kHz`, `opus` | `loose` | `bayo2.ini` | `sm`, `nvn`, `fs`, `hid` · Low-overhead C runtime |
 | `ps5recomphub_bayo3` | `ps5recomphub-runtime-bayo3.eboot.bin` (`1.0.0`) | `25.8 MiB` | `Bayo3GameDescriptorV1` / `C11` | Mesa RADV Vulkan + FSR1 / Native 4K (`native`, `none`, `fsr`, `fsr1`) | `false` | `host` / `AudioOut 48kHz`, `opus` | `loose` | `bayo3.ini` | `sm`, `nvn`, `fs`, `hid` · Extended DMEM budget |
 
-### Custom or Merged Universal `eboot.bin` (`"eboot_source": "custom"`)
+### Dedicated Clean Per-Port `eboot.bin` (`"eboot_source": "custom"`)
 
-If your port requires a custom or merged universal `eboot.bin` that is not covered by one of the seven shared `ps5recomphub_*` runtimes, you **must** host the dump-free binary over `https://` and provide its lowercase 64-character SHA-256 checksum:
+If your port ships its own dedicated clean `eboot.bin` (`~20–33 MiB`, 0 game bytes, custom per-game PS5 menu & LSFG, Ed25519-signed) rather than one of the seven baseline `ps5recomphub_*` runtime profiles, you **must** host the dump-free binary over `https://` and provide its lowercase 64-character SHA-256 checksum:
 
 ```json
 {
@@ -76,12 +76,12 @@ If your port requires a custom or merged universal `eboot.bin` that is not cover
   "eboot_source": "custom",
   "universal_eboot": "custom",
   "universal_eboot_min_version": "1.0.0",
-  "custom_eboot_url": "https://github.com/YourHandle/mygame-ps5-recomp/releases/download/v1.0.0/mygame-universal-eboot.bin",
+  "custom_eboot_url": "https://github.com/YourHandle/mygame-ps5-recomp/releases/download/v1.0.0/mygame-eboot.bin",
   "custom_eboot_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 }
 ```
 
-Custom `eboot.bin` binaries must remain strictly dump-free (no copyrighted game code, RomFS, ExeFS, keys, `PT_TLS`, or shaders).
+Dedicated per-port `eboot.bin` binaries must remain strictly dump-free (0 game bytes, no copyrighted game code, RomFS, ExeFS, keys, `PT_TLS`, or shaders) and Ed25519-signed.
 
 ### Hardware-Verified PR Proof `.zip`
 

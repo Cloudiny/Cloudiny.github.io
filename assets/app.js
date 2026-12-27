@@ -5,12 +5,12 @@ const I18N = {
     nav_how: "How It Works",
     hub_eyebrow: "UNIVERSAL ON-CONSOLE LAUNCHER · PS5 NATIVE (NO PC REQUIRED)",
     hub_desc:
-      "One unified frameless 5-card 3D Carousel & Grid workspace running 100% natively on PlayStation 5 — featuring on-console ARM64 lifting & Clang 18 compilation, Fast Update eboot.bin hot-swap in seconds (saves & RomFS untouched), universal dump-free eboot.bin runtimes, GameBanana Mods, per-user PS5 saves, and 1-click self-updates.",
+      "One unified frameless 5-card 3D Carousel & Grid workspace running 100% natively on PlayStation 5 — featuring on-console ARM64 lifting & Clang 18 compilation, Fast Update eboot.bin hot-swap in seconds (saves & RomFS untouched), dedicated clean per-port eboot.bin binaries (0 game bytes, custom per-game PS5 menu & LSFG, Ed25519-signed), GameBanana Mods, per-user PS5 saves, and 1-click self-updates.",
     hub_pill_onps5: "100% On-Console PS5 Build (No PC)",
     hub_pill_fast: "Fast Update eboot.bin Hot-Swap",
-    hub_pill_sync: "Universal Runtimes · GameBanana Mods · Save Manager",
+    hub_pill_sync: "Dedicated Clean eboot.bin · GameBanana Mods · Save Manager",
     hub_dl_guide: "Interactive Architecture Guide →",
-    hub_dl_runtimes: "7 Universal Runtimes JSON ↗",
+    hub_dl_runtimes: "Clean Runtime Registry JSON ↗",
     hub_repo: "GitHub / Releases ↗",
     hub_shot_badge: "3D Collector Carousel · Native PS5 Hardware",
     hero_eyebrow: "NATIVE X86_64-SIE-PS5 · MESA RADV VULKAN 1.4 · ZERO EMULATION",
@@ -52,7 +52,7 @@ const I18N = {
     flows_preview_badge: "PS5RecompHub v1.0.0+ · Preview",
     flows_title: "Interactive Architecture & Flows",
     flows_preview_note: "Applies to PS5RecompHub v1.0.0+ (Coming Soon)",
-    flows_btn_runtimes: "7 Universal Runtimes JSON ↗",
+    flows_btn_runtimes: "Clean Runtime Registry JSON ↗",
     flows_btn_contrib: "Port Contract Guide (CONTRIBUTING_PORTS.md) ↗",
     analogy_1: "Game Dump = Ingredients (Local Only)",
     analogy_2: "PS5RecompHub = Utensils",
@@ -67,9 +67,9 @@ const I18N = {
     flow2_d:
       "1-Call discovery & OpenAPI 3.0.3, atomic SHA-256 hot-swap, autopilot test-run loop, surgical FS 403 vault & 423 Human-Playing Guard.",
     flow3_badge: "FLOW 03 · CLEAN-ROOM PR",
-    flow3_t: "DEV Hardware-Verified PR & Universal Eboots",
+    flow3_t: "DEV Hardware-Verified PR & Dedicated Eboots",
     flow3_d:
-      "7 Universal Runtimes Registry, strict contract validator, ShadowMount+ Title ID collision guard & 5–7 session Proof .zip.",
+      "Dedicated per-port eboot.bin registry (0 game bytes, Ed25519-signed), strict contract validator, ShadowMount+ Title ID collision guard & 5–7 session Proof .zip.",
     flow_open_cta: "Open Interactive Flow →",
     legal_h: "Legal & Preservation Notice:",
     legal_b:
@@ -98,12 +98,12 @@ const I18N = {
     nav_how: "Cómo Funciona",
     hub_eyebrow: "LANZADOR UNIVERSAL EN CONSOLA · PS5 NATIVO (SIN PC)",
     hub_desc:
-      "Un espacio unificado con Carrusel 3D de 5 tarjetas y Cuadrícula ejecutándose 100% nativo en PlayStation 5 — con lifting ARM64 y compilación Clang 18 en consola, Fast Update de eboot.bin en segundos (saves y RomFS intactos), runtimes universales sin dump, Mods de GameBanana, saves por usuario PS5 y auto-update en 1 clic.",
+      "Un espacio unificado con Carrusel 3D de 5 tarjetas y Cuadrícula ejecutándose 100% nativo en PlayStation 5 — con lifting ARM64 y compilación Clang 18 en consola, Fast Update de eboot.bin en segundos (saves y RomFS intactos), eboot.bin dedicados y limpios por port (0 bytes del juego, menú PS5 y LSFG propios, firmados con Ed25519), Mods de GameBanana, saves por usuario PS5 y auto-update en 1 clic.",
     hub_pill_onps5: "Compilación 100% en PS5 (Sin PC)",
     hub_pill_fast: "Fast Update Hot-Swap de eboot.bin",
-    hub_pill_sync: "Runtimes Universales · Mods GameBanana · Gestor de Saves",
+    hub_pill_sync: "eboot.bin Dedicado y Limpio · Mods GameBanana · Gestor de Saves",
     hub_dl_guide: "Guía Interactiva de Arquitectura →",
-    hub_dl_runtimes: "7 Runtimes Universales JSON ↗",
+    hub_dl_runtimes: "Registro de Runtimes Limpios JSON ↗",
     hub_repo: "GitHub / Releases ↗",
     hub_shot_badge: "Carrusel 3D · Hardware PS5 Nativo",
     hero_eyebrow: "X86_64-SIE-PS5 NATIVO · MESA RADV VULKAN 1.4 · CERO EMULACIÓN",
@@ -145,7 +145,7 @@ const I18N = {
     flows_preview_badge: "PS5RecompHub v1.0.0+ · Preview",
     flows_title: "Arquitectura y Flujos Interactivos",
     flows_preview_note: "Aplica a partir de PS5RecompHub v1.0.0+ (Próximamente)",
-    flows_btn_runtimes: "7 Runtimes Universales JSON ↗",
+    flows_btn_runtimes: "Registro de Runtimes Limpios JSON ↗",
     flows_btn_contrib: "Guía del Contrato (CONTRIBUTING_PORTS.md) ↗",
     analogy_1: "Dump del Juego = Ingredientes (Solo Local)",
     analogy_2: "PS5RecompHub = Utensilios",
@@ -160,9 +160,9 @@ const I18N = {
     flow2_d:
       "Descubrimiento en 1 llamada y OpenAPI 3.0.3, hot-swap atómico SHA-256, bucle test-run autopilot, FS 403 protegido y guardia 423.",
     flow3_badge: "FLUJO 03 · PR CLEAN-ROOM",
-    flow3_t: "DEV PR Verificado en Hardware y Eboots Universales",
+    flow3_t: "DEV PR Verificado en Hardware y Eboots Dedicados",
     flow3_d:
-      "Registro de 7 Runtimes Universales, validador estricto de contrato, guardia ShadowMount+ de Title ID y Proof .zip de 5–7 sesiones.",
+      "Registro de eboot.bin dedicados por port (0 bytes del juego, Ed25519), validador estricto, guardia ShadowMount+ de Title ID y Proof .zip de 5–7 sesiones.",
     flow_open_cta: "Abrir Diagrama Interactivo →",
     legal_h: "Aviso Legal y de Preservación:",
     legal_b:
@@ -533,7 +533,7 @@ async function init() {
     renderPorts();
   });
 
-  const res = await fetch("data/ports.json?v=11", { cache: "no-cache" });
+  const res = await fetch("data/ports.json?v=12", { cache: "no-cache" });
   const officialRaw = await res.json();
   const official = (Array.isArray(officialRaw) ? officialRaw : []).map((p) => ({
     ...p,

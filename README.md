@@ -10,7 +10,7 @@
 
 | Title ID | Game | Output / Target | Key Features | Repository |
 |---|---|---|---|---|
-| `PPSA99205` | **Bayonetta 2** | `1440p / 4K` · `60 FPS` | `v0.2.0` 100% on-PS5 (`PS5RecompHub v1.0.0`, universal runtime c3), smooth with & without optional Lossless LSFG, `.nup`/loose VFS, 26,299 SPIR-V shaders ([Gameplay](https://youtu.be/vd_h-Ui1Axc)) | [bayo2-ps5-recomp](https://github.com/Cloudiny/bayo2-ps5-recomp) |
+| `PPSA99205` | **Bayonetta 2** | `1440p / 4K` · `60 FPS` | `v0.2.0` 100% on-PS5 (`PS5RecompHub v1.0.0`, dedicated clean `eboot.bin` — 0 game bytes, Ed25519-signed), smooth with & without optional Lossless LSFG, `.nup`/loose VFS, 26,299 SPIR-V shaders ([Gameplay](https://youtu.be/vd_h-Ui1Axc)) | [bayo2-ps5-recomp](https://github.com/Cloudiny/bayo2-ps5-recomp) |
 | `PPSA99204` | **Bayonetta 3** | `1440p / 4K` · `60 FPS` | Umbran Control Deck, GameBanana Mods & DS4 prompts, `.ffpkg` | [bayo3-ps5-recomp](https://github.com/Cloudiny/bayo3-ps5-recomp) |
 | `PPSA99203` | **The Legend of Zelda: Echoes of Wisdom** | `1080p / 1440p / 4K` · `60 FPS` | 59.9 FPS median, 1080p VP9 WebM, Tri-Rod Control Deck, `.ffpkg` | [eow-ps5-recomp](https://github.com/Cloudiny/eow-ps5-recomp) |
 | `PPSA99202` | **Hyrule Warriors: Age of Imprisonment** | `1440p / 4K FSR` · `60 FPS` | 1440p Native & 1440p→4K FSR 1 @ 60 FPS (FG OFF), async FIFO submit, offline SPIR-V, DualSense & Control Deck, `.ffpkg` | [hwai-ps5-recomp](https://github.com/Cloudiny/hwai-ps5-recomp) |

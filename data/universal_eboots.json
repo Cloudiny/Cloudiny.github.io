@@ -6,7 +6,7 @@
     {
       "id": "ps5recomphub_nxrt",
       "family": "nxrt",
-      "name": "NXRT C++20 Multi-Title Runtime",
+      "name": "NXRT C++20 Clean Runtime Profile",
       "asset_filename": "ps5recomphub-runtime-nxrt.eboot.bin",
       "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_nxrt_eboot.bin",
       "version": "1.0.0",
@@ -52,13 +52,13 @@
       ],
       "use_when_en": "Use for SW2 or SW titles built on the C++20 NXRT ABI (NxrtGameDescriptorV1), including titles needing .nup/.nx RomFS archives, NRO dynamic loading (nro_loader_139), wide region memory mapping, TAAU or FSR1 upscaling, or AV1/H.264/VP9/Opus media playback.",
       "use_when_es": "Usar para títulos de SW2 o SW basados en la ABI C++20 NXRT (NxrtGameDescriptorV1), incluidos juegos que requieran archivos RomFS .nup/.nx, carga dinámica NRO (nro_loader_139), mapeo amplio de memoria, reescalado TAAU o FSR1, o reproducción AV1/H.264/VP9/Opus.",
-      "limitations_en": "Does not include FG2X FrameGen (framegen_supported=false) or chat:u / IpcDomain services. Larger binary footprint (~32.6 MiB) than single-title C11 runtimes.",
-      "limitations_es": "No incluye FrameGen FG2X (framegen_supported=false) ni servicios chat:u / IpcDomain. Tiene mayor tamaño binario (~32.6 MiB) que los runtimes C11 dedicados."
+      "limitations_en": "Does not include FG2X FrameGen (framegen_supported=false) or chat:u / IpcDomain services. Larger binary footprint (~32.6 MiB) than lighter C11 profiles.",
+      "limitations_es": "No incluye FrameGen FG2X (framegen_supported=false) ni servicios chat:u / IpcDomain. Tiene mayor tamaño binario (~32.6 MiB) que los perfiles C11 más ligeros."
     },
     {
       "id": "ps5recomphub_las",
       "family": "las",
-      "name": "LAS C11 Multi-Title Runtime",
+      "name": "LAS C11 Clean Runtime Profile",
       "asset_filename": "ps5recomphub-runtime-las.eboot.bin",
       "download_url": "https://github.com/Cloudiny/PS5RecompHub/releases/latest/download/ps5recomphub_las_eboot.bin",
       "version": "1.0.0",

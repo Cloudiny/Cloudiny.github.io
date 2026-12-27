@@ -791,7 +791,7 @@
         <!-- 4 Scenario Filter Pills -->
         <div class="pill-bar" role="group" aria-label="DEV merge flow scenario selector">
           <button data-mode="full" class="mode-btn active" type="button">Full Pipeline</button>
-          <button data-mode="custom" class="mode-btn" type="button">Custom / Merged eboot.bin</button>
+          <button data-mode="custom" class="mode-btn" type="button">Dedicated / Custom eboot.bin</button>
           <button data-mode="proof" class="mode-btn" type="button">7-Session Proof &amp; Privacy Guard</button>
           <button data-mode="offline" class="mode-btn" type="button">Offline PR Export</button>
         </div>
@@ -909,15 +909,15 @@
               <text data-svg="dev_upload.4" x="188" y="177" text-anchor="middle" font-size="11" fill="var(--chart-1)">Tagged DEV · isolated from Official</text>
             </g>
 
-            <!-- Custom / Merged eboot.bin -->
+            <!-- Dedicated / Custom eboot.bin -->
             <g class="node-group" data-id="custom_eboot" data-modes="full,custom">
               <rect class="node-halo" x="34" y="232" width="308" height="148" rx="16" fill="var(--chart-4)" filter="url(#halo-blur)"/>
               <rect class="node-box" x="36" y="234" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.3" filter="url(#sketch)"/>
-              <text data-svg="custom_eboot.0" x="188" y="262" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-4)">Custom / Merged eboot.bin</text>
+              <text data-svg="custom_eboot.0" x="188" y="262" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-4)">Dedicated / Custom eboot.bin</text>
               <text data-svg="custom_eboot.1" x="188" y="285" text-anchor="middle" font-size="11.5" fill="var(--foreground)">universal_eboot: "custom"</text>
               <text data-svg="custom_eboot.2" x="188" y="305" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">SHA-256 verified atomic hot-swap</text>
               <text data-svg="custom_eboot.3" x="188" y="325" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Keeps *_code.so · saves/ · .ini intact</text>
-              <text data-svg="custom_eboot.4" x="188" y="349" text-anchor="middle" font-size="11" fill="var(--success)">Supports merged multi-title runtimes</text>
+              <text data-svg="custom_eboot.4" x="188" y="349" text-anchor="middle" font-size="11" fill="var(--success)">0 game bytes · custom PS5 menu &amp; LSFG · Ed25519</text>
             </g>
 
             <!-- Stage 2: Clean-Room Cold Build on PS5 -->
@@ -1033,7 +1033,7 @@
             <span id="ui-insp-label" class="panel-eyebrow">Stage Inspector</span>
             <span id="insp-badge" class="insp-badge">Stage 1 · Upload</span>
           </div>
-          <h2 id="insp-title" class="insp-title sketch-font">1. Upload Dev Port (.zip) / Custom eboot.bin</h2>
+          <h2 id="insp-title" class="insp-title sketch-font">1. Upload Dev Port (.zip) / Dedicated eboot.bin</h2>
           <p id="insp-desc" class="insp-desc"></p>
           <div id="insp-bullets" class="insp-bullets"></div>
         </section>
@@ -1134,13 +1134,13 @@
         title: "DEV Testing en Comunidad → Historial 7 Sesiones → Proof .zip → Merge PR Oficial",
         modes: {
           full: "Pipeline Completo",
-          custom: "eboot.bin Custom / Combinado",
+          custom: "eboot.bin Dedicado / Custom",
           proof: "Prueba 7 Sesiones y Privacidad",
           offline: "Exportación PR Offline"
         },
         modeCaptions: {
           full: "Mostrando: Pipeline Completo de 6 Etapas (DEV → Proof .zip → PR Oficial)",
-          custom: "Mostrando: Ruta de eboot.bin Personalizado o Combinado (universal_eboot: \"custom\")",
+          custom: "Mostrando: Ruta de eboot.bin Dedicado o Personalizado (universal_eboot: \"custom\")",
           proof: "Mostrando: Historial de 7 Sesiones, Checklist Hardware y Redacción de Privacidad",
           offline: "Mostrando: Exportación 100% Offline del Proof .zip para PS5 sin Internet"
         },
@@ -1198,11 +1198,11 @@
             "Etiqueta DEV · aislado del Oficial"
           ],
           custom_eboot: [
-            "eboot.bin Custom / Combinado",
+            "eboot.bin Dedicado / Custom",
             "universal_eboot: \"custom\"",
             "Hot-swap atómico con SHA-256",
             "Mantiene *_code.so · saves/ · .ini",
-            "Soporta runtimes multi-juego unidos"
+            "0 bytes juego · menú PS5 y LSFG · Ed25519"
           ],
           cold_build: [
             "2. Cold Build Clean-Room (PS5)",
@@ -1279,7 +1279,7 @@
           dev_upload: {
             badge: "Etapa 1 · Carga DEV",
             title: "1. Subir Port Dev (.zip) y Declarar port_config.json",
-            desc: "Sube un paquete DEV desde el navegador (:7777). El port declara su contrato en port_config.json eligiendo un runtime universal del Hub (ps5recomphub_*) o un binario propio.",
+            desc: "Sube un paquete DEV desde el navegador (:7777). El port declara su contrato en port_config.json eligiendo un perfil de runtime limpio del Hub (ps5recomphub_*) o incluyendo su eboot.bin dedicado y limpio (0 bytes del juego, menú PS5 y LSFG propios, firmado Ed25519).",
             bullets: [
               "Runtimes integrados disponibles: ps5recomphub_nxrt, ps5recomphub_las, ps5recomphub_las_hwai, ps5recomphub_eow, ps5recomphub_orbitals, ps5recomphub_bayo2, ps5recomphub_bayo3.",
               "Declara source_platform: \"SW\" o \"SW2\" para mostrar la insignia correcta en el carrusel y pre-validador de dumps.",
@@ -1287,9 +1287,9 @@
             ]
           },
           custom_eboot: {
-            badge: "Etapa 1B · Custom Runtime",
-            title: "eboot.bin Universal Personalizado o Combinado",
-            desc: "Si tu port necesita un backend propio o fusionado entre múltiples títulos, declara universal_eboot: \"custom\" en port_config.json e incluye tu eboot.bin dentro del .zip DEV.",
+            badge: "Etapa 1B · Dedicated Runtime",
+            title: "eboot.bin Dedicado y Limpio por Port",
+            desc: "Si tu port incluye su propio eboot.bin limpio dedicado (~20–33 MiB, 0 bytes del juego, menú PS5 y LSFG propios, firmado con Ed25519), declara universal_eboot: \"custom\" en port_config.json e inclúyelo dentro del .zip DEV.",
             bullets: [
               "También soporta hot-swap individual desde la pestaña Dev / Agente IA con verificación SHA-256 en el navegador.",
               "Reemplaza únicamente eboot.bin manteniendo intactos *_code.so, saves/, sce_sys/ y archivos .ini.",
@@ -1386,13 +1386,13 @@
         title: "Community DEV Testing → 7-Session Log History → Proof .zip → Official Merge PR",
         modes: {
           full: "Full Pipeline",
-          custom: "Custom / Merged eboot.bin",
+          custom: "Dedicated / Custom eboot.bin",
           proof: "7-Session Proof & Privacy Guard",
           offline: "Offline PR Export"
         },
         modeCaptions: {
           full: "Showing: Full 6-Stage Hardware-Verified DEV Merge Pipeline",
-          custom: "Showing: Custom or Merged eboot.bin Path (universal_eboot: \"custom\")",
+          custom: "Showing: Dedicated or Custom eboot.bin Path (universal_eboot: \"custom\")",
           proof: "Showing: 7-Session Rolling History, Proof Checklist & Privacy Redaction",
           offline: "Showing: 100% Offline Proof .zip Export for Air-Gapped PS5s"
         },
@@ -1450,11 +1450,11 @@
             "Tagged DEV · isolated from Official"
           ],
           custom_eboot: [
-            "Custom / Merged eboot.bin",
+            "Dedicated / Custom eboot.bin",
             "universal_eboot: \"custom\"",
             "SHA-256 verified atomic hot-swap",
             "Keeps *_code.so · saves/ · .ini intact",
-            "Supports merged multi-title runtimes"
+            "0 game bytes · custom PS5 menu & LSFG · Ed25519"
           ],
           cold_build: [
             "2. Clean-Room Cold Build (PS5)",
@@ -1531,7 +1531,7 @@
           dev_upload: {
             badge: "Stage 1 · DEV Upload",
             title: "1. Upload Dev Port (.zip) & Declare port_config.json",
-            desc: "Upload a DEV package straight from your browser (:7777). The port declares its contract in port_config.json by selecting a built-in Hub universal runtime (ps5recomphub_*) or bundling its own.",
+            desc: "Upload a DEV package straight from your browser (:7777). The port declares its contract in port_config.json by selecting a built-in clean runtime profile (ps5recomphub_*) or bundling its own dedicated clean eboot.bin (0 game bytes, custom PS5 menu & LSFG, Ed25519-signed).",
             bullets: [
               "Built-in runtimes: ps5recomphub_nxrt, ps5recomphub_las, ps5recomphub_las_hwai, ps5recomphub_eow, ps5recomphub_orbitals, ps5recomphub_bayo2, ps5recomphub_bayo3.",
               "Declares source_platform: \"SW\" or \"SW2\" so carousel cards and the dump pre-validator display the accurate platform badge.",
@@ -1539,9 +1539,9 @@
             ]
           },
           custom_eboot: {
-            badge: "Stage 1B · Custom Runtime",
-            title: "Custom or Merged Universal eboot.bin",
-            desc: "If your port requires a custom or multi-title merged universal runtime, set universal_eboot: \"custom\" in port_config.json and bundle your eboot.bin inside the DEV .zip.",
+            badge: "Stage 1B · Dedicated Runtime",
+            title: "Dedicated Clean Per-Port eboot.bin",
+            desc: "If your port ships its own dedicated clean eboot.bin (~20–33 MiB, 0 game bytes, custom per-game PS5 menu & LSFG, Ed25519-signed), set universal_eboot: \"custom\" in port_config.json and bundle your eboot.bin inside the DEV .zip.",
             bullets: [
               "Also supports single-file SHA-256 verified hot-swap in the Dev / AI Agent tab right from the browser.",
               "Replaces only eboot.bin while preserving *_code.so, saves/, sce_sys/, and .ini configs intact.",

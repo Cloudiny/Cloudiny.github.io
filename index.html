@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cloudiny — Native PS5 Static Recompilation Hub</title>
-  <meta name="description" content="Official hub for Cloudiny's native PlayStation 5 (x86_64-sie-ps5) static recompilation ports, universal PS5RecompHub, and compatibility status." />
+  <meta name="description" content="Official hub for Cloudiny's native PlayStation 5 (x86_64-sie-ps5) static recompilation ports, multi-platform PS5RecompHub, and compatibility status." />
   <link rel="canonical" href="https://cloudiny.github.io/" />
   <meta property="og:site_name" content="Cloudiny PS5 Recomp Hub" />
   <meta property="og:url" content="https://cloudiny.github.io/" />
@@ -115,16 +115,16 @@
               <a class="star-pill hub-star-pill" id="hub-stars" href="https://github.com/Cloudiny/ps5-recomp-windows/stargazers" target="_blank" rel="noopener noreferrer" aria-label="PS5RecompHub GitHub Stars">★ 32</a>
             </div>
             <p class="hub-desc" data-i18n="hub_desc">
-              One unified frameless 5-card 3D Carousel &amp; Grid workspace running 100% natively on PlayStation 5 — featuring on-console ARM64 lifting &amp; Clang 18 compilation, Fast Update eboot.bin hot-swap in seconds (saves &amp; RomFS untouched), universal dump-free eboot.bin runtimes, GameBanana Mods, per-user PS5 saves, and 1-click self-updates.
+              One unified frameless 5-card 3D Carousel &amp; Grid workspace running 100% natively on PlayStation 5 — featuring on-console ARM64 lifting &amp; Clang 18 compilation, Fast Update eboot.bin hot-swap in seconds (saves &amp; RomFS untouched), dedicated clean per-port eboot.bin binaries (0 game bytes, custom per-game PS5 menu &amp; LSFG, Ed25519-signed), GameBanana Mods, per-user PS5 saves, and 1-click self-updates.
             </p>
             <div class="hub-pills">
               <span class="hub-pill" data-i18n="hub_pill_onps5">100% On-Console PS5 Build (No PC)</span>
               <span class="hub-pill" data-i18n="hub_pill_fast">Fast Update eboot.bin Hot-Swap</span>
-              <span class="hub-pill" data-i18n="hub_pill_sync">Universal Runtimes · GameBanana Mods · Save Manager</span>
+              <span class="hub-pill" data-i18n="hub_pill_sync">Dedicated Clean eboot.bin · GameBanana Mods · Save Manager</span>
             </div>
             <div class="hub-actions">
               <a class="btn btn-primary" href="./how-it-works.html" data-i18n="hub_dl_guide">Interactive Architecture Guide →</a>
-              <a class="btn btn-gold" href="./data/universal_eboots.json" target="_blank" rel="noopener noreferrer" data-i18n="hub_dl_runtimes">7 Universal Runtimes JSON ↗</a>
+              <a class="btn btn-gold" href="./data/universal_eboots.json" target="_blank" rel="noopener noreferrer" data-i18n="hub_dl_runtimes">Clean Runtime Registry JSON ↗</a>
               <a class="btn btn-ghost" href="https://github.com/Cloudiny/ps5-recomp-windows/releases" target="_blank" rel="noopener noreferrer" data-i18n="hub_repo">GitHub / Releases ↗</a>
             </div>
           </div>
@@ -210,7 +210,7 @@
               <p class="flows-preview-note" data-i18n="flows_preview_note">Applies to PS5RecompHub v1.0.0+ (Coming Soon)</p>
             </div>
             <div class="flows-showcase-links">
-              <a class="btn btn-ghost flows-ref-btn" href="./data/universal_eboots.json" target="_blank" rel="noopener noreferrer" data-i18n="flows_btn_runtimes">7 Universal Runtimes JSON ↗</a>
+              <a class="btn btn-ghost flows-ref-btn" href="./data/universal_eboots.json" target="_blank" rel="noopener noreferrer" data-i18n="flows_btn_runtimes">Clean Runtime Registry JSON ↗</a>
               <a class="btn btn-ghost flows-ref-btn" href="https://github.com/Cloudiny/Cloudiny.github.io/blob/main/CONTRIBUTING_PORTS.md" target="_blank" rel="noopener noreferrer" data-i18n="flows_btn_contrib">Port Contract Guide (CONTRIBUTING_PORTS.md) ↗</a>
             </div>
           </div>
@@ -248,8 +248,8 @@
                 <span class="flow-card-badge" data-i18n="flow3_badge">FLOW 03 · CLEAN-ROOM PR</span>
                 <span class="flow-card-arrow" aria-hidden="true">&#8599;</span>
               </div>
-              <h4 data-i18n="flow3_t">DEV Hardware-Verified PR &amp; Universal Eboots</h4>
-              <p data-i18n="flow3_d">7 Universal Runtimes Registry, strict contract validator, ShadowMount+ Title ID collision guard &amp; 5–7 session Proof .zip.</p>
+              <h4 data-i18n="flow3_t">DEV Hardware-Verified PR &amp; Dedicated Eboots</h4>
+              <p data-i18n="flow3_d">Dedicated per-port eboot.bin registry (0 game bytes, Ed25519-signed), strict contract validator, ShadowMount+ Title ID collision guard &amp; 5–7 session Proof .zip.</p>
               <span class="flow-card-cta" data-i18n="flow_open_cta">Open Interactive Flow →</span>
             </a>
           </div>
@@ -292,6 +292,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>

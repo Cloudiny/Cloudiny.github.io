@@ -640,8 +640,8 @@
         <div class="metric-value mono">307 KB <span id="m1-sub" class="metric-sub">(.elf)</span></div>
       </div>
       <div class="metric-card">
-        <div id="m2-label" class="metric-label">eboot.bin Universales (6 familias)</div>
-        <div class="metric-value mono">147.7 MiB <span id="m2-sub" class="metric-sub">(20–31 MiB c/u)</span></div>
+        <div id="m2-label" class="metric-label">eboot.bin Dedicado por Port</div>
+        <div class="metric-value mono">~20–33 MiB <span id="m2-sub" class="metric-sub">(0 bytes juego · Ed25519)</span></div>
       </div>
       <div class="metric-card">
         <div id="m3-label" class="metric-label">Paquete por Juego (JSON + Hooks)</div>
@@ -751,8 +751,8 @@
             <g class="node-group" data-id="repo_pack" data-modes="all,online,offline,fastupdate">
               <rect class="node-box" x="24" y="374" width="304" height="134" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.4" filter="url(#sketch)"/>
               <text data-svg="repo_pack.0" x="176" y="400" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--foreground)">Paquete del Repo (100% Legal)</text>
-              <text data-svg="repo_pack.1" x="176" y="423" text-anchor="middle" font-size="11.5" fill="var(--chart-4)">1. eboot.bin universal (20–31 MiB)</text>
-              <text data-svg="repo_pack.2" x="176" y="441" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0 código de juego · compartido por familia</text>
+              <text data-svg="repo_pack.1" x="176" y="423" text-anchor="middle" font-size="11.5" fill="var(--chart-4)">1. eboot.bin dedicado (20–33 MiB)</text>
+              <text data-svg="repo_pack.2" x="176" y="441" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0 bytes del juego · firmado Ed25519</text>
               <text data-svg="repo_pack.3" x="176" y="463" text-anchor="middle" font-size="11.5" fill="var(--foreground)">2. Receta del juego (&lt;500 KB)</text>
               <text data-svg="repo_pack.4" x="176" y="481" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">manifest.json + hooks.cpp + sites + .ini</text>
               <text data-svg="repo_pack.5" x="176" y="499" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">3. Toolchain PS5 (1 vez: Clang+Py)</text>
@@ -816,7 +816,7 @@
               <rect class="node-box" x="750" y="68" width="294" height="184" rx="14" fill="var(--background)" stroke="var(--success)" stroke-width="2.4" filter="url(#sketch)"/>
               <text data-svg="folders.0" x="897" y="96" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--success)">Instalación Final en PS5</text>
               <text data-svg="folders.1" x="766" y="122" font-size="11.5" font-weight="700" fill="var(--foreground)">Carpeta 1 (App /homebrew/PPSA…):</text>
-              <text data-svg="folders.2" x="774" y="140" font-size="11.5" fill="var(--muted-foreground)">• eboot.bin (universal, 20–31 MiB)</text>
+              <text data-svg="folders.2" x="774" y="140" font-size="11.5" fill="var(--muted-foreground)">• eboot.bin (dedicado, 20–33 MiB)</text>
               <text data-svg="folders.3" x="774" y="157" font-size="11.5" fill="var(--muted-foreground)">• manifest.json + cover 4K BC7 DDS</text>
               <text data-svg="folders.4" x="766" y="183" font-size="11.5" font-weight="700" fill="var(--foreground)">Carpeta 2 (Datos /&lt;juego&gt;-ps5/):</text>
               <text data-svg="folders.5" x="774" y="201" font-size="11.5" fill="var(--muted-foreground)">• &lt;juego&gt;_code.so (compilado en PS5)</text>
@@ -850,7 +850,7 @@
         </div>
       </section>
 
-      <!-- Right Side Inspector + Universal eboot.bin Size Breakdown -->
+      <!-- Right Side Inspector + Dedicated Per-Port eboot.bin Size Breakdown -->
       <aside class="sidebar">
         <!-- Dynamic Node Inspector -->
         <section class="card panel-pad">
@@ -863,22 +863,22 @@
           <div id="insp-bullets" class="insp-bullets"></div>
         </section>
 
-        <!-- Exact Table of the 6 Universal eboot.bin Runtimes -->
+        <!-- Dedicated Clean eboot.bin Profiles per Port -->
         <section class="card panel-pad">
           <div class="panel-header">
-            <h3 id="ui-table-title" class="table-title sketch-font">Los 6 eboot.bin Universales</h3>
-            <span id="ui-table-total" class="table-total mono">147.7 MiB total</span>
+            <h3 id="ui-table-title" class="table-title sketch-font">eboot.bin Dedicados por Port</h3>
+            <span id="ui-table-total" class="table-total mono">~20–33 MiB c/u</span>
           </div>
           <div class="family-list">
             <div class="family-item">
               <div class="family-row">
                 <span class="family-name mono">ps5recomphub-runtime-nxrt.eboot.bin</span>
-                <span id="fam-0-meta" class="mono">31.2 MiB</span>
+                <span id="fam-0-meta" class="mono">32.6 MiB</span>
               </div>
               <div class="bar-track">
                 <div class="bar-fill" style="width: 100%; background: var(--chart-1);"></div>
               </div>
-              <div id="fam-0-games" class="family-games">Backend C++20 multi-título</div>
+              <div id="fam-0-games" class="family-games">Runtime C++20 limpio dedicado por port (menú PS5 y LSFG propios)</div>
             </div>
 
             <div class="family-item">
@@ -887,9 +887,9 @@
                 <span id="fam-1-meta" class="mono">27.5 MiB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 88%; background: var(--chart-2);"></div>
+                <div class="bar-fill" style="width: 84%; background: var(--chart-2);"></div>
               </div>
-              <div id="fam-1-games" class="family-games">Backend C multi-título</div>
+              <div id="fam-1-games" class="family-games">Runtime C11 limpio dedicado por port (menú PS5 y LSFG propios)</div>
             </div>
 
             <div class="family-item">
@@ -898,9 +898,9 @@
                 <span id="fam-2-meta" class="mono">25.8 MiB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 82%; background: var(--chart-3);"></div>
+                <div class="bar-fill" style="width: 79%; background: var(--chart-3);"></div>
               </div>
-              <div id="fam-2-games" class="family-games">Backend dedicado (Perfil C1)</div>
+              <div id="fam-2-games" class="family-games">Runtime C11 limpio dedicado (Perfil C1 · Ed25519)</div>
             </div>
 
             <div class="family-item">
@@ -909,9 +909,9 @@
                 <span id="fam-3-meta" class="mono">23.6 MiB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 75%; background: var(--chart-4);"></div>
+                <div class="bar-fill" style="width: 72%; background: var(--chart-4);"></div>
               </div>
-              <div id="fam-3-games" class="family-games">Backend dedicado (Perfil C2)</div>
+              <div id="fam-3-games" class="family-games">Runtime C11 limpio dedicado (Perfil C2 · Ed25519)</div>
             </div>
 
             <div class="family-item">
@@ -920,9 +920,9 @@
                 <span id="fam-4-meta" class="mono">19.8 MiB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 63%; background: var(--chart-5);"></div>
+                <div class="bar-fill" style="width: 61%; background: var(--chart-5);"></div>
               </div>
-              <div id="fam-4-games" class="family-games">Backend dedicado (Perfil C3)</div>
+              <div id="fam-4-games" class="family-games">Runtime C11 limpio dedicado (Perfil C3 · Ed25519)</div>
             </div>
 
             <div class="family-item">
@@ -931,9 +931,9 @@
                 <span id="fam-5-meta" class="mono">19.8 MiB</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 63%; background: var(--chart-6);"></div>
+                <div class="bar-fill" style="width: 61%; background: var(--chart-6);"></div>
               </div>
-              <div id="fam-5-games" class="family-games">Backend dedicado (Perfil C4)</div>
+              <div id="fam-5-games" class="family-games">Runtime C11 limpio dedicado (Perfil C4 · Ed25519)</div>
             </div>
           </div>
           <div id="ui-table-foot" class="table-foot"></div>
@@ -967,8 +967,8 @@
         metrics: {
           m1Label: "App Hub (1 sola descarga)",
           m1Sub: "(.elf)",
-          m2Label: "eboot.bin Universales (6 familias)",
-          m2Sub: "(20–31 MiB c/u)",
+          m2Label: "eboot.bin Dedicado por Port",
+          m2Sub: "(0 bytes juego · Ed25519)",
           m3Label: "Paquete por Juego (JSON + Hooks)",
           m3Sub: "(0 código juego)",
           m4Label: "Toolchain PS5 (1 sola vez)",
@@ -976,10 +976,10 @@
         },
         canvasHint: "Haz clic en cualquier bloque para inspeccionar archivos, tamaños reales y rutas PS5",
         inspLabel: "Inspector del Bloque",
-        tableTitle: "Los 6 eboot.bin Universales",
-        tableTotal: "147.7 MiB total",
+        tableTitle: "eboot.bin Dedicados por Port",
+        tableTotal: "~20–33 MiB c/u",
         familyMeta: [
-          "31.2 MiB",
+          "32.6 MiB",
           "27.5 MiB",
           "25.8 MiB",
           "23.6 MiB",
@@ -987,14 +987,14 @@
           "19.8 MiB"
         ],
         familyDescriptions: [
-          "Backend C++20 multi-título",
-          "Backend C multi-título",
-          "Backend dedicado (Perfil C1)",
-          "Backend dedicado (Perfil C2)",
-          "Backend dedicado (Perfil C3)",
-          "Backend dedicado (Perfil C4)"
+          "Runtime C++20 limpio dedicado por port (menú PS5 y LSFG propios)",
+          "Runtime C11 limpio dedicado por port (menú PS5 y LSFG propios)",
+          "Runtime C11 limpio dedicado (Perfil C1 · Ed25519)",
+          "Runtime C11 limpio dedicado (Perfil C2 · Ed25519)",
+          "Runtime C11 limpio dedicado (Perfil C3 · Ed25519)",
+          "Runtime C11 limpio dedicado (Perfil C4 · Ed25519)"
         ],
-        tableFootHtml: "El Hub selecciona automáticamente el runtime correspondiente según la versión del juego y su arquitectura de backend — el usuario <b>solo descarga el necesario</b> (20–31 MiB; ~10 MiB comprimido en .zip).",
+        tableFootHtml: "Cada port compila y firma con Ed25519 su propio <code>eboot.bin</code> limpio (~20–33 MiB; 0 bytes del juego, con menú PS5 y LSFG propios) — el usuario <b>solo descarga el de su juego</b> (~10 MiB comprimido en .zip).",
         lanes: {
           "lane-1": "1. INICIO & DESCARGA (PC / NUBE)",
           "lane-2": "2. COMPILACIÓN 100% EN PS5 (SIN PC)",
@@ -1020,8 +1020,8 @@
           ],
           repo_pack: [
             "Paquete del Repo (100% Legal)",
-            "1. eboot.bin universal (20–31 MiB)",
-            "0 código de juego · compartido por familia",
+            "1. eboot.bin dedicado (20–33 MiB)",
+            "0 bytes del juego · firmado Ed25519",
             "2. Receta del juego (<500 KB)",
             "manifest.json + hooks.cpp + sites + .ini",
             "3. Toolchain PS5 (1 vez: Clang+Py)"
@@ -1064,7 +1064,7 @@
           folders: [
             "Instalación Final en PS5",
             "Carpeta 1 (App /homebrew/PPSA…):",
-            "• eboot.bin (universal, 20–31 MiB)",
+            "• eboot.bin (dedicado, 20–33 MiB)",
             "• manifest.json + cover 4K BC7 DDS",
             "Carpeta 2 (Datos /<juego>-ps5/):",
             "• <juego>_code.so (compilado en PS5)",
@@ -1106,7 +1106,7 @@
             desc: "Si el PS5 tiene salida a internet (manteniendo el Update Blocker / JB Shield activo), el Hub lee el catálogo y baja automáticamente solo los archivos necesarios.",
             bullets: [
               "Descarga el toolchain compartido 1 sola vez (lifter + Clang 18 + shaders).",
-              "Al elegir un juego, descarga su receta (<500 KB) y el eboot.bin universal de su familia (20–31 MiB) si aún no está en caché.",
+              "Al elegir un juego, descarga su receta (<500 KB) y el eboot.bin dedicado y limpio del port (20–33 MiB, firmado con Ed25519) si aún no está en caché.",
               "Detecta nuevas versiones automáticamente e ilumina Fast Update (10s solo eboot.bin / 16s Update .zip)."
             ]
           },
@@ -1123,9 +1123,9 @@
           repo_pack: {
             badge: "Repo Público · 0 DMCA",
             title: "Qué vive en el Repo del Juego",
-            desc: "El repositorio público de cada juego contiene CERO código propietario y CERO llaves. Solo contiene el motor genérico y las instrucciones JSON/hooks.",
+            desc: "El repositorio público de cada juego contiene CERO código propietario y CERO llaves. Solo contiene el eboot.bin limpio dedicado y las instrucciones JSON/hooks.",
             bullets: [
-              "eboot.bin universal (20–31 MiB): 0 símbolos del juego (validado con llvm-nm), 0 PT_TLS, FSELF válido.",
+              "eboot.bin dedicado y limpio (20–33 MiB): 0 bytes/símbolos del juego (validado con llvm-nm), 0 PT_TLS, menú PS5 y LSFG propios, firmado con Ed25519.",
               "Receta del juego (<500 KB): manifest.json, <juego>_hooks.cpp, sites-main.txt, param.json, .ini.",
               "Toolchain compartido (1 sola vez): rhn-nxrt-lifter.elf (27 MiB) + Clang 18 builder (93 MiB) + rhn-nxrt-shaders.elf (2.8 MiB)."
             ]
@@ -1194,7 +1194,7 @@
             title: "Estructura Limpia de 2 Carpetas en PS5",
             desc: "Separa totalmente el motor ejecutable (Carpeta 1) del código compilado, dump, shaders y partidas guardadas (Carpeta 2).",
             bullets: [
-              "Carpeta 1 (/mnt/ext1/homebrew/PPSA…/): eboot.bin universal (20–31 MiB), manifest.json, param.json, cover 4K BC7 DDS.",
+              "Carpeta 1 (/mnt/ext1/homebrew/PPSA…/): eboot.bin dedicado limpio (20–33 MiB, Ed25519), manifest.json, param.json, cover 4K BC7 DDS.",
               "Carpeta 2 (/mnt/ext1/<juego>-ps5/): <juego>_code.so, game/ (dump), shader_cache/, saves/.",
               "Reinstalar cover o actualizar eboot.bin jamás toca tus saves ni tus shaders."
             ]
@@ -1214,7 +1214,7 @@
             title: "Fast Update: eboot.bin solo (10s) o Update .zip (16s)",
             desc: "Soporta dos modos ultra-rápidos tanto Online (1 clic en el Hub) como Offline (subiendo desde PC a :7777), sin volver a hacer Lift ni recompilar todo el juego:",
             bullets: [
-              "eboot.bin solo (10s): para updates de runtime, FPS, Mesa RADV, memoria, audio o video donde *_code.so y la receta no cambiaron. Un solo eboot.bin actualiza a toda la familia.",
+              "eboot.bin solo (10s): para updates de runtime, FPS, menú PS5, LSFG, Mesa RADV, memoria, audio o video donde *_code.so y la receta no cambiaron. Actualiza el eboot.bin dedicado del port al instante.",
               "Update .zip (16s): para parches que además traen nuevo manifest.json, .ini o hooks.cpp. Desempaca en automático, recompila SOLO hooks.cpp y reenlaza *_code.so reutilizando el 99.8% de los .o en caché.",
               "Cero re-lift ARM64: tus shaders SPIR-V y partidas en saves/ permanecen 100% intactos."
             ]
@@ -1244,8 +1244,8 @@
         metrics: {
           m1Label: "Hub App (Single Download)",
           m1Sub: "(.elf)",
-          m2Label: "Universal eboot.bin (6 Families)",
-          m2Sub: "(20–31 MiB each)",
+          m2Label: "Dedicated Clean eboot.bin per Port",
+          m2Sub: "(0 game bytes · Ed25519)",
           m3Label: "Per-Game Package (JSON + Hooks)",
           m3Sub: "(0 game code)",
           m4Label: "PS5 Toolchain (One-Time)",
@@ -1253,10 +1253,10 @@
         },
         canvasHint: "Click any block to inspect files, real sizes, and PS5 paths",
         inspLabel: "Block Inspector",
-        tableTitle: "The 6 Universal eboot.bin Runtimes",
-        tableTotal: "147.7 MiB total",
+        tableTitle: "Dedicated Per-Port eboot.bin Profiles",
+        tableTotal: "~20–33 MiB each",
         familyMeta: [
-          "31.2 MiB",
+          "32.6 MiB",
           "27.5 MiB",
           "25.8 MiB",
           "23.6 MiB",
@@ -1264,14 +1264,14 @@
           "19.8 MiB"
         ],
         familyDescriptions: [
-          "Shared C++20 multi-title backend",
-          "Shared C multi-title backend",
-          "Dedicated runtime backend (Profile C1)",
-          "Dedicated runtime backend (Profile C2)",
-          "Dedicated runtime backend (Profile C3)",
-          "Dedicated runtime backend (Profile C4)"
+          "Dedicated clean C++20 per-port runtime (custom PS5 menu & LSFG)",
+          "Dedicated clean C11 per-port runtime (custom PS5 menu & LSFG)",
+          "Dedicated clean C11 backend (Profile C1 · Ed25519)",
+          "Dedicated clean C11 backend (Profile C2 · Ed25519)",
+          "Dedicated clean C11 backend (Profile C3 · Ed25519)",
+          "Dedicated clean C11 backend (Profile C4 · Ed25519)"
         ],
-        tableFootHtml: "The Hub automatically selects the matching runtime based on the game version and its backend architecture — users <b>only download the one needed</b> (20–31 MiB; ~10 MiB zipped).",
+        tableFootHtml: "Each port ships its own dedicated, Ed25519-signed clean <code>eboot.bin</code> (~20–33 MiB; 0 game bytes, custom per-game PS5 menu &amp; LSFG) — users <b>only download the one for their game</b> (~10 MiB zipped).",
         lanes: {
           "lane-1": "1. START & DOWNLOAD (PC / CLOUD)",
           "lane-2": "2. 100% ON-PS5 BUILD (NO PC)",
@@ -1297,8 +1297,8 @@
           ],
           repo_pack: [
             "Repo Package (100% Legal)",
-            "1. Universal eboot.bin (20–31 MiB)",
-            "0 game code · shared per family",
+            "1. Dedicated clean eboot.bin (20–33 MiB)",
+            "0 game bytes · Ed25519-signed",
             "2. Game recipe (<500 KB)",
             "manifest.json + hooks.cpp + sites + .ini",
             "3. PS5 Toolchain (Once: Clang+Py)"
@@ -1341,7 +1341,7 @@
           folders: [
             "Final PS5 Installation",
             "Folder 1 (App /homebrew/PPSA…):",
-            "• eboot.bin (universal, 20–31 MiB)",
+            "• eboot.bin (dedicated, 20–33 MiB)",
             "• manifest.json + 4K BC7 DDS cover",
             "Folder 2 (Data /<game>-ps5/):",
             "• <game>_code.so (built on PS5)",
@@ -1383,7 +1383,7 @@
             desc: "If the PS5 has internet access (with Update Blocker / JB Shield active), the Hub reads the catalog and downloads only the required files.",
             bullets: [
               "Downloads the shared toolchain once (lifter + Clang 18 + shaders).",
-              "When picking a game, downloads its recipe (<500 KB) and its family's universal eboot.bin (20–31 MiB) if not already cached.",
+              "When picking a game, downloads its recipe (<500 KB) and its dedicated clean Ed25519-signed eboot.bin (20–33 MiB) if not already cached.",
               "Detects new releases automatically and lights up Fast Update (10s eboot.bin only / 16s Update .zip)."
             ]
           },
@@ -1400,9 +1400,9 @@
           repo_pack: {
             badge: "Public Repo · 0 DMCA",
             title: "What Lives in the Game Repo",
-            desc: "Each game's public repository contains ZERO proprietary code and ZERO keys — only the generic runtime and JSON/hook instructions.",
+            desc: "Each game's public repository contains ZERO proprietary code and ZERO keys — only the dedicated clean eboot.bin and JSON/hook instructions.",
             bullets: [
-              "Universal eboot.bin (20–31 MiB): 0 game symbols (verified via llvm-nm), 0 PT_TLS, valid FSELF.",
+              "Dedicated clean eboot.bin (20–33 MiB): 0 game bytes/symbols (verified via llvm-nm), 0 PT_TLS, custom per-game PS5 menu & LSFG, Ed25519-signed FSELF.",
               "Game recipe (<500 KB): manifest.json, <game>_hooks.cpp, sites-main.txt, param.json, .ini.",
               "Shared toolchain (one-time): rhn-nxrt-lifter.elf (27 MiB) + Clang 18 builder (93 MiB) + rhn-nxrt-shaders.elf (2.8 MiB)."
             ]
@@ -1471,7 +1471,7 @@
             title: "Clean 2-Folder Layout on PS5",
             desc: "Cleanly separates the executable runtime (Folder 1) from compiled game code, dump assets, shaders, and saves (Folder 2).",
             bullets: [
-              "Folder 1 (/mnt/ext1/homebrew/PPSA…/): universal eboot.bin (20–31 MiB), manifest.json, param.json, 4K BC7 DDS cover.",
+              "Folder 1 (/mnt/ext1/homebrew/PPSA…/): dedicated clean eboot.bin (20–33 MiB, Ed25519), manifest.json, param.json, 4K BC7 DDS cover.",
               "Folder 2 (/mnt/ext1/<game>-ps5/): <game>_code.so, game/ (dump), shader_cache/, saves/.",
               "Reinstalling artwork or updating eboot.bin never touches saves or shader caches."
             ]
@@ -1491,7 +1491,7 @@
             title: "Fast Update: eboot.bin only (10s) or Update .zip (16s)",
             desc: "Supports two ultra-fast update paths both Online (1-click in the Hub) and Offline (uploading from PC to :7777), with zero full-game rebuild:",
             bullets: [
-              "eboot.bin only (10s): for runtime, FPS, Mesa RADV, memory, audio, or movie updates where *_code.so and the recipe didn't change. One eboot.bin updates the entire family.",
+              "eboot.bin only (10s): for runtime, FPS, PS5 menu, LSFG, Mesa RADV, memory, audio, or movie updates where *_code.so and the recipe didn't change. Hot-swaps the port's dedicated eboot.bin in seconds.",
               "Update .zip (16s): for updates that also ship a new manifest.json, .ini, or hooks.cpp. Unpacks automatically and incrementally rebuilds ONLY hooks.cpp + relinks *_code.so, reusing 99.8% of cached .o files.",
               "Zero ARM64 re-lift: your SPIR-V shader cache and saves/ remain 100% intact."
             ]
