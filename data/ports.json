@@ -156,22 +156,23 @@
     "author": "Cloudiny",
     "repo": "Cloudiny/xc3n2-ps5-recomp",
     "has_gui": false,
-    "default_res": "2560x1440",
-    "default_render_res": "2560x1440",
+    "default_res": "3840x2160",
+    "default_render_res": "3840x2160",
     "default_upscaler": "native",
-    "scaling_mode": "native_1440p",
+    "scaling_mode": "native_4k",
     "romfs_mode": "loose",
     "default_fps_cap": 60,
     "default_framegen": "off",
     "default_fps_hud": true,
     "default_hud_pos": "bottom_left",
     "supports_framegen": false,
+    "supports_lsfg": true,
     "supports_fps_hud": true,
     "supports_hud_position": true,
-    "youtube_id": "mUnLvQ3nNR0",
+    "youtube_id": "806kh7BmWpA",
     "status": "playable",
-    "resolution": "1440p → 4K / Native 4K",
-    "fps": "~50 FPS avg (35–60)",
+    "resolution": "Native 4K (3840×2160)",
+    "fps": "57–60 FPS (LSFG) · 45–57 Native",
     "accent": "#c82333",
     "accent2": "#f5c451",
     "badges": [
@@ -179,20 +180,20 @@
       "builders"
     ],
     "highlights_en": [
-      "1h continuous real PS5 gameplay verified (~50 FPS avg, 60 FPS menus, zero stutters)",
-      "1440p → 4K HDMI + 4K Native with automatic DMEM trim & 32,138 offline SPIR-V shaders",
-      "Auto PS5 language, 4K VP9 movies, 48 kHz audio & per-user PS5 Save Manager"
+      "Native 4K (3840×2160) default: 45–57 FPS real lifted smoothly to 57–60 FPS with Adaptive 60 Hz LSFG",
+      "Dedicated clean-room Ouroboros PS5 Menu, L3+R3 Minimal HUD (60FPS | 4K) & 32,138 offline SPIR-V shaders",
+      "Auto PS5 language, 4K VP9 movies, 48 kHz audio (0 underruns) & per-user PS5 Save Manager"
     ],
     "highlights_es": [
-      "1h continua de gameplay real en PS5 (~50 FPS prom., 60 FPS menús, cero tirones)",
-      "1440p → 4K HDMI + 4K Nativo con recorte DMEM automático y 32,138 shaders SPIR-V offline",
-      "Idioma PS5 automático, cinemáticas 4K VP9, audio 48 kHz y gestor de saves por usuario"
+      "4K Nativo (3840×2160) por defecto: 45–57 FPS reales elevados a 57–60 FPS con LSFG Adaptive 60 Hz",
+      "Menú Ouroboros PS5 dedicado, HUD minimalista L3+R3 (60FPS | 4K) y 32,138 shaders SPIR-V offline",
+      "Idioma PS5 automático, cinemáticas 4K VP9, audio 48 kHz (0 cortes) y gestor de saves por usuario"
     ],
-    "summary_en": "Native PS5 static recompilation of Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) built on oakosb/xc3-ns2-recomp (nxrecomp/nxrt). Verified across 1 hour of continuous gameplay at 1440p → 4K (~50 FPS avg, zero stutters, 0 crashes) with Native 4K support. Deeper late-game zones still need testing — PRs and bug reports are welcome!",
-    "summary_es": "Recompilación estática nativa para PS5 de Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) sobre la base oakosb/xc3-ns2-recomp (nxrecomp/nxrt). Verificado en 1 hora continua a 1440p → 4K (~50 FPS prom., cero tirones, 0 crashes) con opción 4K nativo. ¡PRs y reportes de zonas avanzadas son bienvenidos!",
+    "summary_en": "Native PS5 static recompilation of Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) running at Native 4K (3840×2160) at 45–57 FPS real and 57–60 FPS with Lossless Scaling Adaptive 60 Hz (zero FIFO latch, 0 audio underruns, 0 crashes). Built 100% on-PS5 via PS5RecompHub v1.0.0 with Ouroboros PS5 Menu and L3+R3 Minimal HUD.",
+    "summary_es": "Recompilación estática nativa para PS5 de Xenoblade Chronicles 3 – Switch 2 Edition (v3.0.0) en 4K Nativo (3840×2160) a 45–57 FPS reales y 57–60 FPS con Lossless Scaling Adaptive 60 Hz (0 cortes de audio, 0 crashes). Compilación 100% en PS5 vía PS5RecompHub v1.0.0 con menú Ouroboros y HUD minimalista L3+R3.",
     "source_platform": "SW2",
     "eboot_source": "universal",
-    "universal_eboot": "ps5recomphub_nxrt",
+    "universal_eboot": "ps5recomphub_xc3n2",
     "universal_eboot_min_version": "1.0.0"
   },
   {
