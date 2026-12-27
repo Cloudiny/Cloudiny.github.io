@@ -6,8 +6,8 @@
     "id": "hub",
     "filename": "ps5recomphub.elf",
     "kind": "elf64",
-    "size_bytes": 5854960,
-    "sha256": "fdb85543158fd762ea7d4996347b53d6bd40ef80590862f97c2272c0516fbb13",
+    "size_bytes": 5906128,
+    "sha256": "2ec156e3d6d1eb0b0d2b73354b34d71732f596965ee6ed149cd531cdfe8a7694",
     "pt_tls_count": 0,
     "description": "PS5RecompHub native host payload ELF (0 PT_TLS)"
   },
@@ -24,8 +24,8 @@
       "id": "totk",
       "filename": "ps5recomphub-runtime-totk.eboot.bin",
       "kind": "fself",
-      "size_bytes": 28970765,
-      "sha256": "00075665d32d43d4eb9818e7bee0acfb789bf268c6c74a39fa6005b4a113c181",
+      "size_bytes": 28971405,
+      "sha256": "481870db18eb8503f8333e86f2101afa677555e072b154b6e77bc2de5d391022",
       "description": "Dedicated clean static C11 runtime + Vulkan backend (totk)"
     },
     {
