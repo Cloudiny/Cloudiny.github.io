@@ -242,6 +242,35 @@ class ValidateCommunityPortsTests(unittest.TestCase):
         errs_bad_wip = self._run_static([bad_yt_wip])
         self.assertTrue(any("youtube_id" in e for e in errs_bad_wip), errs_bad_wip)
 
+    def test_youtube_video_id_primary_and_omit_values_with_legacy_alias(self) -> None:
+        # Primary youtube_video_id accepted on playable community port without youtube_id
+        primary_playable = _valid_entry(youtube_video_id="dQw4w9WgXcQ")
+        primary_playable.pop("youtube_id")
+        self.assertEqual(self._run_static([primary_playable]), [])
+
+        # WIP community port can omit video using false, null, or ""
+        for omit_val in (False, None, ""):
+            wip_omit = _valid_entry(status="wip", youtube_video_id=omit_val)
+            wip_omit.pop("youtube_id")
+            self.assertEqual(self._run_static([wip_omit]), [], f"Expected {omit_val!r} to be allowed on WIP")
+
+            wip_legacy_omit = _valid_entry(status="wip", youtube_id=omit_val)
+            self.assertEqual(self._run_static([wip_legacy_omit]), [], f"Expected legacy {omit_val!r} to be allowed on WIP")
+
+        # Playable community port still requires a valid 11-char ID even when false/null/"" is passed
+        for omit_val in (False, None, ""):
+            playable_omit = _valid_entry(youtube_video_id=omit_val)
+            playable_omit.pop("youtube_id")
+            errs = self._run_static([playable_omit])
+            self.assertTrue(any("youtube_video_id" in e for e in errs), f"Expected playable rejection for {omit_val!r}, got {errs}")
+
+        # Boolean true, numbers, or invalid 11-char format rejected on youtube_video_id
+        for bad_val in (True, 12345, "short1", "not!valid!id"):
+            bad_wip = _valid_entry(status="wip", youtube_video_id=bad_val)
+            bad_wip.pop("youtube_id")
+            errs = self._run_static([bad_wip])
+            self.assertTrue(any("youtube_video_id" in e for e in errs), f"Expected rejection for {bad_val!r}, got {errs}")
+
     def test_rejects_scaling_inconsistencies(self) -> None:
         # native_4k with 1440p render
         e1 = self._run_static([

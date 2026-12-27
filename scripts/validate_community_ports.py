@@ -43,6 +43,7 @@ ALLOWED_KEYS = frozenset(
         "supports_hud_position",
         "supports_mods",
         "gamebanana_game_id",
+        "youtube_video_id",
         "youtube_id",
         "status",
         "resolution",
@@ -448,18 +449,36 @@ def validate_entry_static(
     if fallback_repo and not REPO_RE.fullmatch(fallback_repo):
         errors.append(f"{prefix}: fallback_repo must be 'owner/repo' (Codeberg)")
 
-    raw_yt = entry.get("youtube_id")
-    yt = raw_yt.strip() if isinstance(raw_yt, str) else ""
-    if raw_yt is not None and not isinstance(raw_yt, str):
-        errors.append(f"{prefix}: youtube_id must be a string")
-    elif yt and not YT_ID_RE.fullmatch(yt):
-        errors.append(f"{prefix}: invalid youtube_id {yt!r} (must be exactly 11 chars [A-Za-z0-9_-])")
-    elif status == "playable" and not yt:
+    yt = ""
+    had_yt_error = False
+    for yt_key in ("youtube_video_id", "youtube_id"):
+        if yt_key not in entry:
+            continue
+        raw_yt = entry[yt_key]
+        if raw_yt is None or raw_yt is False:
+            continue
+        if not isinstance(raw_yt, str):
+            errors.append(f"{prefix}: {yt_key} must be an 11-char string, false, or null")
+            had_yt_error = True
+            continue
+        val = raw_yt.strip()
+        if not val:
+            continue
+        if not YT_ID_RE.fullmatch(val):
+            errors.append(f"{prefix}: invalid {yt_key} {val!r} (must be exactly 11 chars [A-Za-z0-9_-])")
+            had_yt_error = True
+            continue
+        if not yt and not (yt_key == "youtube_id" and entry.get("youtube_video_id") is False):
+            yt = val
+
+    if status == "playable" and not yt and not had_yt_error:
         if is_official:
             if warnings is not None:
-                warnings.append(f"{prefix} ({pid}): playable official port omits 'youtube_id'")
+                warnings.append(f"{prefix} ({pid}): playable official port omits 'youtube_video_id'")
         else:
-            errors.append(f"{prefix}: playable community port requires valid 11-char 'youtube_id'")
+            errors.append(
+                f"{prefix}: playable community port requires valid 11-char 'youtube_video_id' (or legacy 'youtube_id')"
+            )
 
     # Universal eboot & platform contract
     if entry["source_platform"] not in VALID_SOURCE_PLATFORMS:

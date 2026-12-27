@@ -286,6 +286,14 @@ function applyI18n() {
   renderPorts();
 }
 
+function getPortYoutubeId(p) {
+  if (!p || typeof p !== "object") return "";
+  if (p.youtube_video_id === false) return "";
+  const primary = typeof p.youtube_video_id === "string" ? p.youtube_video_id.trim() : "";
+  if (primary) return primary;
+  return typeof p.youtube_id === "string" ? p.youtube_id.trim() : "";
+}
+
 function renderPorts() {
   const grid = document.getElementById("ports-grid");
   const q = state.query.trim().toLowerCase();
@@ -331,17 +339,18 @@ function renderPorts() {
           : p.status === "wip"
             ? `<span class="status-pill status-pill-wip">${t("status_wip")}</span>`
             : `<span class="status-pill">${t("status_playable")}</span>`;
-      const videoThumb = p.youtube_id
+      const ytId = getPortYoutubeId(p);
+      const videoThumb = ytId
         ? `
-          <button type="button" class="card-video-wrap" data-yt-id="${escapeHtml(p.youtube_id)}" data-yt-title="${escapeHtml(p.name)} (${escapeHtml(p.title_id)})" aria-label="${t("btn_video")} — ${escapeHtml(p.name)}">
-            <img class="card-video-img" src="https://i.ytimg.com/vi/${encodeURIComponent(p.youtube_id)}/hqdefault.jpg" alt="${escapeHtml(p.name)} PS5 Gameplay" loading="lazy" />
+          <button type="button" class="card-video-wrap" data-yt-id="${escapeHtml(ytId)}" data-yt-title="${escapeHtml(p.name)} (${escapeHtml(p.title_id)})" aria-label="${t("btn_video")} — ${escapeHtml(p.name)}">
+            <img class="card-video-img" src="https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="${escapeHtml(p.name)} PS5 Gameplay" loading="lazy" />
             <span class="card-video-play" aria-hidden="true">▶</span>
             <span class="card-video-badge">${t("video_badge")}</span>
           </button>
         `
         : "";
-      const videoAction = p.youtube_id
-        ? `<button type="button" class="card-btn card-btn-yt" data-yt-id="${escapeHtml(p.youtube_id)}" data-yt-title="${escapeHtml(p.name)} (${escapeHtml(p.title_id)})">${t("btn_video")}</button>`
+      const videoAction = ytId
+        ? `<button type="button" class="card-btn card-btn-yt" data-yt-id="${escapeHtml(ytId)}" data-yt-title="${escapeHtml(p.name)} (${escapeHtml(p.title_id)})">${t("btn_video")}</button>`
         : "";
       const repoActions = hasRepo
         ? `

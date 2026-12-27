@@ -19,9 +19,9 @@ Every Pull Request is automatically checked by CI (`validate-ports.yml`) and man
 5. **ShadowMount+ Unique Title ID & Identifiers Rule:**
    - Every port must declare a globally unique `title_id` (`PPSAxxxxx`), `id`, `repo`, and `data_slug` across both `data/ports.json` and `data/community_ports.json`.
    - **ShadowMount+ Safety:** Duplicate `title_id` values cause UFS2 `.ffpkg` and `/homebrew/<TITLE_ID>` mount collisions on real PS5 hardware and are strictly rejected by the validator.
-6. **Mandatory `author` & Gameplay Video Proof (`youtube_id`) + Optional Codeberg Mirror (`fallback_repo`):**
+6. **Mandatory `author` & Gameplay Video Proof (`youtube_video_id`) + Optional Codeberg Mirror (`fallback_repo`):**
    - Set `"author": "YourGitHubHandle"` (non-empty; cannot spoof `"Cloudiny"`).
-   - Set `"youtube_id": "<11-char YouTube video ID>"` (**strictly required for all `"status": "playable"` community ports**, and format-validated `^[A-Za-z0-9_-]{11}$` whenever present on any port) to display a real PS5 hardware gameplay preview thumbnail and embedded player on both the web catalog and `PS5RecompHub`.
+   - Set `"youtube_video_id": "<11-char YouTube video ID>"` (11-character YouTube video ID matching `^[A-Za-z0-9_-]{11}$`, or `false` to omit the preview video on WIP entries; `youtube_id` remains accepted as a legacy alias). **Strictly required for all `"status": "playable"` community ports** to display a real PS5 hardware gameplay preview thumbnail and embedded player on both the web catalog and `PS5RecompHub`.
    - If you also mirror your releases on Codeberg, set `"fallback_repo": "owner/repo"` (which is also audited by the same anti-DMCA & SHA-256 validator) so `PS5RecompHub` can fall back automatically if GitHub is unreachable.
 7. **Bundled Hub Software & New Dependencies:**
    - `PS5RecompHub` bundles `clang-20`/`lld-20`, `gcc-13`/`g++-13`, `make`, `ninja`, `ps5-kit-v1`, `glslang-tools`, `libvulkan-dev`, `libopus-dev`, `glslang-dev`, `libshaderc-dev`, `libvulkan-memory-allocator-dev`, `.NET 10.0` (`dotnet`), `zstd`, `p7zip-full`, and Python 3.12 (`capstone`, `lz4`, `numpy`, `Pillow`).
@@ -37,7 +37,7 @@ Starting with **PS5RecompHub v1.0.0** (both Desktop Hub and native PS5 `RecompHu
 |---|---|---|---|
 | `author` | **Yes** | `"YourHandle"` | Non-empty maintainer handle (cannot spoof `"Cloudiny"`). |
 | `repo` | **Yes** | `"owner/repo"` | Public GitHub repository (cannot be under `Cloudiny/` for community ports). |
-| `youtube_id` | **Playable: Yes** | 11-char `[A-Za-z0-9_-]{11}` | Real PS5 gameplay video ID. Required for `"status": "playable"` community ports; format-checked whenever provided. |
+| `youtube_video_id` | **Playable: Yes** | 11-char `[A-Za-z0-9_-]{11}` or `false` | Real PS5 gameplay video ID (11-character YouTube video ID, or `false` to omit the preview video; `youtube_id` remains accepted as a legacy alias). Required for `"status": "playable"` community ports; format-checked whenever provided. |
 | `source_platform` | **Yes** | `"SW"` or `"SW2"` | Source console generation (`"SW"` = Switch 1, `"SW2"` = Switch 2). |
 | `eboot_source` | **Yes** | `"custom"` | Dedicated clean per-port `ps5recomphub-runtime-<slug>.eboot.bin` (`~20–33 MiB`, 0 lifted game symbols, 0 game bytes, 0 `PT_TLS`, valid signed FSELF, custom per-game PS5 menu/palette/LSFG). |
 | `custom_eboot_url` | **Yes** | `"https://..."` | Direct HTTPS release asset URL for the port's dedicated clean `ps5recomphub-runtime-<slug>.eboot.bin`. |
@@ -81,7 +81,7 @@ Before submitting your Pull Request, export and attach the hardware-verified **P
   "author_url": "https://github.com/YourGitHubHandle",
   "repo": "YourGitHubHandle/mygame-ps5-recomp",
   "fallback_repo": "YourGitHubHandle/mygame-ps5-recomp",
-  "youtube_id": "dQw4w9WgXcQ",
+  "youtube_video_id": "dQw4w9WgXcQ",
   "data_slug": "mygame-ps5",
   "has_gui": false,
   "default_res": "3840x2160",
@@ -116,6 +116,8 @@ Before submitting your Pull Request, export and attach the hardware-verified **P
   "summary_en": "Community-maintained native PS5 static recompilation of My Example Game running at 1440p -> 4K 60 FPS on real PS5 hardware."
 }
 ```
+
+> **Note (`youtube_video_id`):** Use an 11-character YouTube video ID (e.g. `"dQw4w9WgXcQ"`), or `false` to omit the preview video (for `"status": "wip"` entries; `"status": "playable"` community ports require a valid 11-character video ID). Legacy `"youtube_id"` remains accepted as a backwards-compatible alias.
 
 ---
 
