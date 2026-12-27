@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "product": "PS5RecompHub",
+  "version": "1.0.0",
+  "hub_payload": {
+    "id": "hub",
+    "filename": "ps5recomphub.elf",
+    "kind": "elf64",
+    "size_bytes": 5854960,
+    "sha256": "fdb85543158fd762ea7d4996347b53d6bd40ef80590862f97c2272c0516fbb13",
+    "pt_tls_count": 0,
+    "description": "PS5RecompHub native host payload ELF (0 PT_TLS)"
+  },
+  "hub_icon": {
+    "id": "icon",
+    "filename": "ps5recomphub.png",
+    "kind": "png",
+    "size_bytes": 274445,
+    "sha256": "eb0526ba7cea50664c5b373ecccc29572708ca070d5ef956eb2c8bc65d46aa4e",
+    "description": "PS5RecompHub official icon (512x512 RGB PNG)"
+  },
+  "runtimes": [
+    {
+      "id": "totk",
+      "filename": "ps5recomphub-runtime-totk.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 28970765,
+      "sha256": "00075665d32d43d4eb9818e7bee0acfb789bf268c6c74a39fa6005b4a113c181",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend (totk)"
+    },
+    {
+      "id": "dkb",
+      "filename": "ps5recomphub-runtime-dkb.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 28970797,
+      "sha256": "e010c72ae2427493ac3f67e538188f62e5203e433fac69a733bb5e7e75040c59",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend (dkb)"
+    },
+    {
+      "id": "hwai",
+      "filename": "ps5recomphub-runtime-hwai.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 26971581,
+      "sha256": "02849eb99a0cea7a2d2033812120a341ef1f40e166cba3ca0ec7d126500127fc",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend + chat:u/hwopus (hwai)"
+    },
+    {
+      "id": "eow",
+      "filename": "ps5recomphub-runtime-eow.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 24610509,
+      "sha256": "b7aae5aed9c184df8cadc3902f351f2ba2552bd8135c560e36849f495d80ee4a",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend (eow)"
+    },
+    {
+      "id": "orbitals",
+      "filename": "ps5recomphub-runtime-orbitals.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 20823613,
+      "sha256": "39d86e05ed2d38c0f7419f09f25fc9181be470b18426fa40dddadd5efefe47d4",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend + FG2X (orbitals)"
+    },
+    {
+      "id": "bayo2",
+      "filename": "ps5recomphub-runtime-bayo2.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 21612573,
+      "sha256": "89d4c2c5b0b7c7c43fbe1e7dd281127f89f155d085078ca374ef830c75b54ee8",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend (bayo2)"
+    },
+    {
+      "id": "bayo3",
+      "filename": "ps5recomphub-runtime-bayo3.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 26954237,
+      "sha256": "0e999ae6ac33b3f0344ab4017340d7f9a705fd2f6a2f81fecff467d6a72acaf8",
+      "description": "Dedicated clean static C11 runtime + Vulkan backend (bayo3)"
+    },
+    {
+      "id": "fefw",
+      "filename": "ps5recomphub-runtime-fefw.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 28727597,
+      "sha256": "495df83e68188c39079cd3563ea1196702d420de6afe440348c5ce85b08ac265",
+      "description": "Dedicated clean static C++20 runtime + Vulkan backend (fefw)"
+    },
+    {
+      "id": "xc3n2",
+      "filename": "ps5recomphub-runtime-xc3n2.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 34136653,
+      "sha256": "16c563a288fbf90e82e20bf2513873bbeb57aefcf30dd9458c835bd33a986079",
+      "description": "Dedicated clean static C++20 runtime + Vulkan backend (xc3n2)"
+    },
+    {
+      "id": "m4b",
+      "filename": "ps5recomphub-runtime-m4b.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 34233549,
+      "sha256": "73841428cdf0ddc4b329157f5329dfeccb266d0859c04e97b299eff0fedd672c",
+      "description": "Dedicated clean static C++20 runtime + Vulkan backend (m4b)"
+    },
+    {
+      "id": "smpj",
+      "filename": "ps5recomphub-runtime-smpj.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 34239709,
+      "sha256": "6d03da5028e70fb81e7bf63c40fd24f5e0beafa0fe61287e41c58230a97116b2",
+      "description": "Dedicated clean static C++20 runtime + Vulkan backend (smpj)"
+    },
+    {
+      "id": "yosh",
+      "filename": "ps5recomphub-runtime-yosh.eboot.bin",
+      "kind": "fself",
+      "size_bytes": 34091661,
+      "sha256": "b8c8f63e4edc57c78dc3438a99f39230285bd099b6f21d60b7d0054ce7a2c86b",
+      "description": "Dedicated clean static C++20 runtime + Vulkan backend (yosh)"
+    }
+  ]
+}
