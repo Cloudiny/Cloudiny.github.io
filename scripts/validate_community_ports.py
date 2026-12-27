@@ -63,7 +63,7 @@ ALLOWED_KEYS = frozenset(
     }
 )
 
-OFFICIAL_EXTRA_KEYS = frozenset({"release_soon"})
+OFFICIAL_EXTRA_KEYS = frozenset({"release_soon", "supports_lsfg", "version"})
 
 COMMON_REQUIRED_KEYS = (
     "id",
@@ -146,7 +146,7 @@ VALID_FPS_CAP = frozenset({30, 60, 120})
 VALID_FRAMEGEN = frozenset({"off", "fsr3"})
 VALID_HUD_POS = frozenset({"top_right", "top_center", "top_left", "bottom_left", "bottom_right"})
 VALID_STATUS = frozenset({"playable", "wip"})
-VALID_BADGES = frozenset({"60fps", "framegen", "mods", "ffpkg", "builders"})
+VALID_BADGES = frozenset({"60fps", "framegen", "mods", "ffpkg", "builders", "lsfg", "on-ps5"})
 VALID_SOURCE_PLATFORMS = frozenset({"SW", "SW2"})
 VALID_EBOOT_SOURCES = frozenset({"universal", "custom"})
 
@@ -500,6 +500,10 @@ def validate_entry_static(
             errors.append(f"{prefix}: {bkey} must be boolean")
     if "supports_mods" in entry and not isinstance(entry["supports_mods"], bool):
         errors.append(f"{prefix}: supports_mods must be boolean")
+    if "supports_lsfg" in entry and not isinstance(entry["supports_lsfg"], bool):
+        errors.append(f"{prefix}: supports_lsfg must be boolean")
+    if "version" in entry and (not isinstance(entry["version"], str) or not entry["version"].strip()):
+        errors.append(f"{prefix}: version must be a non-empty string")
     if entry["supports_framegen"] is False and entry["default_framegen"] != "off":
         errors.append(f"{prefix}: default_framegen must be 'off' when supports_framegen is false")
     if "gamebanana_game_id" in entry and (
@@ -514,9 +518,10 @@ def validate_entry_static(
     if eboot_source == "universal":
         if runtimes_by_id is not None:
             if ue_str not in runtimes_by_id:
-                errors.append(
-                    f"{prefix}: unknown universal_eboot {ue_str!r} (expected one of {sorted(runtimes_by_id.keys())})"
-                )
+                if not (is_official and ue_str == f"ps5recomphub_{pid}"):
+                    errors.append(
+                        f"{prefix}: unknown universal_eboot {ue_str!r} (expected one of {sorted(runtimes_by_id.keys())})"
+                    )
             else:
                 rt = runtimes_by_id[ue_str]
                 supported_up = {str(u).lower() for u in rt.get("upscalers_supported", [])}

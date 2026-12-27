@@ -863,77 +863,55 @@
           <div id="insp-bullets" class="insp-bullets"></div>
         </section>
 
-        <!-- Dedicated Clean eboot.bin Profiles per Port -->
+        <!-- Dedicated Clean eboot.bin Contract (Per-Port) -->
         <section class="card panel-pad">
           <div class="panel-header">
-            <h3 id="ui-table-title" class="table-title sketch-font">eboot.bin Dedicados por Port</h3>
+            <h3 id="ui-table-title" class="table-title sketch-font">Contrato Clean eboot.bin (Por Port)</h3>
             <span id="ui-table-total" class="table-total mono">~20–33 MiB c/u</span>
           </div>
           <div class="family-list">
             <div class="family-item">
               <div class="family-row">
-                <span class="family-name mono">ps5recomphub-runtime-nxrt.eboot.bin</span>
-                <span id="fam-0-meta" class="mono">32.6 MiB</span>
+                <span id="fam-0-name" class="family-name mono">ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</span>
+                <span id="fam-0-meta" class="mono">~20–33 MiB</span>
               </div>
               <div class="bar-track">
                 <div class="bar-fill" style="width: 100%; background: var(--chart-1);"></div>
               </div>
-              <div id="fam-0-games" class="family-games">Runtime C++20 limpio dedicado por port (menú PS5 y LSFG propios)</div>
+              <div id="fam-0-games" class="family-games">FSELF firmado dedicado por port · 0 símbolos levantados, 0 bytes del juego, 0 PT_TLS</div>
             </div>
 
             <div class="family-item">
               <div class="family-row">
-                <span class="family-name mono">ps5recomphub-runtime-las.eboot.bin</span>
-                <span id="fam-1-meta" class="mono">27.5 MiB</span>
+                <span id="fam-1-name" class="family-name mono">Menú PS5, Paleta y LSFG Propios</span>
+                <span id="fam-1-meta" class="mono">Por Juego</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 84%; background: var(--chart-2);"></div>
+                <div class="bar-fill" style="width: 82%; background: var(--chart-2);"></div>
               </div>
-              <div id="fam-1-games" class="family-games">Runtime C11 limpio dedicado por port (menú PS5 y LSFG propios)</div>
+              <div id="fam-1-games" class="family-games">Control Deck, paleta visual y LSFG Lossless opcional dedicados para cada port</div>
             </div>
 
             <div class="family-item">
               <div class="family-row">
-                <span class="family-name mono">ps5recomphub-runtime-c1.eboot.bin</span>
-                <span id="fam-2-meta" class="mono">25.8 MiB</span>
+                <span id="fam-2-name" class="family-name mono">runtimes_manifest.json + SHA256SUMS.txt</span>
+                <span id="fam-2-meta" class="mono">Ed25519</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 79%; background: var(--chart-3);"></div>
+                <div class="bar-fill" style="width: 68%; background: var(--chart-3);"></div>
               </div>
-              <div id="fam-2-games" class="family-games">Runtime C11 limpio dedicado (Perfil C1 · Ed25519)</div>
+              <div id="fam-2-games" class="family-games">Firmados con Ed25519 por el Hub para Build PS5 en 1 clic y Fast Update en 2s</div>
             </div>
 
             <div class="family-item">
               <div class="family-row">
-                <span class="family-name mono">ps5recomphub-runtime-c2.eboot.bin</span>
-                <span id="fam-3-meta" class="mono">23.6 MiB</span>
+                <span id="fam-3-name" class="family-name mono">+ Upload Dev Port (.zip) → PR</span>
+                <span id="fam-3-meta" class="mono">DEV · Guard</span>
               </div>
               <div class="bar-track">
-                <div class="bar-fill" style="width: 72%; background: var(--chart-4);"></div>
+                <div class="bar-fill" style="width: 55%; background: var(--chart-5);"></div>
               </div>
-              <div id="fam-3-games" class="family-games">Runtime C11 limpio dedicado (Perfil C2 · Ed25519)</div>
-            </div>
-
-            <div class="family-item">
-              <div class="family-row">
-                <span class="family-name mono">ps5recomphub-runtime-c3.eboot.bin</span>
-                <span id="fam-4-meta" class="mono">19.8 MiB</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width: 61%; background: var(--chart-5);"></div>
-              </div>
-              <div id="fam-4-games" class="family-games">Runtime C11 limpio dedicado (Perfil C3 · Ed25519)</div>
-            </div>
-
-            <div class="family-item">
-              <div class="family-row">
-                <span class="family-name mono">ps5recomphub-runtime-c4.eboot.bin</span>
-                <span id="fam-5-meta" class="mono">19.8 MiB</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width: 61%; background: var(--chart-6);"></div>
-              </div>
-              <div id="fam-5-games" class="family-games">Runtime C11 limpio dedicado (Perfil C4 · Ed25519)</div>
+              <div id="fam-3-games" class="family-games">Prueba local con etiqueta DEV y guardia de colisión de Title ID antes del PR</div>
             </div>
           </div>
           <div id="ui-table-foot" class="table-foot"></div>
@@ -976,25 +954,27 @@
         },
         canvasHint: "Haz clic en cualquier bloque para inspeccionar archivos, tamaños reales y rutas PS5",
         inspLabel: "Inspector del Bloque",
-        tableTitle: "eboot.bin Dedicados por Port",
+        tableTitle: "Contrato Clean eboot.bin (Por Port)",
         tableTotal: "~20–33 MiB c/u",
+        familyNames: [
+          "ps5recomphub-runtime-<slug>.eboot.bin",
+          "Menú PS5, Paleta y LSFG Propios",
+          "runtimes_manifest.json + SHA256SUMS.txt",
+          "+ Upload Dev Port (.zip) → PR"
+        ],
         familyMeta: [
-          "32.6 MiB",
-          "27.5 MiB",
-          "25.8 MiB",
-          "23.6 MiB",
-          "19.8 MiB",
-          "19.8 MiB"
+          "~20–33 MiB",
+          "Por Juego",
+          "Ed25519",
+          "DEV · Guard"
         ],
         familyDescriptions: [
-          "Runtime C++20 limpio dedicado por port (menú PS5 y LSFG propios)",
-          "Runtime C11 limpio dedicado por port (menú PS5 y LSFG propios)",
-          "Runtime C11 limpio dedicado (Perfil C1 · Ed25519)",
-          "Runtime C11 limpio dedicado (Perfil C2 · Ed25519)",
-          "Runtime C11 limpio dedicado (Perfil C3 · Ed25519)",
-          "Runtime C11 limpio dedicado (Perfil C4 · Ed25519)"
+          "FSELF firmado dedicado por port · 0 símbolos levantados, 0 bytes del juego, 0 PT_TLS",
+          "Control Deck, paleta visual y LSFG Lossless opcional dedicados para cada port",
+          "Firmados con Ed25519 por el Hub para Build PS5 en 1 clic y Fast Update en 2s",
+          "Prueba local con etiqueta DEV y guardia de colisión de Title ID antes del PR"
         ],
-        tableFootHtml: "Cada port compila y firma con Ed25519 su propio <code>eboot.bin</code> limpio (~20–33 MiB; 0 bytes del juego, con menú PS5 y LSFG propios) — el usuario <b>solo descarga el de su juego</b> (~10 MiB comprimido en .zip).",
+        tableFootHtml: "Cada port entrega su propio <code>ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</code> limpio y firmado con Ed25519 (~20–33 MiB; 0 bytes/símbolos del juego, 0 <code>PT_TLS</code>) — el usuario <b>solo descarga el de su juego</b>.",
         lanes: {
           "lane-1": "1. INICIO & DESCARGA (PC / NUBE)",
           "lane-2": "2. COMPILACIÓN 100% EN PS5 (SIN PC)",
@@ -1253,25 +1233,27 @@
         },
         canvasHint: "Click any block to inspect files, real sizes, and PS5 paths",
         inspLabel: "Block Inspector",
-        tableTitle: "Dedicated Per-Port eboot.bin Profiles",
+        tableTitle: "Dedicated Clean eboot.bin Contract (Per-Port)",
         tableTotal: "~20–33 MiB each",
+        familyNames: [
+          "ps5recomphub-runtime-<slug>.eboot.bin",
+          "Custom PS5 Menu, Palette & LSFG",
+          "runtimes_manifest.json + SHA256SUMS.txt",
+          "+ Upload Dev Port (.zip) → PR"
+        ],
         familyMeta: [
-          "32.6 MiB",
-          "27.5 MiB",
-          "25.8 MiB",
-          "23.6 MiB",
-          "19.8 MiB",
-          "19.8 MiB"
+          "~20–33 MiB",
+          "Per-Game",
+          "Ed25519",
+          "DEV · Guard"
         ],
         familyDescriptions: [
-          "Dedicated clean C++20 per-port runtime (custom PS5 menu & LSFG)",
-          "Dedicated clean C11 per-port runtime (custom PS5 menu & LSFG)",
-          "Dedicated clean C11 backend (Profile C1 · Ed25519)",
-          "Dedicated clean C11 backend (Profile C2 · Ed25519)",
-          "Dedicated clean C11 backend (Profile C3 · Ed25519)",
-          "Dedicated clean C11 backend (Profile C4 · Ed25519)"
+          "Dedicated signed FSELF per port · 0 lifted game symbols, 0 game bytes, 0 PT_TLS",
+          "Custom per-game PS5 Control Deck, palette & optional Lossless LSFG",
+          "Hub Ed25519-signed manifest & checksums for 1-click Build PS5 & 2s Fast Updates",
+          "Local testing with DEV badge & Title ID collision guard before opening a PR"
         ],
-        tableFootHtml: "Each port ships its own dedicated, Ed25519-signed clean <code>eboot.bin</code> (~20–33 MiB; 0 game bytes, custom per-game PS5 menu &amp; LSFG) — users <b>only download the one for their game</b> (~10 MiB zipped).",
+        tableFootHtml: "Each port ships its own dedicated, Ed25519-signed clean <code>ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</code> (~20–33 MiB; 0 game bytes/symbols, 0 <code>PT_TLS</code>) — users <b>only download the one for their game</b>.",
         lanes: {
           "lane-1": "1. START & DOWNLOAD (PC / CLOUD)",
           "lane-2": "2. 100% ON-PS5 BUILD (NO PC)",
@@ -1624,8 +1606,15 @@
       document.getElementById("ui-table-title").textContent = t.tableTitle;
       document.getElementById("ui-table-total").textContent = t.tableTotal;
 
+      if (Array.isArray(t.familyNames)) {
+        t.familyNames.forEach((txt, i) => {
+          const el = document.getElementById("fam-" + i + "-name");
+          if (el) el.textContent = txt;
+        });
+      }
       t.familyMeta.forEach((txt, i) => {
-        document.getElementById("fam-" + i + "-meta").textContent = txt;
+        const el = document.getElementById("fam-" + i + "-meta");
+        if (el) el.textContent = txt;
       });
       t.familyDescriptions.forEach((txt, i) => {
         const el = document.getElementById("fam-" + i + "-games");

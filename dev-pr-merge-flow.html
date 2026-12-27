@@ -903,7 +903,7 @@
               <rect class="node-halo" x="34" y="60" width="308" height="148" rx="16" fill="var(--chart-1)" filter="url(#halo-blur)"/>
               <rect class="node-box" x="36" y="62" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.4" filter="url(#sketch)"/>
               <text data-svg="dev_upload.0" x="188" y="90" text-anchor="middle" class="sketch-font" font-size="14" font-weight="700" fill="var(--chart-1)">1. Upload Dev Port (.zip)</text>
-              <text data-svg="dev_upload.1" x="188" y="113" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Built-in ps5recomphub_* OR custom</text>
+              <text data-svg="dev_upload.1" x="188" y="113" text-anchor="middle" font-size="11.5" fill="var(--foreground)">Dedicated clean ps5recomphub-runtime-&lt;slug&gt;</text>
               <text data-svg="dev_upload.2" x="188" y="133" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">port_config.json · source_platform</text>
               <text data-svg="dev_upload.3" x="188" y="153" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">"SW" | "SW2" · entry_code_so</text>
               <text data-svg="dev_upload.4" x="188" y="177" text-anchor="middle" font-size="11" fill="var(--chart-1)">Tagged DEV · isolated from Official</text>
@@ -914,7 +914,7 @@
               <rect class="node-halo" x="34" y="232" width="308" height="148" rx="16" fill="var(--chart-4)" filter="url(#halo-blur)"/>
               <rect class="node-box" x="36" y="234" width="304" height="144" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.3" filter="url(#sketch)"/>
               <text data-svg="custom_eboot.0" x="188" y="262" text-anchor="middle" class="sketch-font" font-size="13.5" font-weight="700" fill="var(--chart-4)">Dedicated / Custom eboot.bin</text>
-              <text data-svg="custom_eboot.1" x="188" y="285" text-anchor="middle" font-size="11.5" fill="var(--foreground)">universal_eboot: "custom"</text>
+              <text data-svg="custom_eboot.1" x="188" y="285" text-anchor="middle" font-size="11.5" fill="var(--foreground)">ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</text>
               <text data-svg="custom_eboot.2" x="188" y="305" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">SHA-256 verified atomic hot-swap</text>
               <text data-svg="custom_eboot.3" x="188" y="325" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">Keeps *_code.so · saves/ · .ini intact</text>
               <text data-svg="custom_eboot.4" x="188" y="349" text-anchor="middle" font-size="11" fill="var(--success)">0 game bytes · custom PS5 menu &amp; LSFG · Ed25519</text>
@@ -1064,7 +1064,7 @@
             <div class="gate-row">
               <div>
                 <div class="gate-title mono">eboot.bin SHA-256 + port_config.json</div>
-                <div id="g2-desc" class="gate-desc">universal_eboot &amp; source_platform ("SW"|"SW2")</div>
+                <div id="g2-desc" class="gate-desc">Ed25519 manifest &amp; source_platform ("SW"|"SW2")</div>
               </div>
               <span class="status-chip chip-ok mono">MATCH</span>
             </div>
@@ -1101,7 +1101,7 @@
           <span class="step-num">1</span>
           <div>
             <div id="step-1-title" class="step-title">Declare port_config.json &amp; Upload DEV .zip</div>
-            <div id="step-1-sub" class="step-sub">Pick a built-in <code>ps5recomphub_*</code> runtime or ship <code>universal_eboot: "custom"</code> with <code>source_platform: "SW" | "SW2"</code>.</div>
+            <div id="step-1-sub" class="step-sub">Bundle your dedicated clean <code>ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</code> with <code>port_config.json</code> (<code>source_platform: "SW" | "SW2"</code>) in the DEV <code>.zip</code>.</div>
           </div>
         </div>
         <div class="step-arrow" aria-hidden="true">&rarr;</div>
@@ -1140,7 +1140,7 @@
         },
         modeCaptions: {
           full: "Mostrando: Pipeline Completo de 6 Etapas (DEV → Proof .zip → PR Oficial)",
-          custom: "Mostrando: Ruta de eboot.bin Dedicado o Personalizado (universal_eboot: \"custom\")",
+          custom: "Mostrando: Ruta de eboot.bin Dedicado y Limpio por Port",
           proof: "Mostrando: Historial de 7 Sesiones, Checklist Hardware y Redacción de Privacidad",
           offline: "Mostrando: Exportación 100% Offline del Proof .zip para PS5 sin Internet"
         },
@@ -1163,7 +1163,7 @@
         gateDescs: [
           "Lift/compilación/link clean-room en PS5 (0 errores)",
           "FPS, DMEM/FMEM, draws, logs de build y PNG 4K",
-          "universal_eboot y source_platform (\"SW\" | \"SW2\")",
+          "Manifiesto Ed25519 y source_platform (\"SW\" | \"SW2\")",
           "IPs LAN, usuarios, pass NAS, Bearer y X-Auth-Token",
           "Cero saves/, cero dumps exefs/romfs y cero llaves"
         ],
@@ -1173,7 +1173,7 @@
         steps: [
           {
             title: "1. Declara port_config.json y Sube tu .zip DEV",
-            subHtml: "Elige un runtime integrado <code>ps5recomphub_*</code> o incluye <code>universal_eboot: \"custom\"</code> con <code>source_platform: \"SW\" | \"SW2\"</code>."
+            subHtml: "Incluye tu <code>ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</code> dedicado y limpio con <code>port_config.json</code> (<code>source_platform: \"SW\" | \"SW2\"</code>) en el <code>.zip</code> DEV."
           },
           {
             title: "2. Haz Cold Build y Prueba 5–7 Sesiones en PS5",
@@ -1192,14 +1192,14 @@
         svgNodes: {
           dev_upload: [
             "1. Subir Port Dev (.zip)",
-            "Runtime ps5recomphub_* O custom eboot",
+            "ps5recomphub-runtime-<slug>.eboot.bin",
             "port_config.json · source_platform",
             "\"SW\" | \"SW2\" · entry_code_so",
             "Etiqueta DEV · aislado del Oficial"
           ],
           custom_eboot: [
             "eboot.bin Dedicado / Custom",
-            "universal_eboot: \"custom\"",
+            "ps5recomphub-runtime-<slug>.eboot.bin",
             "Hot-swap atómico con SHA-256",
             "Mantiene *_code.so · saves/ · .ini",
             "0 bytes juego · menú PS5 y LSFG · Ed25519"
@@ -1279,9 +1279,9 @@
           dev_upload: {
             badge: "Etapa 1 · Carga DEV",
             title: "1. Subir Port Dev (.zip) y Declarar port_config.json",
-            desc: "Sube un paquete DEV desde el navegador (:7777). El port declara su contrato en port_config.json eligiendo un perfil de runtime limpio del Hub (ps5recomphub_*) o incluyendo su eboot.bin dedicado y limpio (0 bytes del juego, menú PS5 y LSFG propios, firmado Ed25519).",
+            desc: "Sube un paquete DEV desde el navegador (:7777). El port declara su contrato en port_config.json e incluye su propio ps5recomphub-runtime-<slug>.eboot.bin dedicado y limpio (~20–33 MiB, 0 símbolos levantados del juego, 0 bytes del juego, 0 PT_TLS, FSELF firmado con menú PS5/paleta/LSFG propios).",
             bullets: [
-              "Runtimes integrados disponibles: ps5recomphub_nxrt, ps5recomphub_las, ps5recomphub_las_hwai, ps5recomphub_eow, ps5recomphub_orbitals, ps5recomphub_bayo2, ps5recomphub_bayo3.",
+              "Cada port entrega su propio ps5recomphub-runtime-<slug>.eboot.bin dedicado y limpio; el guardia de colisión de Title ID protege ShadowMount+.",
               "Declara source_platform: \"SW\" o \"SW2\" para mostrar la insignia correcta en el carrusel y pre-validador de dumps.",
               "Queda marcado automáticamente con tier: \"dev\" y etiqueta DEV para no mezclarse nunca con los ports Oficiales."
             ]
@@ -1289,7 +1289,7 @@
           custom_eboot: {
             badge: "Etapa 1B · Dedicated Runtime",
             title: "eboot.bin Dedicado y Limpio por Port",
-            desc: "Si tu port incluye su propio eboot.bin limpio dedicado (~20–33 MiB, 0 bytes del juego, menú PS5 y LSFG propios, firmado con Ed25519), declara universal_eboot: \"custom\" en port_config.json e inclúyelo dentro del .zip DEV.",
+            desc: "Cada port incluye su propio ps5recomphub-runtime-<slug>.eboot.bin dedicado y limpio (~20–33 MiB, 0 símbolos/bytes del juego, 0 PT_TLS, FSELF válido con menú PS5 y LSFG propios) dentro del .zip DEV. Tras verificarlo en hardware, el Hub firma runtimes_manifest.json + SHA256SUMS.txt con Ed25519.",
             bullets: [
               "También soporta hot-swap individual desde la pestaña Dev / Agente IA con verificación SHA-256 en el navegador.",
               "Reemplaza únicamente eboot.bin manteniendo intactos *_code.so, saves/, sce_sys/ y archivos .ini.",
@@ -1392,7 +1392,7 @@
         },
         modeCaptions: {
           full: "Showing: Full 6-Stage Hardware-Verified DEV Merge Pipeline",
-          custom: "Showing: Dedicated or Custom eboot.bin Path (universal_eboot: \"custom\")",
+          custom: "Showing: Dedicated Clean Per-Port eboot.bin Path",
           proof: "Showing: 7-Session Rolling History, Proof Checklist & Privacy Redaction",
           offline: "Showing: 100% Offline Proof .zip Export for Air-Gapped PS5s"
         },
@@ -1415,7 +1415,7 @@
         gateDescs: [
           "Clean-room lift/compile/link on PS5 (0 errors)",
           "FPS, DMEM/FMEM, draws, build logs & 4K PNG",
-          "universal_eboot & source_platform (\"SW\" | \"SW2\")",
+          "Ed25519 manifest & source_platform (\"SW\" | \"SW2\")",
           "LAN IPs, usernames, NAS pass, Bearer & X-Auth",
           "Zero saves/, zero exefs/romfs dumps, zero keys"
         ],
@@ -1425,7 +1425,7 @@
         steps: [
           {
             title: "1. Declare port_config.json & Upload DEV .zip",
-            subHtml: "Pick a built-in <code>ps5recomphub_*</code> runtime or bundle <code>universal_eboot: \"custom\"</code> with <code>source_platform: \"SW\" | \"SW2\"</code>."
+            subHtml: "Bundle your dedicated clean <code>ps5recomphub-runtime-&lt;slug&gt;.eboot.bin</code> with <code>port_config.json</code> (<code>source_platform: \"SW\" | \"SW2\"</code>) in the DEV <code>.zip</code>."
           },
           {
             title: "2. Cold Build & Playtest 5–7 Sessions on PS5",
@@ -1444,14 +1444,14 @@
         svgNodes: {
           dev_upload: [
             "1. Upload Dev Port (.zip)",
-            "Built-in ps5recomphub_* OR custom",
+            "ps5recomphub-runtime-<slug>.eboot.bin",
             "port_config.json · source_platform",
             "\"SW\" | \"SW2\" · entry_code_so",
             "Tagged DEV · isolated from Official"
           ],
           custom_eboot: [
             "Dedicated / Custom eboot.bin",
-            "universal_eboot: \"custom\"",
+            "ps5recomphub-runtime-<slug>.eboot.bin",
             "SHA-256 verified atomic hot-swap",
             "Keeps *_code.so · saves/ · .ini intact",
             "0 game bytes · custom PS5 menu & LSFG · Ed25519"
@@ -1531,9 +1531,9 @@
           dev_upload: {
             badge: "Stage 1 · DEV Upload",
             title: "1. Upload Dev Port (.zip) & Declare port_config.json",
-            desc: "Upload a DEV package straight from your browser (:7777). The port declares its contract in port_config.json by selecting a built-in clean runtime profile (ps5recomphub_*) or bundling its own dedicated clean eboot.bin (0 game bytes, custom PS5 menu & LSFG, Ed25519-signed).",
+            desc: "Upload a DEV package straight from your browser (:7777). The port declares its contract in port_config.json and bundles its own dedicated clean ps5recomphub-runtime-<slug>.eboot.bin (~20–33 MiB, 0 lifted game symbols, 0 game bytes, 0 PT_TLS, valid signed FSELF with custom per-game PS5 menu/palette/LSFG).",
             bullets: [
-              "Built-in runtimes: ps5recomphub_nxrt, ps5recomphub_las, ps5recomphub_las_hwai, ps5recomphub_eow, ps5recomphub_orbitals, ps5recomphub_bayo2, ps5recomphub_bayo3.",
+              "Every port ships its own dedicated clean ps5recomphub-runtime-<slug>.eboot.bin; the Title ID collision guard protects ShadowMount+ installs.",
               "Declares source_platform: \"SW\" or \"SW2\" so carousel cards and the dump pre-validator display the accurate platform badge.",
               "Automatically tagged tier: \"dev\" with a DEV badge so local test builds never mix with Official verified catalog ports."
             ]
@@ -1541,7 +1541,7 @@
           custom_eboot: {
             badge: "Stage 1B · Dedicated Runtime",
             title: "Dedicated Clean Per-Port eboot.bin",
-            desc: "If your port ships its own dedicated clean eboot.bin (~20–33 MiB, 0 game bytes, custom per-game PS5 menu & LSFG, Ed25519-signed), set universal_eboot: \"custom\" in port_config.json and bundle your eboot.bin inside the DEV .zip.",
+            desc: "Every port bundles its own dedicated clean ps5recomphub-runtime-<slug>.eboot.bin (~20–33 MiB, 0 lifted game symbols, 0 game bytes, 0 PT_TLS, valid signed FSELF with custom per-game PS5 menu & LSFG) inside the DEV .zip. Once hardware-verified, the Hub signs runtimes_manifest.json + SHA256SUMS.txt with Ed25519.",
             bullets: [
               "Also supports single-file SHA-256 verified hot-swap in the Dev / AI Agent tab right from the browser.",
               "Replaces only eboot.bin while preserving *_code.so, saves/, sce_sys/, and .ini configs intact.",
