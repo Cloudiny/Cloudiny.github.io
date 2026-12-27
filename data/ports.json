@@ -260,8 +260,11 @@
     "default_fps_hud": true,
     "default_hud_pos": "top_right",
     "supports_framegen": false,
+    "supports_lsfg": true,
     "supports_fps_hud": true,
     "supports_hud_position": true,
+    "youtube_id": "vd_h-Ui1Axc",
+    "version": "0.2.0",
     "status": "playable",
     "resolution": "1440p / 4K",
     "fps": "60 FPS",
@@ -270,20 +273,21 @@
     "badges": [
       "60fps",
       "mods",
-      "builders"
+      "lsfg",
+      "on-ps5"
     ],
     "highlights_en": [
-      "1440p & 4K @ 60 FPS on real PS5 with 26,299 offline prewarmed SPIR-V shaders",
-      "Sapphire & Gold Control Deck (Touchpad + Options) + 6-pos FPS HUD (L3 + R3)",
-      "GameBanana Mod Browser (ID 6745) + cutscene-safe native pause & DS4 button prompts"
+      "Verified on real PS5 at 1440p & 4K @ 60 FPS — smooth both with optional Lossless (LSFG Adaptive 60 Hz) and native",
+      "100% on-PS5 via PS5RecompHub v1.0.0 (v0.2.0 universal c3 runtime, .nup VFS + loose romfs fallback, 26,299 SPIR-V shaders)",
+      "Sapphire & Gold Control Deck (Touchpad + Options), 6-pos FPS HUD (L3 + R3), optional LSFG toggle & DS4 button prompts"
     ],
     "highlights_es": [
-      "1440p y 4K a 60 FPS en PS5 real con 26,299 shaders SPIR-V precompilados offline",
-      "Control Deck Azul Zafiro y Dorado (Touchpad + Options) + HUD FPS 6 pos (L3 + R3)",
-      "Catálogo de Mods GameBanana (ID 6745) + pausa nativa en cinemáticas y botones PS4"
+      "Verificado en PS5 real a 1440p y 4K a 60 FPS — fluido tanto con Lossless opcional (LSFG Adaptive 60 Hz) como nativo",
+      "100% en PS5 vía PS5RecompHub v1.0.0 (runtime universal c3 v0.2.0, .nup VFS + fallback romfs suelto, 26,299 shaders SPIR-V)",
+      "Control Deck Azul Zafiro y Dorado (Touchpad + Options), HUD FPS 6 pos (L3 + R3), toggle LSFG opcional y botones PS4"
     ],
-    "summary_en": "Native PS5 static recompilation of Bayonetta 2 with offline Maxwell-to-SPIR-V shader prewarm, cutscene-safe native pause, and PlayStation button prompts.",
-    "summary_es": "Recompilación estática nativa para PS5 de Bayonetta 2 con precompilación offline de shaders Maxwell a SPIR-V, pausa nativa en cinemáticas y botones de PlayStation.",
+    "summary_en": "Native PS5 static recompilation of Bayonetta 2 (v0.2.0, universal runtime c3 via PS5RecompHub v1.0.0). Verified on real PS5 hardware running smoothly at 1440p & 4K @ 60 FPS both with optional Lossless Scaling (LSFG Adaptive 60 Hz) and native, with .nup VFS + loose romfs fallback, 26,299 SPIR-V shaders, cutscene-safe pause, and PlayStation button prompts.",
+    "summary_es": "Recompilación estática nativa para PS5 de Bayonetta 2 (v0.2.0, runtime universal c3 vía PS5RecompHub v1.0.0). Verificado en PS5 real corriendo de maravilla a 1440p y 4K a 60 FPS tanto con Lossless opcional (LSFG Adaptive 60 Hz) como nativo, con .nup VFS + fallback romfs suelto, 26,299 shaders SPIR-V, pausa en cinemáticas y botones de PlayStation.",
     "source_platform": "SW",
     "eboot_source": "universal",
     "universal_eboot": "ps5recomphub_bayo2",
