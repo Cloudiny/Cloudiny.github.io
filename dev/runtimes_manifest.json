@@ -6,8 +6,8 @@
     "id": "hub",
     "filename": "ps5recomphub.elf",
     "kind": "elf64",
-    "size_bytes": 6073032,
-    "sha256": "d5267ffdabde3d450cb526a39e13844764acae6c04d82f384aef0e23d3186a5f",
+    "size_bytes": 6073256,
+    "sha256": "01acf48b129a4ca8e279e6c524500ef796646cc1cfbd679eec90912151567250",
     "pt_tls_count": 0,
     "description": "PS5RecompHub native host payload ELF (0 PT_TLS)"
   },
