@@ -6,8 +6,8 @@
     "id": "hub",
     "filename": "ps5recomphub.elf",
     "kind": "elf64",
-    "size_bytes": 6140800,
-    "sha256": "09861abaaf301a35176d70e9376c0352b2189cc29dc7ae29110ce5818be9830a",
+    "size_bytes": 6355072,
+    "sha256": "9be28e1e7548b4dedad1052e037d8b0ae78862513c1bb5ccacb89c2b8c146f35",
     "pt_tls_count": 0,
     "description": "PS5RecompHub native host payload ELF (0 PT_TLS)"
   },
@@ -72,8 +72,8 @@
       "id": "bayo3",
       "filename": "ps5recomphub-runtime-bayo3.eboot.bin",
       "kind": "fself",
-      "size_bytes": 26954557,
-      "sha256": "c75e0bb2f185646e514777dfb15ef32b0a17b79a8ebb40c39bd643ee6e0630a4",
+      "size_bytes": 26954685,
+      "sha256": "6ab37d59d567e492e755c003d3d8fd5785426562209ee7af9b907b01e6b3e0a9",
       "description": "Dedicated clean static C11 runtime + Vulkan backend (bayo3)"
     },
     {
